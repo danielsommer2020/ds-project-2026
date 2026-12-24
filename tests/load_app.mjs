@@ -61,7 +61,7 @@ export function loadApp({ database = {}, movies = [], shows = [] } = {}) {
   vm.runInContext(appCode, app);
   app.testMovies = movies;
   app.testShows = shows;
-  vm.runInContext('MOVIES.push(...testMovies); TV_SHOWS.push(...testShows)', app);
+  vm.runInContext('MOVIES.push(...testMovies); TV_SHOWS.push(...testShows); nameTitles()', app);
   vm.runInContext("AUTH = { uid: 'me', email: 'me@example.com' }", app);
   return {
     run: (code) => vm.runInContext(code, app),

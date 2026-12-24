@@ -528,13 +528,15 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .match-no-img{width:180px;height:270px;border-radius:14px;background:var(--surface2);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:8px;color:var(--muted);box-shadow:0 0 60px rgba(229,9,20,.4)}
+.match-details{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:16px;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
+.match-details .trailer-btn{margin-top:0}
 .match-title{font-size:22px;font-weight:800;text-align:center;letter-spacing:-.3px}
 .match-meta{color:var(--muted);font-size:15px}
 .match-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin-top:8px}
 #confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:201}
 
 /* ── MATCHES LIST ── */
-#s-matches{padding:0 20px 32px}
 .matches-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}@media(max-width:480px){.matches-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
 .match-card{background:var(--surface2);border-radius:14px;overflow:hidden;
   cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -1017,11 +1019,12 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- MATCHES -->
 <div id="s-matches" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="backFromMatches()">← Keep Swiping</button>
+    <button class="back-btn" onclick="backFromMatches()">← Back</button>
     <div class="logo">❤️ Matches <span id="matches-total" style="font-size:14px;color:var(--muted);font-weight:400"></span></div>
-    <button class="btn btn-outline btn-sm" onclick="randomPick()">🎲 Pick One</button>
+    <div></div>
   </div>
-  <div style="padding:8px 20px 0;display:flex;gap:8px">
+  <div style="padding:16px 20px 0;display:flex;gap:8px">
+    <button class="btn btn-outline btn-sm" onclick="randomPick()" style="font-size:12px">🎲 Pick One</button>
     <button class="btn btn-outline btn-sm" onclick="go('s-home')" style="font-size:12px">📋 All History</button>
   </div>
   <div id="matches-grid" class="matches-grid" style="padding:16px 20px 32px"></div>
@@ -1155,9 +1158,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       <!-- BACK: full details -->
       <div id="match-card-back" style="position:absolute;inset:0;
         backface-visibility:hidden;-webkit-backface-visibility:hidden;
-        transform:rotateY(180deg);border-radius:20px;overflow-y:auto;
+        transform:rotateY(180deg);border-radius:20px;overflow:hidden;
         background:var(--surface2);padding:20px 16px;display:flex;
         flex-direction:column;gap:10px">
+        <div class="match-details">
         <div id="mb-genre" style="display:inline-flex;padding:4px 10px;border-radius:100px;
           font-size:11px;font-weight:700;background:rgba(229,9,20,.15);color:var(--accent);
           border:1px solid rgba(229,9,20,.3);text-transform:uppercase;
@@ -1168,7 +1172,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
         <div id="mb-director" style="font-size:15px;color:var(--muted2)"></div>
         <div id="mb-cast" style="font-size:15px;color:var(--muted2);line-height:1.6"></div>
         <!-- Your rating -->
-        <div style="margin-top:4px">
+        <div>
           <div style="font-size:11px;color:var(--muted2);margin-bottom:4px">YOUR RATING</div>
           <div class="star-rating" id="mb-stars" onclick="handleStarClick(event)">
             <span class="star" data-val="1">★</span>
@@ -1179,15 +1183,16 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
             <span class="rating-label" id="mb-rating-label">Tap to rate</span>
           </div>
         </div>
-        <div id="mb-trailer" style="margin-top:4px"></div>
+        <div id="mb-trailer"></div>
         <div id="mb-streaming" class="streaming-wrap" style="display:none;padding:0;border:none;margin:0;max-width:none;text-align:left"></div>
-        <button class="btn btn-outline btn-full" style="font-size:13px;margin-top:4px"
-          onclick="event.stopPropagation();openRecommendations(_currentMatch?.[0])">
-          More like this →
-        </button>
         <div style="font-size:11px;color:rgba(255,255,255,.2);text-align:center;padding-top:4px">
           Tap card to flip back
         </div>
+        </div>
+        <button class="btn btn-outline btn-full" style="font-size:13px;flex-shrink:0"
+          onclick="event.stopPropagation();openRecommendations(titleKey(_currentMatch))">
+          More like this →
+        </button>
       </div>
     </div>
   </div>
@@ -1480,6 +1485,7 @@ async function loadMovieData(){
       .then(d=>{ d.forEach(s=>TV_SHOWS.push(s)); })
       .catch(e=>console.warn('tvshows.json:', e.message)),
   ]);
+  nameTitles();
 
   setStatus(`${MOVIES.length.toLocaleString()} movies · ${TV_SHOWS.length.toLocaleString()} TV shows`);
   setTimeout(()=>{
@@ -1496,11 +1502,23 @@ function getGenres(){
   return [...new Set(getActiveContent().map(m=>m[2]).filter(Boolean))].sort();
 }
 
-function findTitle(title){
+// The name a title is swiped, matched and rated under. The first with a name keeps it plain and later ones
+// add their year, so saved swipes still fit: new titles are only ever added to the end of the lists.
+const TITLE_KEYS = new Map();
+function nameTitles(){
+  [MOVIES,TV_SHOWS].forEach(list=>{
+    const taken=new Set();
+    list.forEach(m=>{ const key=taken.has(m[0])?`${m[0]} (${m[1]})`:m[0]; taken.add(key); TITLE_KEYS.set(m,key); });
+  });
+}
+function titleKey(movie){ return TITLE_KEYS.get(movie); }
+
+function findTitle(key){
   // Always check active content first to avoid title clashes (56 TV/movie title overlaps)
+  const named=m=>titleKey(m)===key;
   return S.contentType==='tv'
-    ? (TV_SHOWS.find(m=>m[0]===title) || MOVIES.find(m=>m[0]===title))
-    : (MOVIES.find(m=>m[0]===title)   || TV_SHOWS.find(m=>m[0]===title));
+    ? (TV_SHOWS.find(named) || MOVIES.find(named))
+    : (MOVIES.find(named)   || TV_SHOWS.find(named));
 }
 
 function kidsRatings(){
@@ -2443,7 +2461,7 @@ function seededShuffle(arr,seed){
 function buildQueue(seed){
   const content=getActiveContent();
   const deck=seededShuffle(getFilteredMovies().map(m=>content.indexOf(m)),seed);
-  const isSwiped=i=>Object.hasOwn(S.mySwipes,content[i][0]);
+  const isSwiped=i=>Object.hasOwn(S.mySwipes,titleKey(content[i]));
   if(S.filters.newest) deck.sort((a,b)=>content[b][1]-content[a][1]); // keeps the shuffle within each year
   const swiped=deck.filter(isSwiped);
   S.queue=[...swiped,...deck.filter(i=>!isSwiped(i))]; S.myIdx=swiped.length;
@@ -2709,7 +2727,7 @@ function renderSwipe(){
                onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()">
                ▶ Watch Trailer on YouTube</a>`
             :''}
-          <div id="cb-streaming-${movie[0].replace(/[^a-zA-Z0-9]/g,'_').substring(0,20)}"
+          <div id="cb-streaming-${i}"
                class="streaming-wrap" style="display:none;padding:0;border:none;
                margin:4px 0;max-width:none;text-align:left"></div>
           <div class="cb-hint">Tap anywhere else to flip back</div>
@@ -2728,9 +2746,8 @@ function renderSwipe(){
   // Render streaming badges from local data — instant, no API call
   const topMovie = getActiveContent()[S.queue[S.myIdx]];
   if(topMovie && topMovie[10]){
-    const safeId = topMovie[0].replace(/[^a-zA-Z0-9]/g,'_').substring(0,20);
-    const streamEl = document.getElementById(`cb-streaming-${safeId}`);
-    if(streamEl) renderStreamingFromLocal(topMovie, `cb-streaming-${safeId}`);
+    const streamEl = document.getElementById('cb-streaming-0');
+    if(streamEl) renderStreamingFromLocal(topMovie, 'cb-streaming-0');
   }
 }
 
@@ -2768,16 +2785,17 @@ function doSwipe(dir){
   if(!S.queue.length||S.myIdx>=S.queue.length) return;
   const movie=getActiveContent()[S.queue[S.myIdx]]; if(!movie) return;
   if(S.flipped){ const tc=document.getElementById('card-stack')?.querySelector('.card:not(.card-behind)'); if(tc) tc.classList.remove('flipped'); S.flipped=false; }
-  S.undoStack.push({idx:S.myIdx,title:movie[0],dir,swipesCopy:{...S.mySwipes}});
-  S.mySwipes[movie[0]]=dir; S.myIdx++;
+  const key=titleKey(movie);
+  S.undoStack.push({idx:S.myIdx,title:key,dir,swipesCopy:{...S.mySwipes}});
+  S.mySwipes[key]=dir; S.myIdx++;
   // Immediate match check — my like plus everyone else's
-  if(dir==='right'&&S.code&&!S.seenMatches.has(movie[0])){
+  if(dir==='right'&&S.code&&!S.seenMatches.has(key)){
     const uids=Object.keys(S.allSwipes||{}).filter(u=>u!==(AUTH?.uid||'host'));
-    const likes=1+uids.filter(uid=>S.allSwipes[uid]?.[movie[0]]==='right').length;
-    if(isMatch(likes,Object.keys(S.members).length,S.mode)){ recordMatches([movie[0]]); showMatchPopup(movie[0]); }
+    const likes=1+uids.filter(uid=>S.allSwipes[uid]?.[key]==='right').length;
+    if(isMatch(likes,Object.keys(S.members).length,S.mode)){ recordMatches([key]); showMatchPopup(key); }
   }
   const uid=AUTH?.uid||'anon';
-  if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[movie[0]]:dir}); fbPatch(`/sessions/${S.code}/progress`,{[uid]:S.myIdx}); }
+  if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[key]:dir}); fbPatch(`/sessions/${S.code}/progress`,{[uid]:S.myIdx}); }
   updateMatchCount();
   if(S.code) autoSavePairing();      // coupled/family session
   else if(S.soloMode) autoSaveSolo(); // solo session
@@ -3062,7 +3080,7 @@ function showMatchPopup(title){
   if(isLive) launchConfetti();
 
   // Load star rating
-  loadMatchRating(movie[0]);
+  loadMatchRating(titleKey(movie));
 
   // Inject correct action buttons based on session state
   _renderMatchButtons(movie);
@@ -3507,8 +3525,7 @@ function handleStarClick(e){
   const rect=star.getBoundingClientRect();
   const rating=(e.clientX-rect.left)<rect.width/2?val-0.5:val;
   renderStars(container,rating);
-  const title=_currentMatch?.[0];
-  if(title) saveRating(title,rating);
+  if(_currentMatch) saveRating(titleKey(_currentMatch),rating);
 }
 
 async function loadMatchRating(title){
@@ -3533,7 +3550,7 @@ function openPerson(name,type){
   if(btn) btn.textContent=`Swipe ${_personTitles.length} titles →`;
   const grid=document.getElementById('person-grid'); grid.innerHTML='';
   if(!_personTitles.length){ grid.innerHTML='<div class="text-muted text-sm" style="grid-column:span 3;text-align:center;padding:20px">No titles found</div>'; }
-  else{ _personTitles.forEach(movie=>{ const card=document.createElement('div'); card.className='person-card'; const pu=(movie[7]||'').includes('image.tmdb.org')?movie[7]:''; card.innerHTML=(pu?`<img class="person-card-img" src="${esc(pu)}" alt="${esc(movie[0])}" loading="lazy">`:`<div class="person-card-img" style="display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div>`)+`<div class="person-card-info"><div class="person-card-title">${esc(movie[0])}</div><div class="person-card-meta">★${movie[3]} · ${movie[1]}</div></div>`; card.addEventListener('click',()=>showMatchPopup(movie[0])); grid.appendChild(card); }); }
+  else{ _personTitles.forEach(movie=>{ const card=document.createElement('div'); card.className='person-card'; const pu=(movie[7]||'').includes('image.tmdb.org')?movie[7]:''; card.innerHTML=(pu?`<img class="person-card-img" src="${esc(pu)}" alt="${esc(movie[0])}" loading="lazy">`:`<div class="person-card-img" style="display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div>`)+`<div class="person-card-info"><div class="person-card-title">${esc(movie[0])}</div><div class="person-card-meta">★${movie[3]} · ${movie[1]}</div></div>`; card.addEventListener('click',()=>showMatchPopup(titleKey(movie))); grid.appendChild(card); }); }
   hideMatch(); go('s-person');
 }
 
@@ -3552,7 +3569,7 @@ function swipeWithPerson(){
 function getSimilarTitles(movie, count){
   if(!movie) return [];
   const content  = getActiveContent();
-  const swiped   = new Set([...Object.keys(S.mySwipes), movie[0]]);
+  const swiped   = new Set([...Object.keys(S.mySwipes), titleKey(movie)]);
   const director = (movie[4] || '').trim().toLowerCase();
   // Cast: split comma-separated string into a Set of trimmed lowercase names
   const cast     = new Set(
@@ -3560,7 +3577,7 @@ function getSimilarTitles(movie, count){
   );
 
   return content
-    .filter(m => !swiped.has(m[0]) && m[2] === movie[2]) // same genre, not swiped
+    .filter(m => !swiped.has(titleKey(m)) && m[2] === movie[2]) // same genre, not swiped
     .map(m => {
       let score = 0;
 
@@ -3620,7 +3637,7 @@ function openDiscover(){
   container.appendChild(toggle);
   const grid=document.createElement('div'); grid.className='discover-grid';
   getGenres().forEach(genre=>{
-    const titles=content.filter(m=>m[2]===genre&&!swiped.has(m[0]));
+    const titles=content.filter(m=>m[2]===genre&&!swiped.has(titleKey(m)));
     const tile=document.createElement('div'); tile.className='discover-tile';
     tile.innerHTML=`<div class="discover-tile-genre">${GENRE_EMOJI[genre]||'🎬'}</div><div class="discover-tile-name">${genre}</div><div class="discover-tile-count">${titles.length} unseen</div>`;
     tile.addEventListener('click',()=>openDiscoverGenre(genre));
@@ -3631,7 +3648,7 @@ function openDiscover(){
 
 function openDiscoverGenre(genre){
   const content=getActiveContent(), swiped=new Set(Object.keys(S.mySwipes||{}));
-  const titles=content.filter(m=>m[2]===genre&&!swiped.has(m[0])).sort((a,b)=>b[3]-a[3]).slice(0,30);
+  const titles=content.filter(m=>m[2]===genre&&!swiped.has(titleKey(m))).sort((a,b)=>b[3]-a[3]).slice(0,30);
   document.getElementById('rec-title').textContent=genre;
   document.getElementById('rec-subtitle').textContent=`Top rated ${S.contentType==='tv'?'TV shows':'movies'} in ${genre} you haven't seen`;
   _renderRecGrid(titles, 's-discover-genre'); go('s-recommendations');
@@ -3670,7 +3687,7 @@ function _renderRecGrid(titles, source, isRestore){
       e.stopPropagation();
       window._popupSource = source || 's-recommendations';
       window._popupGenre  = movie[2];
-      showMatchPopup(movie[0]);
+      showMatchPopup(titleKey(movie));
     });
     grid.appendChild(card);
   });
