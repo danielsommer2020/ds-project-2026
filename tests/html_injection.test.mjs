@@ -71,7 +71,7 @@ test('the shared streaming cache cannot inject HTML or unsafe links', () => {
 test('a title without a poster cannot inject HTML', () => {
   const app = loadApp({ movies: [movie({ 0: `Heat${TAG}` })] });
   app.run('S.queue = [0]; renderSwipe()');
-  assertSafe(app.html(), '<div class="ni-title">Heat');
+  assertSafe(app.html(), '<div class="card-title">Heat');
 });
 
 test('the streaming panel still links to TMDB', () => {
