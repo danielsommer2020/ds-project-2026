@@ -140,7 +140,7 @@ def fake_tmdb(monkeypatch, module, answers):
 
 
 def test_streaming_refresh_updates_the_film_and_files_westerns(monkeypatch):
-    details = tmdb_page('True Grit', 7)
+    details = tmdb_page('True Grit', 7, overview='A girl hires a marshal.')
     details['watch/providers'] = {'results': {'AU': {'flatrate': [{'provider_id': 8}]}}}
     details['release_dates'] = {
         'results': [{'iso_3166_1': 'AU', 'release_dates': [{'certification': 'PG'}]}]
@@ -150,9 +150,10 @@ def test_streaming_refresh_updates_the_film_and_files_westerns(monkeypatch):
         fetch_streaming,
         {'/movie/7': details},
     )
-    film = movie('True Grit', 1969, genre='Action', tmdb_id=7)
+    film = movie('True Grit', 1969, genre='Action', plot='A girl', tmdb_id=7)
     assert asyncio.run(fetch_streaming.process_movie(None, film, asyncio.Semaphore()))
     assert film['genre'] == 'Western'
+    assert film['plot'] == 'A girl hires a marshal.'
     assert film['poster'].endswith('/p.jpg')
     assert (film['streaming'], film['ratings']) == ({'AU': [8]}, {'AU': 'PG'})
 
@@ -174,6 +175,13 @@ def test_refresh_images_drops_a_poster_and_trailer_from_another_film():
     assert refresh({}, poster, 'other') == (poster, '')
 
 
+def test_a_cut_summary_becomes_the_full_one_and_an_empty_one_changes_nothing():
+    full = 'A long summary. ' * 30
+    refresh = fetch_new_titles.refresh_plot
+    assert refresh({'overview': f'{full} '}, full[:220]) == full.strip()
+    assert refresh({'overview': ''}, 'Saved.') == refresh({}, 'Saved.') == 'Saved.'
+
+
 def test_a_failed_request_keeps_the_streaming_data_already_saved(monkeypatch):
     fake_tmdb(monkeypatch, fetch_streaming, {})
     fake_tmdb(monkeypatch, fetch_tv_streaming, {})
@@ -187,6 +195,7 @@ def test_a_failed_request_keeps_the_streaming_data_already_saved(monkeypatch):
 
 def test_tv_refresh_fills_in_the_creator_and_keeps_the_known_id(monkeypatch):
     details = {
+        'overview': 'A chemistry teacher.',
         'created_by': [{'name': 'Vince Gilligan'}, {'name': 'Someone Else'}],
         'genres': [{'id': 18}],
         'watch/providers': {'results': {'AU': {'flatrate': [{'provider_id': 21}]}}},
@@ -195,8 +204,9 @@ def test_tv_refresh_fills_in_the_creator_and_keeps_the_known_id(monkeypatch):
     asked = fake_tmdb(monkeypatch, fetch_tv_streaming, {'/tv/1396': details})
     series = show('Breaking Bad', tmdb_id=1396)
     asyncio.run(fetch_tv_streaming.process_show(None, series, asyncio.Semaphore()))
-    assert (series[4], series[10], series[13]) == (
+    assert (series[4], series[6], series[10], series[13]) == (
         'Vince Gilligan',
+        'A chemistry teacher.',
         {'AU': [21]},
         {'AU': 'MA15+'},
     )
@@ -318,7 +328,7 @@ def test_rebuild_app_writes_the_twelve_field_movie_format(tmp_path):
             8.3,
             'Michael Mann',
             'A, B, C, D, E',
-            'x' * 220,
+            'x' * 300,
             'p.jpg',
             170,
             'abc',

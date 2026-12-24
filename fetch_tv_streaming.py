@@ -3,7 +3,7 @@
 MovieMatch — Streaming, Ratings + Creators Fetcher (TV Shows)
 --------------------------------------------------------------------
 Fetches streaming availability, age ratings (AU/US/GB) and creators for every TV show.
-Also refreshes posters and trailers, and files westerns under Western.
+Also refreshes posters, trailers and summaries, and files westerns under Western.
 
 Usage:
     python3 fetch_tv_streaming.py
@@ -13,7 +13,7 @@ import asyncio, aiohttp, json, time, sys, os
 from pathlib import Path
 from datetime import datetime, timezone
 
-from fetch_new_titles import TV_GENRE_MAP, map_genre, refresh_images
+from fetch_new_titles import TV_GENRE_MAP, map_genre, refresh_images, refresh_plot
 
 API_KEY        = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE           = 'https://api.themoviedb.org/3'
@@ -42,7 +42,7 @@ async def fetch(session, url, params, retries=4):
 
 async def process_show(session, show, semaphore):
     async with semaphore:
-        # Index layout: 4 creator, 7 poster, 9 trailer, 10 streaming, 13 age ratings, 14 TMDB id
+        # Index layout: 4 creator, 6 plot, 7 poster, 9 trailer, 10 streaming, 13 age ratings, 14 TMDB id
         details = await fetch(session, f'{BASE}/tv/{show[14]}',
                               {'append_to_response': 'watch/providers,content_ratings,videos'})
         if not details: return False  # keep last week's data and try again next week
@@ -51,6 +51,7 @@ async def process_show(session, show, semaphore):
         if map_genre([g['id'] for g in details.get('genres', [])], TV_GENRE_MAP) == 'Western':
             show[2] = 'Western'
         show[7], show[9] = refresh_images(details, show[7], show[9])
+        show[6] = refresh_plot(details, show[6])
 
         # Streaming
         res = details['watch/providers'].get('results', {})

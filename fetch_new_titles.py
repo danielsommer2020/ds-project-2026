@@ -194,6 +194,10 @@ def refresh_images(details, poster, trailer):
         poster = f"https://image.tmdb.org/t/p/w500{details['poster_path']}"
     return poster, trailer
 
+def refresh_plot(details, plot):
+    """TMDB's full summary, or the saved one if TMDB has none."""
+    return (details.get('overview') or '').strip() or plot
+
 def shared_fields(details, genre_map):
     people = details.get('credits', {})
     poster, trailer = refresh_images(details, '', '')
@@ -203,7 +207,7 @@ def shared_fields(details, genre_map):
         'genre':  map_genre([g['id'] for g in details.get('genres', [])], genre_map),
         'rating': round(float(details.get('vote_average', 0)), 1),
         'cast':   ', '.join(c['name'] for c in people.get('cast', [])[:5]),
-        'plot':   (details.get('overview') or '').strip()[:220],
+        'plot':   refresh_plot(details, ''),
         'poster': poster,
         'trailer': trailer,
     }

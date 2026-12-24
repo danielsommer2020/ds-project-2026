@@ -117,7 +117,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain}
 .screen.out{opacity:0;pointer-events:none}
-.screen.hidden{display:none}
+.screen.hidden,.field.hidden{display:none}
 /* ── PROFILE SCREEN ── */
 .profile-photo-wrap{position:relative;width:90px;height:90px;margin:0 auto 8px;cursor:pointer}
 .profile-photo{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block}
@@ -148,7 +148,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .google-btn:hover{border-color:var(--muted)}
 .google-icon{width:20px;height:20px}
 .auth-toggle{text-align:center;font-size:14px;color:var(--muted);margin-top:16px}
-.auth-toggle span{color:var(--accent);cursor:pointer;font-weight:600}
+.auth-toggle span{display:inline-block;padding:12px 4px;margin:-12px -4px;color:var(--accent);cursor:pointer;font-weight:600}
 .auth-error{background:rgba(229,9,20,.1);border:1px solid rgba(229,9,20,.3);
   color:#ff6b6b;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:12px}
 /* ── PROFILE / HOME ── */
@@ -166,8 +166,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .pairing-meta{font-size:13px;color:var(--muted);margin-top:4px}
 .pairing-count{font-size:13px;color:var(--text);font-weight:400;margin-top:6px}
 /* ── HISTORY ── */
-.history-tabs{display:flex;gap:8px;margin:12px 0 16px}
-.htab{padding:8px 16px;border-radius:100px;border:2px solid var(--border);
+.history-tabs{display:flex;gap:8px;margin:0 0 16px}
+.htab{min-height:44px;padding:8px 16px;border-radius:100px;border:2px solid var(--border);
   background:transparent;color:var(--muted);cursor:pointer;font-size:14px;
   font-weight:600;font-family:inherit;transition:all .15s}
 .htab.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -179,12 +179,12 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 
 /* ── HEADER ── */
 .header{display:flex;align-items:center;justify-content:space-between;
-  padding:50px 20px 0;flex-shrink:0}
+  padding:50px 20px 12px;flex-shrink:0}
 .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;
   letter-spacing:-0.5px}
 .logo span{color:var(--accent)}
 .back-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);
-  padding:8px 14px;border-radius:100px;cursor:pointer;font-size:14px;
+  padding:8px 14px;border-radius:100px;cursor:pointer;font-size:14px;min-height:44px;
   font-weight:600;display:flex;align-items:center;gap:6px}
 
 /* ── BUTTONS ── */
@@ -198,7 +198,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .btn-secondary{background:var(--surface3);color:var(--text)}
 .btn-outline{background:transparent;border:2px solid var(--border);color:var(--text)}
 .btn-success{background:var(--accent2);color:#fff}
-.btn-sm{padding:9px 18px;font-size:14px}
+.btn-sm{padding:9px 18px;font-size:14px;min-height:44px}
 .btn-full{width:100%}
 
 /* ── SETUP SCREEN ── */
@@ -318,7 +318,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   align-items:center;justify-content:space-between;flex-shrink:0}
 .swipe-header .count{font-size:13px;color:var(--muted)}
 .matches-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);
-  padding:8px 14px;border-radius:100px;cursor:pointer;font-size:14px;font-weight:600;
+  padding:8px 14px;border-radius:100px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px;
   display:flex;align-items:center;gap:6px;position:relative}
 .match-badge{background:var(--accent);color:#fff;border-radius:100px;font-size:11px;
   font-weight:800;padding:2px 7px;min-width:20px;text-align:center}
@@ -497,7 +497,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .google-btn:hover{border-color:var(--muted)}
 .google-icon{width:20px;height:20px}
 .auth-toggle{text-align:center;font-size:14px;color:var(--muted);margin-top:16px}
-.auth-toggle span{color:var(--accent);cursor:pointer;font-weight:600}
+.auth-toggle span{display:inline-block;padding:12px 4px;margin:-12px -4px;color:var(--accent);cursor:pointer;font-weight:600}
 .auth-error{background:rgba(229,9,20,.1);border:1px solid rgba(229,9,20,.3);
   color:#ff6b6b;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:12px}
 /* ── PROFILE / HOME ── */
@@ -515,8 +515,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .pairing-meta{font-size:13px;color:var(--muted);margin-top:4px}
 .pairing-count{font-size:13px;color:var(--text);font-weight:400;margin-top:6px}
 /* ── HISTORY ── */
-.history-tabs{display:flex;gap:8px;margin:12px 0 16px}
-.htab{padding:8px 16px;border-radius:100px;border:2px solid var(--border);
+.history-tabs{display:flex;gap:8px;margin:0 0 16px}
+.htab{min-height:44px;padding:8px 16px;border-radius:100px;border:2px solid var(--border);
   background:transparent;color:var(--muted);cursor:pointer;font-size:14px;
   font-weight:600;font-family:inherit;transition:all .15s}
 .htab.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -767,7 +767,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       <div id="auth-error" class="auth-error" style="display:none"></div>
       <div id="auth-forgot" style="text-align:center;margin-top:8px">
         <span onclick="forgotPassword()"
-          style="font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline">
+          style="display:inline-block;padding:12px 8px;margin:-12px 0;font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline">
           Forgot password?
         </span>
       </div>
@@ -1023,7 +1023,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="logo">❤️ Matches <span id="matches-total" style="font-size:14px;color:var(--muted);font-weight:400"></span></div>
     <div></div>
   </div>
-  <div style="padding:16px 20px 0;display:flex;gap:8px">
+  <div style="padding:0 20px;display:flex;gap:8px">
     <button class="btn btn-outline btn-sm" onclick="randomPick()" style="font-size:12px">🎲 Pick One</button>
     <button class="btn btn-outline btn-sm" onclick="go('s-home')" style="font-size:12px">📋 All History</button>
   </div>
@@ -1053,7 +1053,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="logo" id="person-title" style="font-size:16px;max-width:60%">Person</div>
     <div></div>
   </div>
-  <div style="padding:0 16px 16px">
+  <div style="padding:0 20px 16px">
     <button class="btn btn-primary btn-full" id="person-swipe-btn"
       onclick="swipeWithPerson()" style="margin-bottom:16px">
       Swipe just these →
@@ -1069,7 +1069,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="logo" id="rec-title" style="font-size:16px">More Like This</div>
     <div></div>
   </div>
-  <div style="padding:0 16px 32px">
+  <div style="padding:0 20px 32px">
     <p class="text-muted" style="font-size:13px;margin-bottom:16px" id="rec-subtitle"></p>
     <div id="rec-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
   </div>
@@ -1082,7 +1082,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="logo" id="sessions-title" style="font-size:18px">Sessions</div>
     <div></div>
   </div>
-  <div style="padding:0 16px 32px">
+  <div style="padding:0 20px 32px">
     <div id="sessions-list"></div>
   </div>
 </div>
@@ -1104,7 +1104,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="logo" style="font-size:18px">Match History</div>
     <div></div>
   </div>
-  <div style="padding:0 16px 32px">
+  <div style="padding:0 20px 32px">
     <div id="pairings-list">
       <div class="text-muted text-sm" style="text-align:center;padding:20px">Loading...</div>
     </div>
@@ -1118,7 +1118,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="logo" style="font-size:16px">Discover</div>
     <div></div>
   </div>
-  <div style="padding:0 16px 32px">
+  <div style="padding:0 20px 32px">
     <p class="text-muted" style="font-size:13px;margin-bottom:4px">
       Top rated titles by genre you haven't swiped yet.
     </p>
@@ -3181,7 +3181,7 @@ function renderMatchesList(){
   const totalEl=document.getElementById('matches-total');
   if(totalEl) totalEl.textContent=S.matches.length?`(${S.matches.length})`:'';
   if(!S.matches.length){
-    grid.innerHTML=`<div class="empty-state" style="grid-column:span 2"><div class="icon">💔</div><p style="font-weight:700;font-size:18px;color:var(--text)">No matches yet</p><p style="margin-top:8px">Swipe right on the same title as your partner.</p><button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="go('s-home')">Start Swiping</button></div>`;
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="icon">💔</div><p style="font-weight:700;font-size:18px;color:var(--text)">No matches yet</p><p style="margin-top:8px">Swipe right on the same title as your partner.</p><button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="go('s-home')">Start Swiping</button></div>`;
     return;
   }
   grid.innerHTML='';
@@ -3480,7 +3480,7 @@ function showHistoryTab(tab){
     :isSolo
       ?(_historyData.liked||Object.entries(_historyData.mySwipes||{}).filter(([,v])=>v==='right').map(([k])=>k))
       :Object.entries(_historyData.mySwipes||{}).filter(([,v])=>v==='right').map(([k])=>k);
-  if(!titles.length){ grid.innerHTML=`<div class="empty-state" style="grid-column:span 2"><div class="icon">${tab==='matches'?'💔':'👍'}</div><p>Nothing here yet</p></div>`; return; }
+  if(!titles.length){ grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="icon">${tab==='matches'?'💔':'👍'}</div><p>Nothing here yet</p></div>`; return; }
   grid.innerHTML='';
   titles.forEach(title=>{
     const movie=findTitle(title); if(!movie) return;

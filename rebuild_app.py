@@ -68,7 +68,7 @@ for m in movies:
             round(float(m.get('rating', 0.0)), 1),
             m.get('director','').strip(),
             ', '.join(m.get('cast','').split(',')[:5]).strip(),
-            m.get('plot','').strip()[:220],
+            m.get('plot','').strip(),
             m.get('poster','').strip(),
             int(m.get('runtime', 0)),       # index 8
             m.get('trailer','').strip(),    # index 9
