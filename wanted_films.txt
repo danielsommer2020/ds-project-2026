@@ -23,3 +23,8 @@
 12180    # The Clone Wars
 1228710  # The Mandalorian and Grogu
 74849    # Holiday Special
+
+# From Daniel's IMDb lists: Jerry Bruckheimer, James Cameron, George Lucas and Disney
+636 1835 22559 25388
+408 756 3170 9446 9574 9982 10882 10895 11319 11360 11425 11451 11674 11888 13962 15300 17037 18444 26441 31102
+34549 40490 45325 46004 50794

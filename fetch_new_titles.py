@@ -30,7 +30,7 @@ LANGUAGES  = ['en','es','fr','ko','ja']   # English, Spanish, French, Korean, Ja
 NEW_MOVIES = 150
 NEW_SHOWS  = 100
 CONCURRENT = 10
-FIRST_YEAR = 1950  # the app's year filter starts here
+FIRST_YEAR = 1920  # the app's year filter starts here
 
 HIGHLY_RATED = {'vote_average.gte': 7, 'vote_count.gte': 300}
 CLASSIC_YEARS = ('1960-01-01', '1985-12-31')

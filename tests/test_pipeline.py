@@ -249,7 +249,7 @@ def test_take_new_skips_what_the_database_has_or_the_app_would_not_show():
     items = [
         tmdb_page('Leon', 1, release_date='1994-09-14'),
         tmdb_page('Juror #2', 5, release_date='2024-10-30'),
-        tmdb_page('Stagecoach', 2, release_date='1939-03-02'),
+        tmdb_page('Too Old', 2, release_date='1919-03-02'),
         tmdb_page('Untitled James Bond Film', 3, release_date=tomorrow),
         tmdb_page('No Date', 4, release_date=''),
         tmdb_page('No Poster', 6, poster_path=None),
@@ -264,7 +264,7 @@ def test_take_new_skips_what_the_database_has_or_the_app_would_not_show():
 def test_the_wanted_lists_are_readable_and_have_no_repeats():
     films = fetch_new_titles.listed(fetch_new_titles.WANTED_FILMS)
     shows = fetch_new_titles.listed(fetch_new_titles.WANTED_SHOWS)
-    assert len(films) == len(set(films)) == 302
+    assert len(films) == len(set(films)) == 331
     assert len(shows) == len(set(shows)) == 36
 
 
