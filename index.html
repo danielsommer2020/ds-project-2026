@@ -223,7 +223,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .field input::placeholder{color:var(--muted2)}
 
 /* ── HOME SCREEN ── */
-#s-home{align-items:center;justify-content:center;gap:0;padding:20px}
+#s-home{align-items:center;gap:0;padding:calc(20px + env(safe-area-inset-top)) 20px 20px}
+#s-home>div{margin:auto 0} /* centred when there is room, and scrolls from the top when there is not */
 .home-hero{text-align:center;margin-bottom:40px}
 .home-hero .icon{font-size:64px;margin-bottom:16px}
 .home-hero h1{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1}
@@ -256,6 +257,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   border-radius:14px;padding:12px 12px 12px 16px;text-align:left}
 .invite-card div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .invite-card span{font-size:13px;color:var(--muted)}
+.session-card{display:flex;flex-direction:column;gap:6px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;text-align:left;overflow-wrap:anywhere}
+.session-card span{font-size:14px;color:var(--muted)}
+.session-card .btn{margin-top:8px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:8px}
 .dot.green{background:var(--accent2)}
 
@@ -806,8 +811,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <!-- Action buttons -->
     <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px">
       <div id="home-invites" style="display:flex;flex-direction:column;gap:10px"></div>
-      <button class="btn btn-secondary btn-full" id="resume-btn" style="display:none" onclick="resumeSession()"></button>
-      <button class="btn btn-primary btn-full" onclick="go('s-mode')">Create New Session</button>
+      <div id="open-session"></div>
+      <button class="btn btn-primary btn-full" id="new-session-btn" onclick="go('s-mode')">Create New Session</button>
       <button class="btn btn-outline btn-full" style="font-size:14px" onclick="selectMode('solo')">Solo Mode</button>
       <div style="display:flex;align-items:center;gap:12px;margin:4px 0">
         <div class="divider" style="flex:1;margin:0"></div>
@@ -916,7 +921,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   <div class="f-scroll"><div>
     <div class="f-row" id="filters-nav">
       <button class="back-btn" onclick="keepSwiping()">← Keep swiping</button>
-      <button class="f-link" onclick="confirmEndSession()">End session</button>
+      <div style="display:flex;gap:18px">
+        <button class="f-link" id="filters-later-btn" onclick="go('s-home')">Finish later</button>
+        <button class="f-link" onclick="confirmEndSession()">End session</button>
+      </div>
     </div>
     <div class="f-row f-top">
       <h1 id="f-title"></h1>
@@ -1300,11 +1308,12 @@ const S = {
   filters: normalizeFilters(),
   picks: [], queue: [], deckFilters: '', myIdx: 0, mySwipes: {}, partnerSwipes: {},
   matches: [], seenMatches: new Set(),
-  allSwipes: {}, progress: {},  // everyone's, by uid
+  allSwipes: {},  // everyone's, by uid
   // UI
   screen: '', region: 'AU', flipped: false,
   myServices: [], allServices: false,  // services remembered on this phone, and whether to list every service
   invites: [], inviteCode: '', inviteFrom: '',  // invites sent to me, and the invite link I opened
+  invited: [],  // uids I invited to this session
   soloMode: false,
   soloKey:  '',
   navStack: [],  // navigation history for goBack()
@@ -1541,6 +1550,7 @@ function getFilteredMovies(){
   const f = S.filters, content = getActiveContent();
   return content.filter(m=>{
     if(f.genres.length   && !f.genres.includes(m[2]))   return false;
+    if(m[2]==='Anime'    && !f.genres.includes('Anime')) return false; // only for those who ask for it
     if(m[1]<f.yearFrom   || m[1]>f.yearTo)              return false;
     if(m[3]<f.minRating)                                 return false;
     if(f.person && ![m[4],m[5]].some(names=>names.toLowerCase().includes(f.person.toLowerCase()))) return false;
@@ -1595,6 +1605,7 @@ function initAuth(){
   };
   document.addEventListener('visibilitychange', ()=>{
     if(document.visibilityState==='hidden') _emergencySave();
+    else if(AUTH&&S.screen==='s-home') showOpenSession();
   });
   window.addEventListener('pagehide', _emergencySave);
   }
@@ -1622,7 +1633,7 @@ function updateHomeProfile(user){
       }
     });
   }
-  updateResumeButton();
+  showOpenSession();
   loadPairings(user.uid);
 }
 
@@ -1834,7 +1845,7 @@ function resetSession(){
   S.matches      = [];
   S.seenMatches  = new Set();
   S.allSwipes    = {};
-  S.progress     = {};
+  S.invited      = [];
   S.undoStack    = [];
   S.flipped      = false;
   useMyServices();
@@ -1921,18 +1932,46 @@ async function joinSession(code=document.getElementById('join-code').value.trim(
 }
 
 // The home screen offers this session again after a reload, until it is ended
-function rememberSession(){ storeSet('active_session',{uid:AUTH?.uid,code:S.code}); updateResumeButton(); }
-function forgetSession(){ storeSet('active_session',null); updateResumeButton(); }
+function rememberSession(){ storeSet('active_session',{uid:AUTH?.uid,code:S.code}); }
+function forgetSession(){ storeSet('active_session',null); showOpenSession(); }
 function activeSessionCode(){
   const active=storeGet('active_session');
   return active?.code&&active.uid===AUTH?.uid ? active.code : '';
 }
-function updateResumeButton(){
-  const btn=document.getElementById('resume-btn'), code=activeSessionCode();
-  btn.style.display=code?'block':'none';
-  btn.textContent=`Resume Session ${code} →`;
+async function resumeSession(toMatches){
+  await joinSession(activeSessionCode());
+  if(toMatches&&S.code) go('s-matches');
 }
-function resumeSession(){ joinSession(activeSessionCode()); }
+
+// How many of tonight's picks someone has swiped
+function swipedCount(session,uid){ return (session.picks||[]).filter(key=>session.swipes?.[uid]?.[key]).length; }
+
+// People swipe at different times, so the home screen says how far everyone is and what has matched
+async function showOpenSession(session){
+  const code=activeSessionCode(), box=document.getElementById('open-session'), fresh=document.getElementById('new-session-btn');
+  fresh.classList.toggle('btn-primary',!code); fresh.classList.toggle('btn-outline',!!code);
+  if(!code){ box.innerHTML=''; return; }
+  const data=session||await fbGet(`/sessions/${code}`)||{};
+  if(code!==activeSessionCode()) return;
+  const users=data.users||{}, others=Object.entries(users).filter(([uid])=>uid!==AUTH.uid), total=data.picks?.length||0;
+  const left=uid=>total-swipedCount(data,uid), mine=left(AUTH.uid);
+  const allDone=total>0&&others.length>0&&!mine&&others.every(([uid])=>!left(uid));
+  const likes=Object.keys(users).flatMap(uid=>Object.keys(data.swipes?.[uid]||{}).filter(key=>data.swipes[uid][key]==='right'));
+  const matches=new Set(likes.filter(key=>isMatch(likes.filter(k=>k===key).length,Object.keys(users).length,data.mode))).size;
+
+  const status=!total?(users[AUTH.uid]?.role==='member'?['Not started yet.']:['Choose your filters to start.']):allDone?['Everyone is done.']:[
+    mine?`You have ${mine} left.`:'You are done.',
+    ...others.map(([uid,u])=>left(uid)?`${esc(u.name)} has ${left(uid)} left.`:`${esc(u.name)} is done.`),
+    others.length?'':'Nobody else has joined yet.',
+  ];
+  box.innerHTML=`<div class="session-card">
+    <strong>${others.length?`Your session with ${esc(others.map(([,u])=>u.name).join(', '))}`:`Your session ${code}`}</strong>
+    <span>${status.join(' ')}</span>
+    ${matches?`<b>❤️ ${matches} match${matches>1?'es':''}${allDone?'':' so far'}</b>`:''}
+    <button class="btn btn-primary btn-full" onclick="resumeSession(${!!total&&!mine&&matches>0})">${
+      total&&mine?'Keep swiping':matches?'See your matches':'Open session'}</button>
+  </div>`;
+}
 
 // Save solo session history — liked titles only, no partner, no matches.
 // Uses same /pairings/{uid}/ path so loadPairings renders it automatically.
@@ -2036,7 +2075,7 @@ async function sendInvite(){
 function showWaiting(start){
   const family=S.mode==='family', btn=document.getElementById('w-go-filters-btn');
   document.getElementById('w-title').textContent=family?'Invite your group':'Invite your partner';
-  document.getElementById('w-sub').textContent=`They tap the link and land in this session.${family?' Up to 6 people can join.':''}`;
+  document.getElementById('w-sub').textContent=`They tap the link and land in this session.${family?' Up to 6 people can join.':''} You can swipe at different times.`;
   document.getElementById('w-code').textContent=S.code;
   document.getElementById('w-qr').innerHTML=qrSvg(inviteLink());
   btn.textContent=start?.label||'Set filters';
@@ -2050,7 +2089,7 @@ function updateWaiting(mode,members,max){
   const names=Object.entries(members).filter(([uid])=>uid!==AUTH?.uid).map(([,u])=>u.name), ready=names.length>0;
   document.getElementById('w-status').textContent=mode==='family'
     ?`${names.length+1} of ${max} here${ready?`: ${names.join(', ')}`:''}`
-    :ready?`${names[0]} is here`:'Waiting for your partner';
+    :ready?`${names[0]} is here`:'Not here yet. You can start without them.';
   document.getElementById('w-dot').classList.toggle('green',ready);
   const next=document.getElementById('w-go-filters-btn'), send=document.getElementById('w-send-btn');
   next.classList.toggle('btn-primary',ready);   next.classList.toggle('btn-outline',!ready);
@@ -2083,7 +2122,7 @@ async function inviteInApp(btn){
   const sent=await fbSet(`/invites/${uid}/${S.code}`,
     {by:AUTH.uid,from:S.myName.slice(0,30),contentType:S.contentType,at:Date.now()});
   btn.disabled=!!sent;
-  if(sent) btn.textContent=`✓ ${name} invited`;
+  if(sent){ btn.textContent=`✓ ${name} invited`; S.invited.push(uid); }
   toast(sent?`${name} will see it on their MovieMatch home screen`:'Could not send that. Use the invite link instead.',3500);
 }
 
@@ -2265,8 +2304,6 @@ function handleSync(data){
   // Filter sync
   if(data.filters&&S.screen==='s-filters'&&isGuest()){ receiveFilters(data.filters); syncFilters(); }
 
-  S.progress=data.progress||{};
-
   // Match detection — whoever completes a match celebrates in doSwipe, everyone else gets a message
   if(data.swipes){
     S.allSwipes=data.swipes;
@@ -2283,14 +2320,16 @@ function handleSync(data){
       if(S.screen!=='s-filters') toast(newMatches.length===1?`🎉 New match: ${newMatches[0]}`:`🎉 ${newMatches.length} new matches`,3000);
     }
     updateMatchCount();
+    if(newMatches.length&&S.screen==='s-matches') renderMatchesList();
     if(S.screen==='s-swipe'){
       const others=Object.keys(data.users||{}).filter(u=>u!==myUid);
       const el=document.getElementById('sw-partner-status');
-      if(el&&S.mode==='couples'&&others[0]) el.textContent=`${data.users[others[0]]?.name||'Partner'}: ${data.progress?.[others[0]]||0} swiped`;
-      else if(el&&S.mode==='family') el.textContent=others.map(u=>`${data.users[u]?.name||'?'}: ${data.progress?.[u]||0}`).join(' · ');
+      if(el&&S.mode==='couples'&&others[0]) el.textContent=`${data.users[others[0]]?.name||'Partner'}: ${swipedCount(data,others[0])} swiped`;
+      else if(el&&S.mode==='family') el.textContent=others.map(u=>`${data.users[u]?.name||'?'}: ${swipedCount(data,u)}`).join(' · ');
     }
   }
   if(S.screen==='s-swipe'&&S.queue.length&&S.myIdx>=S.queue.length) renderSwipe(); // others may still be adding matches
+  if(S.screen==='s-home') showOpenSession(data);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -2312,8 +2351,8 @@ function syncFilters(){
   document.getElementById('f-title').textContent=!guest?'Pick your mood':swiping?`${host} chose the filters`:`${host} is choosing the filters`;
   document.getElementById('f-sub').textContent=!guest
     ?`${isTV?'TV shows':'Movies'} in ${REGIONS[S.region]}${f.newest?', newest first':''}`
-    :swiping?'Only the host can change them.':'This updates live. You start together.';
-  setShown('filters-nav',swiping); setShown('filters-close-btn',!swiping);
+    :swiping?'Only the host can change them.':'This updates live. Swipe any time after they start.';
+  setShown('filters-later-btn',!S.soloMode); setShown('filters-nav',swiping); setShown('filters-close-btn',!swiping);
   setShown('filters-host',!guest); setShown('filters-summary',guest); setShown('start-btn',!guest);
   if(guest) document.getElementById('filters-summary').innerHTML=filterSummary()
     .map(([name,value])=>`<div><dt>${name}</dt><dd>${esc(value)}</dd></div>`).join('');
@@ -2473,18 +2512,25 @@ const TRAIT_WEIGHTS = {genre:1, decade:.5, director:1, actor:.5};
 
 function hasPicks(session){ return !!session.filtersLocked&&Array.isArray(session.picks); }
 
-// What everyone here swiped in the last six months, as {uid:{title key:'left' or 'right'}}. I can't read other
-// people's histories, so theirs come only from sessions we were in together.
+// What everyone in this session swiped in the last six months, as {uid:{title key:'left' or 'right'}}. I can't
+// read other people's histories, so theirs come only from sessions we were in together.
 async function loadHistory(){
-  const me=AUTH?.uid||'host', others=S.soloMode?[]:Object.keys(S.members).filter(uid=>uid!==me);
-  const history=Object.fromEntries([me,...others].map(uid=>[uid,{}]));
+  const me=AUTH?.uid||'host', here=S.soloMode?[]:Object.keys(S.members).filter(uid=>uid!==me);
   const past=Object.entries(await fbGet(`/pairings/${me}`)||{})
     .filter(([,p])=>(p.contentType||'movies')===S.contentType&&Date.now()-p.lastPlayed<SESSION_EXPIRY_MS)
     .sort(([,a],[,b])=>a.lastPlayed-b.lastPlayed); // the latest swipe on a title counts
-  const shared=await Promise.all(past.map(([code])=>others.length?fbGet(`/sessions/${code}/swipes`):null));
+  const shared=(await Promise.all(past.map(([code])=>S.soloMode?null:fbGet(`/sessions/${code}/swipes`))))
+    .map(swipes=>swipes?.[me]?swipes:{}); // without me in it, the code went to other people since
+
+  // Someone who joins later counts too: whoever I invited, or else the partner I last swiped with
+  let coming=S.soloMode||(S.mode==='couples'&&here.length)?[]:S.invited.filter(uid=>!here.includes(uid));
+  if(S.mode==='couples'&&!here.length&&!coming.length) coming=shared
+    .map((swipes,i)=>past[i][1].mode==='couples'?Object.keys(swipes).filter(uid=>uid!==me):[]).findLast(uids=>uids.length===1)||[];
+
+  const others=[...here,...coming], history=Object.fromEntries([me,...others].map(uid=>[uid,{}]));
   past.forEach(([,p],i)=>{
     Object.assign(history[me],p.mySwipes);
-    if(shared[i]?.[me]) others.forEach(uid=>Object.assign(history[uid],shared[i][uid]));
+    others.forEach(uid=>Object.assign(history[uid],shared[i][uid]));
   });
   Object.assign(history[me],S.mySwipes);
   others.forEach(uid=>Object.assign(history[uid],S.allSwipes[uid]));
@@ -2759,12 +2805,15 @@ function renderStreamingHTML(region,section){
 // ═══════════════════════════════════════════════════════════════════════════
 // 11. SWIPE
 // ═══════════════════════════════════════════════════════════════════════════
-// The end of the picks: choose from the matches, or get another round
+// The end of the picks: choose from the matches, wait for the others, or get another round
 function endCard(){
-  const n=S.soloMode?Object.values(S.mySwipes).filter(dir=>dir==='right').length:S.matches.length, me=AUTH?.uid||'host';
-  const behind=S.soloMode?[]:Object.entries(S.members).filter(([uid])=>uid!==me&&(S.progress[uid]||0)<S.queue.length);
+  const n=S.soloMode?Object.values(S.mySwipes).filter(dir=>dir==='right').length:S.matches.length;
+  const others=S.soloMode?[]:Object.entries(S.members).filter(([uid])=>uid!==(AUTH?.uid||'host'));
+  const session={picks:S.picks,swipes:S.allSwipes};
+  const behind=others.map(([uid,u])=>[u.name,S.picks.length-swipedCount(session,uid)]).filter(([,left])=>left>0);
+  const alone=!S.soloMode&&!others.length;
   const found=S.soloMode?`You liked ${n}.`:n?`${n} match${n>1?'es':''} to choose from.`:'No matches yet.';
-  const waiting=behind.map(([uid,u])=>`${esc(u.name)} has ${S.queue.length-(S.progress[uid]||0)} to go.`).join(' ');
+  const waiting=alone?'Nobody has joined yet.':behind.map(([name,left])=>`${esc(name)} has ${left} to go.`).join(' ');
   const host=Object.values(S.members).find(u=>u.role==='host')?.name||'The host';
   const see=S.soloMode
     ?'<button class="btn btn-primary btn-full" onclick="viewSoloLiked()">See what you liked</button>'
@@ -2773,9 +2822,11 @@ function endCard(){
     <img src="MovieMatch-Logo-Only.png" alt="" style="width:96px;height:auto">
     <h2>That's all ${S.queue.length}!</h2>
     <p>${found} ${waiting}</p>
+    ${behind.length?"<p>You can close the app. Check back later to see what you matched.</p>":''}
     ${n?see:''}
+    ${alone?'<button class="btn btn-primary btn-full" onclick="sendInvite()">Send invite link</button>':''}
     ${isGuest()?`<p>${esc(host)} can add ${PICKS} more.</p>`
-      :`<button class="btn ${n||behind.length?'btn-secondary':'btn-primary'} btn-full" onclick="morePicks(this)">${PICKS} more titles</button>`}
+      :`<button class="btn ${n||alone||behind.length?'btn-secondary':'btn-primary'} btn-full" onclick="morePicks(this)">${PICKS} more titles</button>`}
   </div>`;
 }
 
@@ -2919,7 +2970,7 @@ function doSwipe(dir){
     if(isMatch(likes,Object.keys(S.members).length,S.mode)){ recordMatches([key]); showMatchPopup(key); }
   }
   const uid=AUTH?.uid||'anon';
-  if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[key]:dir}); fbPatch(`/sessions/${S.code}/progress`,{[uid]:S.myIdx}); }
+  if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[key]:dir}); }
   updateMatchCount();
   if(S.code) autoSavePairing();      // coupled/family session
   else if(S.soloMode) autoSaveSolo(); // solo session
@@ -3683,7 +3734,7 @@ function closePerson(){ go(S.screen==='s-person'&&document.getElementById('match
 function swipeWithPerson(){
   if(isGuest()){ toast('Only the host can change filters'); return; }
   if(!_personTitles.length) return;
-  Object.assign(S.filters,{person:_personName,minRating:0}); // the button promised all of them
+  Object.assign(S.filters,{person:_personName,minRating:0,genres:[...new Set(_personTitles.map(m=>m[2]))]}); // the button promised all of them
   hideMatch(); go('s-filters'); toast(`Filtered to ${_personName}'s titles`);
 }
 
@@ -3754,7 +3805,7 @@ async function startGenreSession(genre, contentType){
 
 function openDiscover(){
   const content=getActiveContent(), swiped=new Set(Object.keys(S.mySwipes||{}));
-  const GENRE_EMOJI={'Action':'💥','Adventure':'🗺️','Animation':'🎨','Comedy':'😂','Documentary':'📽️','Drama':'🎭','Family':'👨‍👩‍👧','Horror':'👻','Romance':'❤️','Sci-Fi':'🚀','Thriller':'🔪','Reality':'📺','Western':'🤠'};
+  const GENRE_EMOJI={'Action':'💥','Adventure':'🗺️','Animation':'🎨','Anime':'🌸','Comedy':'😂','Documentary':'📽️','Drama':'🎭','Family':'👨‍👩‍👧','Horror':'👻','Romance':'❤️','Sci-Fi':'🚀','Thriller':'🔪','Reality':'📺','Western':'🤠'};
   const container=document.getElementById('discover-content'); container.innerHTML='';
   const toggle=document.createElement('div'); toggle.style.cssText='display:flex;gap:8px;margin-bottom:16px;margin-top:8px';
   toggle.innerHTML=`<button class="btn ${S.contentType!=='tv'?'btn-primary':'btn-outline'}" style="flex:1;font-size:13px" onclick="S.contentType='movies';openDiscover()">Movies</button><button class="btn ${S.contentType==='tv'?'btn-primary':'btn-outline'}" style="flex:1;font-size:13px" onclick="S.contentType='tv';openDiscover()">TV Shows</button>`;

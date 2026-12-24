@@ -62,15 +62,15 @@ test('a stranger still cannot join a full session', async () => {
 
 test('home offers to resume until the session is ended', async () => {
   const app = openApp(liveSession());
-  const resumeShown = () => {
-    app.run('updateHomeProfile(AUTH)');
-    return app.run("document.getElementById('resume-btn').style.display") !== 'none';
+  const resumeShown = async () => {
+    await app.run('showOpenSession()');
+    return app.run("document.getElementById('open-session').innerHTML") !== '';
   };
-  assert.equal(resumeShown(), false);
+  assert.equal(await resumeShown(), false);
   await app.run("joinSession('1234')");
-  assert.equal(resumeShown(), true);
+  assert.equal(await resumeShown(), true);
   await app.run('leaveSession()');
-  assert.equal(resumeShown(), false);
+  assert.equal(await resumeShown(), false);
 });
 
 test('a guest cannot change the filters for everyone', () => {

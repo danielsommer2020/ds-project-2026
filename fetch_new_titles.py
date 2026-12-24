@@ -25,6 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 API_KEY    = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE       = 'https://api.themoviedb.org/3'
 REGIONS    = ['AU','US','GB','NZ','CA']
+ANIME_LANGUAGES = {'ja','zh','cn','ko'}
 LANGUAGES  = ['en','es','fr','ko','ja']   # English, Spanish, French, Korean, Japanese
 NEW_MOVIES = 150
 NEW_SHOWS  = 100
@@ -97,6 +98,12 @@ def map_genre(genre_ids, genre_map):
     for p in PRIORITY:
         if p in mapped: return p
     return mapped[0] if mapped else 'Drama'
+
+def own_category(details, genre_map):
+    """'Anime' or 'Western' for a title that belongs there, whatever else it is."""
+    genre_ids = [g['id'] for g in details.get('genres', [])]
+    if 16 in genre_ids and details.get('original_language') in ANIME_LANGUAGES: return 'Anime'
+    return 'Western' if map_genre(genre_ids, genre_map) == 'Western' else None
 
 class Known:
     """The titles already in the database, by TMDB id and by title + year."""
@@ -204,7 +211,8 @@ def shared_fields(details, genre_map):
     return {
         'title':  (details.get('title') or details['name']).strip(),
         'year':   int(released(details)[:4]),
-        'genre':  map_genre([g['id'] for g in details.get('genres', [])], genre_map),
+        'genre':  own_category(details, genre_map)
+                  or map_genre([g['id'] for g in details.get('genres', [])], genre_map),
         'rating': round(float(details.get('vote_average', 0)), 1),
         'votes':  details.get('vote_count', 0),
         'cast':   ', '.join(c['name'] for c in people.get('cast', [])[:5]),

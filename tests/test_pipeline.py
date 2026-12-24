@@ -159,6 +159,27 @@ def test_streaming_refresh_updates_the_film_and_files_westerns(monkeypatch):
     assert film['votes'] == 900
 
 
+@pytest.mark.parametrize(
+    ('language', 'genre_ids', 'category'),
+    [
+        ('ja', [16, 10765], 'Anime'),
+        ('zh', [10759, 16], 'Anime'),
+        ('en', [16, 10751], None),
+        ('ja', [18], None),
+        ('en', [37], 'Western'),
+    ],
+)
+def test_anime_and_westerns_get_their_own_category(language, genre_ids, category):
+    details = {
+        'original_language': language,
+        'genres': [{'id': genre_id} for genre_id in genre_ids],
+    }
+    assert (
+        fetch_new_titles.own_category(details, fetch_new_titles.TV_GENRE_MAP)
+        == category
+    )
+
+
 def test_refresh_images_drops_a_poster_and_trailer_from_another_film():
     details = {
         'poster_path': '/wild.jpg',

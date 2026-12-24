@@ -3,7 +3,7 @@
 MovieMatch — Fast Incremental Streaming + Ratings Fetcher (Movies)
 ------------------------------------------------------------------
 Fetches streaming availability AND age ratings (AU/US/GB) per movie.
-Also refreshes posters, trailers, summaries and vote counts, and files westerns under Western.
+Also refreshes posters, trailers, summaries and vote counts, and files anime and westerns under their own categories.
 Uses async/parallel requests — 10x faster than sequential.
 
 First run:  ~5-8 minutes
@@ -17,7 +17,7 @@ import asyncio, aiohttp, json, time, sys, os
 from pathlib import Path
 from datetime import datetime, timezone
 
-from fetch_new_titles import GENRE_MAP, map_genre, refresh_images, refresh_plot
+from fetch_new_titles import GENRE_MAP, own_category, refresh_images, refresh_plot
 
 API_KEY    = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE       = 'https://api.themoviedb.org/3'
@@ -63,8 +63,7 @@ async def process_movie(session, movie, semaphore):
                               {'append_to_response': 'watch/providers,release_dates,videos'})
         if not details: return False  # keep last week's data and try again next week
 
-        if map_genre([g['id'] for g in details.get('genres', [])], GENRE_MAP) == 'Western':
-            movie['genre'] = 'Western'
+        movie['genre'] = own_category(details, GENRE_MAP) or movie['genre']
         movie['poster'], movie['trailer'] = refresh_images(
             details, movie.get('poster', ''), movie.get('trailer', ''))
         movie['plot'] = refresh_plot(details, movie.get('plot', ''))

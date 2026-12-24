@@ -3,7 +3,7 @@
 MovieMatch — Streaming, Ratings + Creators Fetcher (TV Shows)
 --------------------------------------------------------------------
 Fetches streaming availability, age ratings (AU/US/GB) and creators for every TV show.
-Also refreshes posters, trailers, summaries and vote counts, and files westerns under Western.
+Also refreshes posters, trailers, summaries and vote counts, and files anime and westerns under their own categories.
 
 Usage:
     python3 fetch_tv_streaming.py
@@ -13,7 +13,7 @@ import asyncio, aiohttp, json, time, sys, os
 from pathlib import Path
 from datetime import datetime, timezone
 
-from fetch_new_titles import TV_GENRE_MAP, map_genre, refresh_images, refresh_plot
+from fetch_new_titles import TV_GENRE_MAP, own_category, refresh_images, refresh_plot
 
 API_KEY        = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE           = 'https://api.themoviedb.org/3'
@@ -48,8 +48,7 @@ async def process_show(session, show, semaphore):
         if not details: return False  # keep last week's data and try again next week
 
         show[4] = next((c['name'] for c in details.get('created_by', [])), '')
-        if map_genre([g['id'] for g in details.get('genres', [])], TV_GENRE_MAP) == 'Western':
-            show[2] = 'Western'
+        show[2] = own_category(details, TV_GENRE_MAP) or show[2]
         show[7], show[9] = refresh_images(details, show[7], show[9])
         show[6] = refresh_plot(details, show[6])
 
