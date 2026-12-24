@@ -1276,6 +1276,11 @@ const CFG = {
   tmdbKey: '12fcc24f6de2c9f3ddeec1aad8ba2146'
 };
 
+// ── HTML ESCAPING ─────────────────────────────────────────────────────────
+// Wrap every name, title or other outside text placed inside an HTML string.
+const HTML_ESCAPES = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+function esc(text){ return String(text??'').replace(/[&<>"']/g, c=>HTML_ESCAPES[c]); }
+
 // ── STREAMING PROVIDERS ───────────────────────────────────────────────────
 // ── Parental control — allowed ratings per region ────────────────────────
 const PARENTAL_ALLOWED = {
@@ -1609,7 +1614,7 @@ function updateHomeProfile(user){
     fbGet(`/users/${user.uid}/photoBase64`).then(data=>{
       if(data&&av){
         av.style.background='transparent';
-        av.innerHTML=`<img src="${data}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;display:block">`;
+        av.innerHTML=`<img src="${esc(data)}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;display:block">`;
       }
     });
   }
@@ -2005,7 +2010,7 @@ function soloTest(){
 function updateMembersList(users){
   const el=document.getElementById('w-members-list'); if(!el) return;
   el.innerHTML=Object.entries(users||{}).map(([,u])=>
-    `<div class="status-dot"><div class="dot green"></div><span>${u.name}${u.role==='host'?' (host)':''}</span></div>`
+    `<div class="status-dot"><div class="dot green"></div><span>${esc(u.name)}${u.role==='host'?' (host)':''}</span></div>`
   ).join('');
 }
 
@@ -2347,7 +2352,7 @@ function updateDirectorFilter(){
   const val=document.getElementById('director-input').value.trim();
   S.filters.director=val;
   const dl=document.getElementById('director-options');
-  if(val.length>=2){ const t=new Set(); MOVIES.forEach(m=>{ if(m[4].toLowerCase().includes(val.toLowerCase())) t.add(m[4]); }); dl.innerHTML=[...t].slice(0,10).map(v=>`<option value="${v.replace(/"/g,'&quot;')}"></option>`).join(''); }
+  if(val.length>=2){ const t=new Set(); MOVIES.forEach(m=>{ if(m[4].toLowerCase().includes(val.toLowerCase())) t.add(m[4]); }); dl.innerHTML=[...t].slice(0,10).map(v=>`<option value="${esc(v)}"></option>`).join(''); }
   else dl.innerHTML='';
   updateFilter();
 }
@@ -2356,7 +2361,7 @@ function updateActorFilter(){
   const val=document.getElementById('actor-input').value.trim();
   S.filters.actor=val;
   const dl=document.getElementById('actor-options');
-  if(val.length>=2){ const t=new Set(); getActiveContent().forEach(m=>{ m[5].split(',').forEach(a=>{ const n=a.trim(); if(n.toLowerCase().includes(val.toLowerCase())) t.add(n); }); }); dl.innerHTML=[...t].slice(0,10).map(v=>`<option value="${v.replace(/"/g,'&quot;')}"></option>`).join(''); }
+  if(val.length>=2){ const t=new Set(); getActiveContent().forEach(m=>{ m[5].split(',').forEach(a=>{ const n=a.trim(); if(n.toLowerCase().includes(val.toLowerCase())) t.add(n); }); }); dl.innerHTML=[...t].slice(0,10).map(v=>`<option value="${esc(v)}"></option>`).join(''); }
   else dl.innerHTML='';
   updateFilter();
 }
@@ -2599,7 +2604,7 @@ function ratingBadge(movie){
   const r = getRating(movie);
   if(!r) return '';
   const cls = 'rb-' + r.replace(/[^a-zA-Z0-9\-\+]/g,'');
-  return `<span class="rating-badge ${cls}">${r}</span>`;
+  return `<span class="rating-badge ${cls}">${esc(r)}</span>`;
 }
 
 // Render streaming badges from LOCAL data (index 10) — instant, no API call
@@ -2643,10 +2648,10 @@ function renderStreamingHTML(region,section){
   section.style.display='block';
   let h=`<div class="streaming-label">Where to Watch (${S.region})</div><div class="streaming-providers">`;
   const providers=flat.length?flat:[...rent,...buy].slice(0,4);
-  providers.forEach(p=>{ const logo=p.logo_path?`<img class="provider-logo" src="https://image.tmdb.org/t/p/w45${p.logo_path}" alt="${p.provider_name}">`:''; h+=`<div class="provider-chip"${!flat.length?' style="opacity:.7"':''}>${logo}${p.provider_name}</div>`; });
+  providers.forEach(p=>{ const logo=p.logo_path?`<img class="provider-logo" src="https://image.tmdb.org/t/p/w45${esc(p.logo_path)}" alt="${esc(p.provider_name)}">`:''; h+=`<div class="provider-chip"${!flat.length?' style="opacity:.7"':''}>${logo}${esc(p.provider_name)}</div>`; });
   h+='</div>';
   if(!flat.length&&(rent.length||buy.length)) h+='<div class="streaming-none" style="margin-top:4px;font-size:11px">Rent/Buy only</div>';
-  if(link) h+=`<a class="streaming-link" href="${link}" target="_blank">All options on TMDB →</a>`;
+  if(String(link).startsWith('https://www.themoviedb.org/')) h+=`<a class="streaming-link" href="${esc(link)}" target="_blank">All options on TMDB →</a>`;
   section.innerHTML=h;
 }
 
@@ -2675,15 +2680,15 @@ function renderSwipe(){
     const plot=(movie[6]||'').replace(/`/g,"'");
     const posterUrl=(movie[7]||'').includes('image.tmdb.org')?movie[7]:'';
     const posterHTML=posterUrl
-      ?`<div class="card-img-wrap"><img class="card-img" src="${posterUrl}" alt="${movie[0].replace(/"/g,'&quot;')}" loading="lazy"></div>`
-      :`<div class="card-no-img" id="noposter-${i}"><div style="font-size:40px">🎬</div><div class="ni-title">${movie[0]}</div><div class="ni-year">${movie[1]}</div></div>`;
+      ?`<div class="card-img-wrap"><img class="card-img" src="${esc(posterUrl)}" alt="${esc(movie[0])}" loading="lazy"></div>`
+      :`<div class="card-no-img" id="noposter-${i}"><div style="font-size:40px">🎬</div><div class="ni-title">${esc(movie[0])}</div><div class="ni-year">${movie[1]}</div></div>`;
     const isTV=S.contentType==='tv';
     const castLinks=movie[5]?movie[5].split(',').map(a=>
-      `<span onclick="event.stopPropagation();openPerson('${a.trim().replace(/'/g,"\\'")}','actor')"
+      `<span onclick="event.stopPropagation();openPerson(this.dataset.name,'actor')" data-name="${esc(a.trim())}"
              onpointerdown="event.stopPropagation()"
              style="cursor:pointer;text-decoration:underline;color:var(--muted2);
                     display:inline-block;padding:2px 4px;min-height:28px;line-height:1.6"
-             data-interactive="true">${a.trim()}</span>`
+             data-interactive="true">${esc(a.trim())}</span>`
     ).join(', '):'';
     card.innerHTML=`
       <div class="card-inner">
@@ -2697,13 +2702,13 @@ function renderSwipe(){
                 <span style="font-size:13px;color:#fbbf24;font-weight:700">★ ${movie[3]}</span>
               </div>
             </div>
-            <div class="card-title">${movie[0]}</div>
+            <div class="card-title">${esc(movie[0])}</div>
             <div class="card-meta" style="margin-top:3px">
               <span>${movie[1]}</span>
               ${movie[8]>0?`<span>·</span><span>${movie[8]} min</span>`:''}
-              <span>·</span><span style="color:var(--muted2)">Dir: ${movie[4]}</span>
+              <span>·</span><span style="color:var(--muted2)">Dir: ${esc(movie[4])}</span>
             </div>
-            <div class="card-cast">🎭 ${movie[5]}</div>
+            <div class="card-cast">🎭 ${esc(movie[5])}</div>
             <div style="font-size:10px;color:var(--muted2);margin-top:4px;text-align:right;opacity:.6">Tap to see summary →</div>
           </div>
         </div>
@@ -2712,22 +2717,22 @@ function renderSwipe(){
             <span class="cb-genre">${movie[2]}</span>
             ${ratingBadge(movie)}
           </div>
-          <div class="cb-title">${movie[0]}</div>
+          <div class="cb-title">${esc(movie[0])}</div>
           <div class="cb-meta">
             <span style="color:#fbbf24;font-weight:700">★ ${movie[3]}</span>
             <span>·</span><span>${movie[1]}</span>
             ${movie[8]>0?`<span>·</span><span>${movie[8]} min</span>`:''}
           </div>
-          <div class="cb-plot">${plot||'No summary available.'}</div>
+          <div class="cb-plot">${esc(plot)||'No summary available.'}</div>
           ${movie[4]?`<div class="cb-dir"
-             onclick="event.stopPropagation();openPerson('${movie[4].replace(/'/g,"\\'")}','director')"
+             onclick="event.stopPropagation();openPerson(this.dataset.name,'director')" data-name="${esc(movie[4])}"
              onpointerdown="event.stopPropagation()"
              style="cursor:pointer;text-decoration:underline;padding:4px 0;min-height:32px"
-             data-interactive="true">${isTV?'📺':'🎬'} ${movie[4]}</div>`:''}
+             data-interactive="true">${isTV?'📺':'🎬'} ${esc(movie[4])}</div>`:''}
           ${movie[5]?`<div class="cb-cast">🎭 ${castLinks}</div>`:''}
           ${isTV&&movie[11]?`<div class="cb-dir" style="color:var(--muted)">📅 ${movie[11]} season${movie[11]!==1?'s':''} · ${movie[12]||''}</div>`:''}
           ${movie[9]
-            ?`<a class="trailer-btn" href="https://www.youtube.com/watch?v=${movie[9]}"
+            ?`<a class="trailer-btn" href="https://www.youtube.com/watch?v=${esc(movie[9])}"
                target="_blank" rel="noopener"
                onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()">
                ▶ Watch Trailer on YouTube</a>`
@@ -3037,9 +3042,9 @@ function showMatchPopup(title){
   const wrap=document.getElementById('match-img-wrap');
   const posterUrl=(movie[7]||'').includes('image.tmdb.org')?movie[7]:'';
   wrap.innerHTML=posterUrl
-    ?`<img style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block" src="${posterUrl}" alt="${movie[0]}">`
+    ?`<img style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block" src="${esc(posterUrl)}" alt="${esc(movie[0])}">`
     :'<div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--muted2);font-size:48px">🎬</div>';
-  if(!posterUrl) getPoster(movie[0],movie[1],movie[7]||'').then(url=>{ if(url) wrap.innerHTML=`<img style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block" src="${url}" alt="${movie[0]}">`; });
+  if(!posterUrl) getPoster(movie[0],movie[1],movie[7]||'').then(url=>{ if(url) wrap.innerHTML=`<img style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block" src="${esc(url)}" alt="${esc(movie[0])}">`; });
   document.getElementById('match-title').textContent=movie[0];
   document.getElementById('match-meta').textContent=`${movie[1]} · ★ ${movie[3]} · ${movie[2]}${movie[8]>0?' · '+movie[8]+' min':''}`;
 
@@ -3053,7 +3058,7 @@ function showMatchPopup(title){
 
   // Clickable director
   const dirEl=document.getElementById('mb-director');
-  if(movie[4]) dirEl.innerHTML=`<span style="cursor:pointer;text-decoration:underline;color:var(--muted2)" onclick="event.stopPropagation();openPerson('${movie[4].replace(/'/g,"\\'")}','director')">${isTV?'📺':'🎬'} ${movie[4]}</span>`;
+  if(movie[4]) dirEl.innerHTML=`<span style="cursor:pointer;text-decoration:underline;color:var(--muted2)" onclick="event.stopPropagation();openPerson(this.dataset.name,'director')" data-name="${esc(movie[4])}">${isTV?'📺':'🎬'} ${esc(movie[4])}</span>`;
   else dirEl.textContent='';
   if(isTV&&movie[11]) dirEl.textContent+=(movie[4]?' · ':'')+`${movie[11]} season${movie[11]!==1?'s':''} · ${movie[12]||''}`;
 
@@ -3061,13 +3066,13 @@ function showMatchPopup(title){
   const castEl=document.getElementById('mb-cast');
   if(movie[5]){
     const actors=movie[5].split(',').map(a=>a.trim()).filter(Boolean);
-    castEl.innerHTML='🎭 '+actors.map(a=>`<span style="cursor:pointer;text-decoration:underline;color:var(--muted2)" onclick="event.stopPropagation();openPerson('${a.replace(/'/g,"\\'")}','actor')">${a}</span>`).join(', ');
+    castEl.innerHTML='🎭 '+actors.map(a=>`<span style="cursor:pointer;text-decoration:underline;color:var(--muted2)" onclick="event.stopPropagation();openPerson(this.dataset.name,'actor')" data-name="${esc(a)}">${esc(a)}</span>`).join(', ');
   } else castEl.textContent='';
 
   // Trailer button
   const trailerEl=document.getElementById('mb-trailer');
   trailerEl.innerHTML=movie[9]
-    ?`<a class="trailer-btn" href="https://www.youtube.com/watch?v=${movie[9]}" target="_blank" rel="noopener" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()">▶ Watch Trailer on YouTube</a>`
+    ?`<a class="trailer-btn" href="https://www.youtube.com/watch?v=${esc(movie[9])}" target="_blank" rel="noopener" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()">▶ Watch Trailer on YouTube</a>`
     :'<div class="trailer-none">No trailer available</div>';
 
   // Streaming
@@ -3093,7 +3098,8 @@ function _renderMatchButtons(movie){
   const btns = document.getElementById('match-action-btns');
   if(!btns) return;
   const genre  = movie[2];
-  const type   = S.contentType === 'tv' ? 'TV Shows' : 'Movies';
+  const contentType = S.contentType === 'tv' ? 'tv' : 'movies';
+  const type   = contentType === 'tv' ? 'TV Shows' : 'Movies';
   const source = window._popupSource || S.screen;
   const safeGenre = genre.replace(/'/g,"\\\'");
 
@@ -3101,7 +3107,7 @@ function _renderMatchButtons(movie){
     // Opened from Discover genre catalog
     btns.innerHTML = `
       <button class="btn btn-primary btn-full"
-        onclick="startGenreSession('${safeGenre}','${S.contentType}')">
+        onclick="startGenreSession('${safeGenre}','${contentType}')">
         Start ${genre} ${type} Session →
       </button>
       <button class="btn btn-secondary btn-full"
@@ -3121,7 +3127,7 @@ function _renderMatchButtons(movie){
     // Opened from More Like This grid — back simply closes popup, grid stays visible
     btns.innerHTML = `
       <button class="btn btn-primary btn-full"
-        onclick="startGenreSession('${safeGenre}','${S.contentType}')">
+        onclick="startGenreSession('${safeGenre}','${contentType}')">
         Swipe more ${genre} ${type} →
       </button>
       <button class="btn btn-secondary btn-full"
@@ -3131,7 +3137,7 @@ function _renderMatchButtons(movie){
     // Browsing history / matches list — all modes return to session history
     btns.innerHTML = `
       <button class="btn btn-primary btn-full"
-        onclick="startGenreSession('${safeGenre}','${S.contentType}')">
+        onclick="startGenreSession('${safeGenre}','${contentType}')">
         Swipe more ${genre} ${type} →
       </button>
       <button class="btn btn-secondary btn-full"
@@ -3192,8 +3198,8 @@ function renderMatchesList(){
     const card=document.createElement('div');
     card.className='match-card'; card.style.cursor='pointer';
     const posterUrl=(movie[7]||'').includes('image.tmdb.org')?movie[7]:'';
-    card.innerHTML=(posterUrl?`<img class="match-card-img" src="${posterUrl}" alt="${movie[0]}" loading="lazy">`:`<div class="match-card-no-img" id="mc-${title.replace(/[^a-z0-9]/gi,'_')}">🎬</div>`)
-      +`<div class="match-card-info"><div class="match-card-title">${movie[0]}</div><div class="match-card-meta">★ ${movie[3]} · ${movie[1]} · ${movie[2]}</div></div>`;
+    card.innerHTML=(posterUrl?`<img class="match-card-img" src="${esc(posterUrl)}" alt="${esc(movie[0])}" loading="lazy">`:`<div class="match-card-no-img" id="mc-${title.replace(/[^a-z0-9]/gi,'_')}">🎬</div>`)
+      +`<div class="match-card-info"><div class="match-card-title">${esc(movie[0])}</div><div class="match-card-meta">★ ${movie[3]} · ${movie[1]} · ${movie[2]}</div></div>`;
     card.addEventListener('click',()=>showMatchPopup(title));
     grid.appendChild(card);
     if(!posterUrl) getPoster(movie[0],movie[1],'').then(url=>{ if(!url) return; const id=title.replace(/[^a-z0-9]/gi,'_'); const el=document.getElementById('mc-'+id); if(el){ const img=document.createElement('img'); img.className='match-card-img'; img.src=url; img.alt=title; el.replaceWith(img); } });
@@ -3261,10 +3267,10 @@ async function loadPairings(uid){
     const last=folder.lastPlayed?new Date(folder.lastPlayed).toLocaleDateString():'Never';
     card.innerHTML=`
       <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0">${folder.partnerName.charAt(0).toUpperCase()}</div>
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0">${esc(folder.partnerName.charAt(0).toUpperCase())}</div>
         <div style="flex:1;min-width:0;text-align:left">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div class="pairing-title">${folder.partnerName}</div>
+            <div class="pairing-title">${esc(folder.partnerName)}</div>
             <span style="font-size:11px;color:var(--muted2)">${last}</span>
           </div>
           <div style="font-size:12px;color:var(--muted);margin-top:3px">${sc} session${sc!==1?'s':''}</div>
@@ -3383,9 +3389,9 @@ function openPartnerFolder(safeKey){
   summary.style.marginBottom = '16px';
   summary.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px">
-      <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff">${folder.partnerName.charAt(0).toUpperCase()}</div>
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff">${esc(folder.partnerName.charAt(0).toUpperCase())}</div>
       <div>
-        <div style="font-weight:700;font-size:16px">${folder.partnerName}</div>
+        <div style="font-weight:700;font-size:16px">${esc(folder.partnerName)}</div>
         <div style="font-size:12px;color:var(--muted);margin-top:2px">${sessions.length} session${sessions.length!==1?'s':''} · ${folder.allMatches.size} total match${folder.allMatches.size!==1?'es':''}</div>
       </div>
     </div>`;
@@ -3413,8 +3419,8 @@ function openPartnerFolder(safeKey){
           <div style="font-weight:700;font-size:15px">${date}</div>
           <div style="font-size:12px;color:var(--muted);margin-top:3px">
             ${session.genre
-              ? `<span style="background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-right:5px">${session.genre}</span>`
-              : ''}Session ${code || '#'+(i+1)}
+              ? `<span style="background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-right:5px">${esc(session.genre)}</span>`
+              : ''}Session ${esc(code) || '#'+(i+1)}
           </div>
         </div>
         <div style="text-align:right">
@@ -3451,7 +3457,7 @@ function openHistory(pid,pairing){
   _historyData=pairing;
   if(pairing.contentType) S.contentType=pairing.contentType;
   const name=pairing.partnerName||'Partner';
-  document.getElementById('history-title').innerHTML=`<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff">${name.charAt(0).toUpperCase()}</span>${name}</span>`;
+  document.getElementById('history-title').innerHTML=`<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff">${esc(name.charAt(0).toUpperCase())}</span>${esc(name)}</span>`;
   document.querySelectorAll('.htab').forEach(t=>t.classList.remove('active'));
 
   const isSolo     = pairing.mode === 'solo';
@@ -3487,8 +3493,8 @@ function showHistoryTab(tab){
     const movie=findTitle(title); if(!movie) return;
     const card=document.createElement('div'); card.className='match-card'; card.style.cursor='pointer';
     const posterUrl=(movie[7]||'').includes('image.tmdb.org')?movie[7]:'';
-    card.innerHTML=(posterUrl?`<img class="match-card-img" src="${posterUrl}" alt="${movie[0]}" loading="lazy">`:`<div class="match-card-no-img">🎬</div>`)
-      +`<div class="match-card-info"><div class="match-card-title">${movie[0]}</div><div class="match-card-meta">★ ${movie[3]} · ${movie[1]}</div></div>`;
+    card.innerHTML=(posterUrl?`<img class="match-card-img" src="${esc(posterUrl)}" alt="${esc(movie[0])}" loading="lazy">`:`<div class="match-card-no-img">🎬</div>`)
+      +`<div class="match-card-info"><div class="match-card-title">${esc(movie[0])}</div><div class="match-card-meta">★ ${movie[3]} · ${movie[1]}</div></div>`;
     card.addEventListener('click',()=>showMatchPopup(title));
     grid.appendChild(card);
   });
@@ -3552,7 +3558,7 @@ function openPerson(name,type){
   if(btn) btn.textContent=`Swipe ${_personTitles.length} titles →`;
   const grid=document.getElementById('person-grid'); grid.innerHTML='';
   if(!_personTitles.length){ grid.innerHTML='<div class="text-muted text-sm" style="grid-column:span 3;text-align:center;padding:20px">No titles found</div>'; }
-  else{ _personTitles.forEach(movie=>{ const card=document.createElement('div'); card.className='person-card'; const pu=(movie[7]||'').includes('image.tmdb.org')?movie[7]:''; card.innerHTML=(pu?`<img class="person-card-img" src="${pu}" alt="${movie[0]}" loading="lazy">`:`<div class="person-card-img" style="display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div>`)+`<div class="person-card-info"><div class="person-card-title">${movie[0]}</div><div class="person-card-meta">★${movie[3]} · ${movie[1]}</div></div>`; card.addEventListener('click',()=>showMatchPopup(movie[0])); grid.appendChild(card); }); }
+  else{ _personTitles.forEach(movie=>{ const card=document.createElement('div'); card.className='person-card'; const pu=(movie[7]||'').includes('image.tmdb.org')?movie[7]:''; card.innerHTML=(pu?`<img class="person-card-img" src="${esc(pu)}" alt="${esc(movie[0])}" loading="lazy">`:`<div class="person-card-img" style="display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div>`)+`<div class="person-card-info"><div class="person-card-title">${esc(movie[0])}</div><div class="person-card-meta">★${movie[3]} · ${movie[1]}</div></div>`; card.addEventListener('click',()=>showMatchPopup(movie[0])); grid.appendChild(card); }); }
   hideMatch(); go('s-person');
 }
 
@@ -3729,10 +3735,10 @@ function _renderRecGrid(titles, source, isRestore){
     const card=document.createElement('div'); card.className='rec-card';
     const pu=(movie[7]||'').includes('image.tmdb.org')?movie[7]:'';
     card.innerHTML=(pu
-      ?`<img class="rec-card-img" src="${pu}" alt="${movie[0]}" loading="lazy">`
+      ?`<img class="rec-card-img" src="${esc(pu)}" alt="${esc(movie[0])}" loading="lazy">`
       :`<div class="rec-card-img" style="display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div>`)
       +`<div class="rec-card-body">
-          <div class="rec-card-title">${movie[0]}</div>
+          <div class="rec-card-title">${esc(movie[0])}</div>
           <div class="rec-card-meta">★${movie[3]} · ${movie[1]} · ${movie[2]}</div>
         </div>`;
     card.addEventListener('click', e=>{
