@@ -1,0 +1,39 @@
+# TMDB ids of TV shows to always bring in, whatever they score. Add your own on a new line.
+2303    # Hawaii Five-O
+397     # The Dukes of Hazzard
+40      # Dallas
+1823    # The Love Boat
+1964    # The Jeffersons
+734     # Magnum, P.I.
+42699   # Dekalog
+
+# Star Wars
+82856   # The Mandalorian
+83867   # Andor
+114461  # Ahsoka
+115036  # The Book of Boba Fett
+92830   # Obi-Wan Kenobi
+114479  # The Acolyte
+202879  # Skeleton Crew
+4194    # The Clone Wars
+3122    # Clone Wars (2003)
+60554   # Rebels
+79093   # Resistance
+105971  # The Bad Batch
+114478  # Visions
+289324  # Visions Presents: The Ninth Jedi
+289219  # Maul: Shadow Lord
+203085  # Tales of the Jedi
+251091  # Tales of the Empire
+288055  # Tales of the Underworld
+202998  # Young Jedi Adventures
+71412   # Forces of Destiny
+25      # Droids
+3478    # Ewoks
+61513   # LEGO: The Yoda Chronicles
+63722   # LEGO: Droid Tales
+66487   # LEGO: The Resistance Rises
+66837   # LEGO: The Freemaker Adventures
+83558   # LEGO: All-Stars
+253760  # LEGO: Rebuild the Galaxy
+289411  # LEGO: Rebuild the Galaxy, Pieces of the Past

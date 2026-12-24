@@ -9,7 +9,6 @@ select = ["B", "E9", "F", "S"]
 
 # Findings that predate these checks. Delete a line once its file is fixed.
 [tool.ruff.lint.per-file-ignores]
-"fetch_new_titles.py" = ["F541"]
 "fetch_tv_streaming.py" = ["F541"]
 "rebuild_app.py" = ["F541", "S110"]
 "test_*.py" = ["S101", "S603"]

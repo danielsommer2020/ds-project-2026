@@ -2,34 +2,51 @@
 """
 MovieMatch — Weekly New Titles Fetcher
 ---------------------------------------
-Fetches 100 new movies + 40 new TV shows from TMDB each week.
-Sources: Trending (week), Now Playing, Popular, Top Rated — newest first.
-Filters: 7.0+ rating, English/Spanish/French/Korean/Japanese only.
-Deduplication: skips any title already in the database (by title + year).
-Also fetches streaming data for every new title in the same pass.
+Every run brings in, skipping anything already in the database:
+  1. Everything in wanted_films.txt and wanted_shows.txt, and the WANTED lists below
+  2. Every highly rated title from 1960 to 1985, and every highly rated western
+  3. Up to 150 movies + 100 TV shows: the past year first, then the best known
+"Highly rated" is a TMDB score of 7.0+ from at least 300 people.
+Streaming data, age ratings and creators are filled in by the two scripts run next.
 
-Runtime: ~1-2 minutes total
 Run:     python3 fetch_new_titles.py
 Outputs: movie_database_streaming.json (updated)
          tvshows.json (updated)
-Then:    python3 rebuild_app.py movie_database_streaming.json
+Then:    python3 fetch_streaming.py
+         python3 fetch_tv_streaming.py
+         python3 rebuild_app.py movie_database_streaming.json
          python3 rebuild_tv.py
 """
 
 import asyncio, aiohttp, json, time, sys, os, unicodedata
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from difflib import SequenceMatcher
 
 API_KEY    = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE       = 'https://api.themoviedb.org/3'
 REGIONS    = ['AU','US','GB','NZ','CA']
-LANGUAGES  = {'en','es','fr','ko','ja'}   # English, Spanish, French, Korean, Japanese
-MIN_RATING = 7.0
-NEW_MOVIES = 100   # increased from 40
-NEW_SHOWS  = 40
+LANGUAGES  = ['en','es','fr','ko','ja']   # English, Spanish, French, Korean, Japanese
+NEW_MOVIES = 150
+NEW_SHOWS  = 100
 CONCURRENT = 10
-MOVIE_PAGES = 5    # pages per source (5 × 20 × 4 sources = 400 candidates)
-SHOW_PAGES  = 4    # pages per source (4 × 20 × 4 sources = 320 candidates)
+FIRST_YEAR = 1950  # the app's year filter starts here
+
+HIGHLY_RATED = {'vote_average.gte': 7, 'vote_count.gte': 300}
+CLASSIC_YEARS = ('1960-01-01', '1985-12-31')
+CLASSIC_SHOW_VOTES = 100  # shows this old get fewer votes than films do
+
+# Always brought in, whatever they score. Add a TMDB id to bring in more.
+WANTED_FILMS       = Path(__file__).with_name('wanted_films.txt')
+WANTED_SHOWS       = Path(__file__).with_name('wanted_shows.txt')
+WANTED_COLLECTIONS = {
+    645: 'James Bond', 84: 'Indiana Jones', 10: 'Star Wars', 133830: 'Star Wars: Ewoks',
+    302331: 'LEGO Star Wars', 1004630: 'LEGO Star Wars specials',
+}
+# Films they acted in or directed, scoring WANTED_PEOPLE_RATING or more
+WANTED_PEOPLE = {4165: 'John Wayne', 190: 'Clint Eastwood'}
+WANTED_PEOPLE_RATING = 6.0
+WANTED_PEOPLE_VOTES  = 50
 
 MOVIE_DB   = 'movie_database_streaming.json' \
              if Path('movie_database_streaming.json').exists() \
@@ -41,14 +58,14 @@ GENRE_MAP = {
     80:'Thriller', 99:'Documentary', 18:'Drama', 10751:'Family',
     14:'Fantasy', 36:'History', 27:'Horror', 10402:'Comedy',
     9648:'Thriller', 10749:'Romance', 878:'Sci-Fi', 10770:'Drama',
-    53:'Thriller', 10752:'Action', 37:'Action'
+    53:'Thriller', 10752:'Action', 37:'Western'
 }
 TV_GENRE_MAP = {
     10759:'Action', 16:'Animation', 35:'Comedy', 80:'Thriller',
     99:'Documentary', 18:'Drama', 10751:'Family', 10762:'Family',
     9648:'Thriller', 10763:'Documentary', 10764:'Reality',
     10765:'Sci-Fi', 10766:'Drama', 10767:'Comedy', 10768:'Drama',
-    37:'Action'
+    37:'Western'
 }
 
 # ── Helpers ────────────────────────────────────────────────────────────────
@@ -76,214 +93,163 @@ async def fetch(session, path, params=None, retries=4):
 def map_genre(genre_ids, genre_map):
     PRIORITY = ['Sci-Fi','Action','Thriller','Drama','Animation',
                 'Documentary','Family','Reality','Romance','Comedy','Adventure','Horror']
-    mapped = [genre_map.get(gid) for gid in genre_ids if genre_map.get(gid)]
+    mapped = [genre_map[gid] for gid in genre_ids if gid in genre_map]
+    if 'Western' in mapped and not {'Sci-Fi','Animation'} & set(mapped): return 'Western'
     for p in PRIORITY:
         if p in mapped: return p
     return mapped[0] if mapped else 'Drama'
 
-def make_duplicate_set(movies_list, is_dict=True):
-    """Build a set of (title_lower, year) for fast duplicate checking.
-    Also returns a set of tmdb_ids for movies that have them stored."""
-    dupes    = set()
-    tmdb_ids = set()
-    for m in movies_list:
-        if is_dict:
-            title   = (m.get('title') or '').lower().strip()
-            year    = str(m.get('year',''))
-            tmdb_id = m.get('tmdb_id')
-        else:
-            title   = (m[0] or '').lower().strip()
-            year    = str(m[1] or '')
-            tmdb_id = None
-        if title:    dupes.add((title, year))
-        if tmdb_id:  tmdb_ids.add(tmdb_id)
-    return dupes, tmdb_ids
+class Known:
+    """The titles already in the database, by TMDB id and by title + year."""
+    def __init__(self, titles):
+        self.ids, self.names = set(), set()
+        for title, year, tmdb_id in titles: self.add(title, year, tmdb_id)
 
-# ── Streaming fetch ────────────────────────────────────────────────────────
-async def get_streaming(session, tmdb_id, media_type, semaphore):
-    async with semaphore:
-        endpoint = '/movie/' if media_type == 'movie' else '/tv/'
-        data = await fetch(session, f'{endpoint}{tmdb_id}/watch/providers')
-        res  = data.get('results', {})
-        streaming = {}
-        for region in REGIONS:
-            flatrate = res.get(region, {}).get('flatrate', [])
-            if flatrate:
-                streaming[region] = [p['provider_id'] for p in flatrate]
-        return streaming
+    def add(self, title, year, tmdb_id):
+        self.names.add((normalize_title(title), str(year)))
+        if tmdb_id: self.ids.add(tmdb_id)
 
-# ── Movie fetcher ──────────────────────────────────────────────────────────
-async def fetch_new_movies(session, existing_dupes, semaphore, existing_tmdb_ids=None):
-    endpoints = [
-        ('/trending/movie/week', {}),          # trending this week — new
-        ('/movie/now_playing',   {'region': 'AU'}),
-        ('/movie/popular',       {'region': 'AU'}),
-        ('/movie/top_rated',     {'region': 'AU'}),
+    def has(self, title, year, tmdb_id):
+        return tmdb_id in self.ids or (normalize_title(title), str(year)) in self.names
+
+def released(item):
+    return item.get('release_date') or item.get('first_air_date') or ''
+
+def best_match(results, title, year, poster):
+    """The TMDB search result that is this title, or None.
+
+    Search puts the most popular loose match first: "Society" finds Dead Poets Society.
+    """
+    def names(r):
+        return [normalize_title(r.get(field)) for field in
+                ('title', 'original_title', 'name', 'original_name')]
+    def years_off(r):
+        return abs(int(released(r)[:4] or 0) - year)
+    def likeness(r):
+        return max(SequenceMatcher(None, normalize_title(title), n).ratio() for n in names(r))
+
+    def has_poster(r):
+        return bool(r.get('poster_path')) and poster.endswith(r['poster_path'])
+
+    same_name = [r for r in results if normalize_title(title) in names(r) and years_off(r) <= 2]
+    if same_name:
+        return min(same_name, key=lambda r: (years_off(r), not has_poster(r), -r.get('vote_count', 0)))
+    same_poster = [r for r in results if has_poster(r) and years_off(r) <= 1]
+    if same_poster: return same_poster[0]
+    similar = [r for r in results if years_off(r) <= 1 and likeness(r) >= 0.6]
+    return max(similar, key=likeness, default=None)
+
+def take_new(items, known, limit=None):
+    """The items not in the database yet, up to the limit. Marks them as known."""
+    new = []
+    for item in items:
+        if limit is not None and len(new) >= limit: break
+        title, day = item.get('title') or item.get('name'), released(item)
+        if not title or not item.get('poster_path'): continue
+        if not f'{FIRST_YEAR}' <= day <= date.today().isoformat(): continue
+        if known.has(title, day[:4], item['id']): continue
+        known.add(title, day[:4], item['id'])
+        new.append(item['id'])
+    return new
+
+# ── Where titles come from ─────────────────────────────────────────────────
+async def discover(session, media, filters):
+    """Every highly rated match on TMDB, best known first."""
+    params = {**HIGHLY_RATED, 'with_original_language': '|'.join(LANGUAGES),
+              'sort_by': 'vote_count.desc', **filters}
+    first = await fetch(session, f'/discover/{media}', {**params, 'page': 1})
+    pages = range(2, min(first.get('total_pages', 0), 500) + 1)
+    rest  = await asyncio.gather(*[
+        fetch(session, f'/discover/{media}', {**params, 'page': page}) for page in pages])
+    return [item for data in [first, *rest] for item in data.get('results', [])]
+
+def between(media, start, end):
+    field = 'primary_release_date' if media == 'movie' else 'first_air_date'
+    return {f'{field}.gte': start, f'{field}.lte': end}
+
+async def weekly_picks(session, media):
+    today = date.today()
+    past_year = between(media, str(today - timedelta(days=365)), str(today))
+    return await discover(session, media, past_year) + await discover(session, media, {})
+
+async def person_films(session, person_id):
+    credits = await fetch(session, f'/person/{person_id}/movie_credits')
+    # Leaves out cameos, old footage and documentaries about them
+    roles = [c for c in credits.get('cast', [])
+             if not any(word in (c.get('character') or '').lower()
+                        for word in ('uncredited', 'archive', 'self'))]
+    directed = [c for c in credits.get('crew', []) if c.get('job') == 'Director']
+    return [c for c in roles + directed
+            if c.get('vote_average', 0) >= WANTED_PEOPLE_RATING
+            and c.get('vote_count', 0) >= WANTED_PEOPLE_VOTES
+            and 99 not in c.get('genre_ids', [])]
+
+def listed(file):
+    lines = file.read_text(encoding='utf-8').splitlines()
+    return [int(n) for line in lines for n in line.split('#')[0].split()]
+
+async def fetch_missing(session, media, ids, known):
+    pages = await asyncio.gather(*[
+        fetch(session, f'/{media}/{tmdb_id}') for tmdb_id in ids if tmdb_id not in known.ids])
+    return [page for page in pages if page]
+
+async def wanted_movies(session, known):
+    films = await fetch_missing(session, 'movie', listed(WANTED_FILMS), known)
+    for collection_id in WANTED_COLLECTIONS:
+        films += (await fetch(session, f'/collection/{collection_id}')).get('parts', [])
+    for person_id in WANTED_PEOPLE:
+        films += await person_films(session, person_id)
+    films += await discover(session, 'movie', between('movie', *CLASSIC_YEARS))
+    # Many of the best westerns are Italian
+    films += await discover(session, 'movie', {
+        'with_genres': 37, 'with_original_language': '|'.join([*LANGUAGES, 'it'])})
+    return films
+
+async def wanted_shows(session, known):
+    return await fetch_missing(session, 'tv', listed(WANTED_SHOWS), known) + await discover(session, 'tv', {
+        **between('tv', *CLASSIC_YEARS), 'vote_count.gte': CLASSIC_SHOW_VOTES})
+
+# ── Database entries ───────────────────────────────────────────────────────
+def shared_fields(details, genre_map):
+    people = details.get('credits', {})
+    videos = details.get('videos', {}).get('results', [])
+    return {
+        'title':  (details.get('title') or details['name']).strip(),
+        'year':   int(released(details)[:4]),
+        'genre':  map_genre([g['id'] for g in details.get('genres', [])], genre_map),
+        'rating': round(float(details.get('vote_average', 0)), 1),
+        'cast':   ', '.join(c['name'] for c in people.get('cast', [])[:5]),
+        'plot':   (details.get('overview') or '').strip()[:220],
+        'poster': f"https://image.tmdb.org/t/p/w500{details['poster_path']}",
+        'trailer': next((v.get('key', '') for v in videos
+                         if v.get('type') == 'Trailer' and v.get('site') == 'YouTube'), ''),
+    }
+
+def movie_entry(details):
+    crew = details.get('credits', {}).get('crew', [])
+    return {
+        **shared_fields(details, GENRE_MAP),
+        'tmdb_id':  details['id'],   # for spotting duplicates — never shown to users
+        'director': next((c['name'] for c in crew if c.get('job') == 'Director'), ''),
+        'runtime':  details.get('runtime') or 0,
+    }
+
+def show_entry(details):
+    m = shared_fields(details, TV_GENRE_MAP)
+    runtimes = details.get('episode_run_time') or [0]
+    creator = next((c['name'] for c in details.get('created_by', [])), '')
+    return [
+        m['title'], m['year'], m['genre'], m['rating'], creator, m['cast'], m['plot'],
+        m['poster'], runtimes[0], m['trailer'], {}, details.get('number_of_seasons') or 0,
+        details.get('status') or '', {}, details['id'],
     ]
 
-    candidates = {}  # tmdb_id → movie data
-
-    for endpoint, extra_params in endpoints:
-        for page in range(1, MOVIE_PAGES + 1):
-            params = {'page': page, **extra_params}
-            data   = await fetch(session, endpoint, params)
-            for m in data.get('results', []):
-                tid   = m.get('id')
-                lang  = m.get('original_language','')
-                rating= m.get('vote_average', 0)
-                votes = m.get('vote_count', 0)
-                if not tid: continue
-                if lang not in LANGUAGES: continue
-                if rating < MIN_RATING: continue
-                if votes < 50: continue
-                if tid not in candidates:
-                    candidates[tid] = m
-
-    # Sort newest first
-    sorted_candidates = sorted(
-        candidates.values(),
-        key=lambda m: m.get('release_date','') or '',
-        reverse=True
-    )
-
-    new_movies = []
-    for m in sorted_candidates:
-        if len(new_movies) >= NEW_MOVIES: break
-
-        title = (m.get('title') or '').strip()
-        date  = m.get('release_date','') or ''
-        year  = int(date[:4]) if len(date) >= 4 and date[:4].isdigit() else 0
-        if not title or not year: continue
-
-        # Duplicate check — by title+year AND by tmdb_id (bulletproof)
-        if (normalize_title(title), str(year)) in existing_dupes: continue
-        if existing_tmdb_ids and m.get('id') in existing_tmdb_ids: continue
-
-        # Fetch full details for poster, runtime, genres, trailer
-        details = await fetch(session, f'/movie/{m["id"]}',
-                              {'append_to_response': 'credits,videos'})
-        await asyncio.sleep(0.05)
-
-        genre_ids = [g if isinstance(g,int) else g['id'] for g in (m.get('genre_ids') or [])]
-        genre     = map_genre(genre_ids, GENRE_MAP)
-        poster    = f"https://image.tmdb.org/t/p/w500{m['poster_path']}" \
-                    if m.get('poster_path') else ''
-        runtime   = details.get('runtime') or 0
-        plot      = (m.get('overview') or '').strip()[:220]
-        director  = ''
-        cast_list = []
-        if 'credits' in details:
-            for c in details['credits'].get('crew',[]):
-                if c.get('job') == 'Director':
-                    director = c.get('name',''); break
-            cast_list = [c['name'] for c in details['credits'].get('cast',[])[:5]]
-        trailer = ''
-        for v in (details.get('videos',{}).get('results') or []):
-            if v.get('type')=='Trailer' and v.get('site')=='YouTube':
-                trailer = v.get('key',''); break
-
-        streaming = await get_streaming(session, m['id'], 'movie', semaphore)
-
-        movie_entry = {
-            'title':   title,
-            'year':    year,
-            'tmdb_id': m['id'],   # stored for future dedup — never shown to users
-            'genre':   genre,
-            'rating':  round(float(m.get('vote_average',0)), 1),
-            'director': director,
-            'cast':    ', '.join(cast_list),
-            'plot':    plot,
-            'poster':  poster,
-            'runtime': runtime,
-            'trailer': trailer,
-            'streaming': streaming,
-            'streaming_updated': time.time(),
-        }
-        new_movies.append(movie_entry)
-        existing_dupes.add((title.lower(), str(year)))  # prevent within-batch dupes
-
-    return new_movies
-
-# ── TV Show fetcher ────────────────────────────────────────────────────────
-async def fetch_new_shows(session, existing_dupes, semaphore):
-    endpoints = [
-        ('/trending/tv/week', {}),   # trending this week — new
-        ('/tv/on_the_air',   {}),
-        ('/tv/popular',      {}),
-        ('/tv/top_rated',    {}),
-    ]
-
-    candidates = {}
-    for endpoint, extra_params in endpoints:
-        for page in range(1, SHOW_PAGES + 1):
-            params = {'page': page, **extra_params}
-            data   = await fetch(session, endpoint, params)
-            for s in data.get('results', []):
-                tid   = s.get('id')
-                lang  = s.get('original_language','')
-                rating= s.get('vote_average', 0)
-                votes = s.get('vote_count', 0)
-                if not tid: continue
-                if lang not in LANGUAGES: continue
-                if rating < MIN_RATING: continue
-                if votes < 50: continue
-                if tid not in candidates:
-                    candidates[tid] = s
-
-    sorted_candidates = sorted(
-        candidates.values(),
-        key=lambda s: s.get('first_air_date','') or '',
-        reverse=True
-    )
-
-    new_shows = []
-    for s in sorted_candidates:
-        if len(new_shows) >= NEW_SHOWS: break
-
-        title = (s.get('name') or '').strip()
-        date  = s.get('first_air_date','') or ''
-        year  = int(date[:4]) if len(date) >= 4 and date[:4].isdigit() else 0
-        if not title or not year: continue
-
-        if (normalize_title(title), str(year)) in existing_dupes: continue
-
-        # Fetch full details
-        details = await fetch(session, f'/tv/{s["id"]}',
-                              {'append_to_response': 'credits,videos'})
-        await asyncio.sleep(0.05)
-
-        genre_ids = [g if isinstance(g,int) else g['id'] for g in (s.get('genre_ids') or [])]
-        genre     = map_genre(genre_ids, TV_GENRE_MAP)
-        poster    = f"https://image.tmdb.org/t/p/w500{s['poster_path']}" \
-                    if s.get('poster_path') else ''
-        plot      = (s.get('overview') or '').strip()[:220]
-        seasons   = details.get('number_of_seasons') or 0
-        status    = details.get('status') or ''
-        cast_list = []
-        if 'credits' in details:
-            cast_list = [c['name'] for c in details['credits'].get('cast',[])[:5]]
-        trailer = ''
-        for v in (details.get('videos',{}).get('results') or []):
-            if v.get('type')=='Trailer' and v.get('site')=='YouTube':
-                trailer = v.get('key',''); break
-
-        runtimes = details.get('episode_run_time') or []
-        runtime  = runtimes[0] if runtimes else 0
-
-        streaming = await get_streaming(session, s['id'], 'tv', semaphore)
-
-        show_entry = [
-            title, year, genre,
-            round(float(s.get('vote_average',0)), 1),
-            '',
-            ', '.join(cast_list),
-            plot, poster, runtime, trailer,
-            streaming, seasons, status
-        ]
-        new_shows.append(show_entry)
-        existing_dupes.add((title.lower(), str(year)))
-
-    return new_shows
+async def load_entries(session, media, ids, make_entry):
+    details = await asyncio.gather(*[
+        fetch(session, f'/{media}/{tmdb_id}', {'append_to_response': 'credits,videos'})
+        for tmdb_id in ids])
+    # A page that did not load is picked up next week
+    return [make_entry(d) for d in details if d]
 
 # ── Main ───────────────────────────────────────────────────────────────────
 async def main():
@@ -301,61 +267,35 @@ async def main():
 
     print(f'Existing: {len(movies):,} movies, {len(shows):,} TV shows')
 
-    movie_dupes, movie_tmdb_ids = make_duplicate_set(movies, is_dict=True)
-    show_dupes, _  = make_duplicate_set(shows,  is_dict=False)
+    known_movies = Known((m.get('title'), m.get('year'), m.get('tmdb_id')) for m in movies)
+    known_shows  = Known((s[0], s[1], s[14]) for s in shows)
 
-    print(f'Duplicate check ready: {len(movie_dupes):,} movie keys, '
-          f'{len(show_dupes):,} show keys\n')
+    # The connector's limit keeps this to CONCURRENT requests at a time
+    async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(limit=CONCURRENT)) as session:
+        movie_ids = take_new(await wanted_movies(session, known_movies), known_movies)
+        show_ids  = take_new(await wanted_shows(session, known_shows), known_shows)
+        print(f'Wanted and classics: {len(movie_ids)} movies, {len(show_ids)} TV shows')
 
-    semaphore = asyncio.Semaphore(CONCURRENT)
-    connector = aiohttp.TCPConnector(limit=CONCURRENT*2)
+        weekly_movies = take_new(await weekly_picks(session, 'movie'), known_movies, NEW_MOVIES)
+        weekly_shows  = take_new(await weekly_picks(session, 'tv'), known_shows, NEW_SHOWS)
+        print(f'This week:           {len(weekly_movies)} movies, {len(weekly_shows)} TV shows')
 
-    async with aiohttp.ClientSession(connector=connector) as session:
-        print('Fetching new movies...')
-        new_movies = await fetch_new_movies(session, movie_dupes, semaphore, movie_tmdb_ids)
-        print(f'  Found {len(new_movies)} new movies\n')
-
-        print('Fetching new TV shows...')
-        new_shows = await fetch_new_shows(session, show_dupes, semaphore)
-        print(f'  Found {len(new_shows)} new TV shows\n')
+        new_movies = await load_entries(session, 'movie', movie_ids + weekly_movies, movie_entry)
+        new_shows  = await load_entries(session, 'tv', show_ids + weekly_shows, show_entry)
 
     movies.extend(new_movies)
     shows.extend(new_shows)
 
-    # Final dedup pass — catches any race conditions between workflow runs
-    seen_m = {}; deduped_movies = []
-    for m in movies:
-        key = (normalize_title(m.get('title') or ''), str(m.get('year') or ''))
-        if key not in seen_m: seen_m[key]=True; deduped_movies.append(m)
-    removed_m = len(movies) - len(deduped_movies)
-    if removed_m: print(f'  Final dedup: removed {removed_m} movie duplicates')
-    movies = deduped_movies
-
-    seen_tv = {}; deduped_shows = []
-    for s in shows:
-        key = (normalize_title(s[0] or ''), str(s[1] or ''))
-        if key not in seen_tv: seen_tv[key]=True; deduped_shows.append(s)
-    removed_tv = len(shows) - len(deduped_shows)
-    if removed_tv: print(f'  Final dedup: removed {removed_tv} TV duplicates')
-    shows = deduped_shows
-
-
     with open(MOVIE_DB, 'w', encoding='utf-8') as f:
         json.dump(movies, f, ensure_ascii=False, indent=2)
-
-    clean_shows = [s[:13] for s in shows]
     with open(TV_DB, 'w', encoding='utf-8') as f:
-        json.dump(clean_shows, f, ensure_ascii=False, separators=(',',':'))
+        json.dump(shows, f, ensure_ascii=False, separators=(',',':'))
 
     elapsed = (time.time() - start) / 60
     print(f'✅ Done! [{now_str}]')
     print(f'   Time:        {elapsed:.1f} minutes')
     print(f'   New movies:  {len(new_movies)} added → total {len(movies):,}')
     print(f'   New shows:   {len(new_shows)} added → total {len(shows):,}')
-    print(f'   Duplicates:  0 (all checked)')
-    print(f'\nNext:')
-    print(f'   python3 rebuild_app.py {MOVIE_DB}')
-    print(f'   python3 rebuild_tv.py')
 
 if __name__ == '__main__':
     asyncio.run(main())

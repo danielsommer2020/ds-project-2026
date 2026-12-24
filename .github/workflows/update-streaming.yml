@@ -30,7 +30,7 @@ jobs:
           echo ""
           echo "=== JSON files ==="
           ls -la *.json 2>/dev/null || echo "No .json files"
-      - name: Fetch new titles (100 movies + 40 TV shows)
+      - name: Fetch new titles (up to 150 movies + 100 TV shows)
         run: python3 fetch_new_titles.py
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
@@ -61,7 +61,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:

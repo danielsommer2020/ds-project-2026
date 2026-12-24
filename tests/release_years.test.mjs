@@ -3,12 +3,12 @@ import test from 'node:test';
 
 import { loadApp } from './load_app.mjs';
 
-const years = [1955, 1961, 1979, 1999, 2024, 2025, 2026, 2027];
+const years = [1945, 1950, 1979, 1999, 2024, 2025, 2026, 2027];
 const movies = [...years, ...years].map((year, i) => [`${year} ${i}`, year, 'Drama', 8, '', '', '', '', 100, '', {}, {}]);
 const yearsShown = (app) => [...new Set(app.run('getFilteredMovies().map((m) => m[1])'))].join();
 
-test('by default every title from 1961 to 2027 can come up', () => {
-  assert.equal(yearsShown(loadApp({ movies })), '1961,1979,1999,2024,2025,2026,2027');
+test('by default every title from 1950 to 2027 can come up', () => {
+  assert.equal(yearsShown(loadApp({ movies })), '1950,1979,1999,2024,2025,2026,2027');
 });
 
 test('New Releases deals 2025 onwards, newest year first, for everyone in the session', () => {
@@ -24,7 +24,7 @@ test('New Releases deals 2025 onwards, newest year first, for everyone in the se
 test('switching New Releases off brings every year back', () => {
   const app = loadApp({ movies });
   app.run('setNewest(true); setNewest(false)');
-  assert.equal(yearsShown(app), '1961,1979,1999,2024,2025,2026,2027');
+  assert.equal(yearsShown(app), '1950,1979,1999,2024,2025,2026,2027');
 });
 
 test('picking years by hand switches New Releases off', () => {

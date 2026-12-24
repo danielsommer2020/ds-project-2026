@@ -803,7 +803,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       <div id="home-invites" style="display:flex;flex-direction:column;gap:10px"></div>
       <button class="btn btn-secondary btn-full" id="resume-btn" style="display:none" onclick="resumeSession()"></button>
       <button class="btn btn-primary btn-full" onclick="go('s-mode')">Create New Session</button>
-      <button class="btn btn-outline btn-full" style="font-size:14px" onclick="soloTest()">Solo Mode</button>
+      <button class="btn btn-outline btn-full" style="font-size:14px" onclick="selectMode('solo')">Solo Mode</button>
       <div style="display:flex;align-items:center;gap:12px;margin:4px 0">
         <div class="divider" style="flex:1;margin:0"></div>
         <span class="text-muted text-sm">or join with a code</span>
@@ -1258,7 +1258,7 @@ const PROVIDERS = {
   // ── United States ─────────────────────────────────────────────────────
   9:    {name:'Amazon Prime',   logo:'/pvske1MyAoymrs5bguRfVqYiM9a.jpg', regions:['US']},
   15:   {name:'Hulu',           logo:'/bxBlRPEPpMVDc4jMhSrTf2339DW.jpg', regions:['US']},
-  1899: {name:'Max',            logo:'/jbe4gVSfRlbPTdESXhEKpornsfu.jpg', regions:['US','GB']},
+  1899: {name:'HBO Max',        logo:'/jbe4gVSfRlbPTdESXhEKpornsfu.jpg', regions:['AU','US','GB']},
   386:  {name:'Peacock',        logo:'/2aGrp1xw3qhwCYvNGAJZPdjfeeX.jpg', regions:['US']},
   // ── United Kingdom ────────────────────────────────────────────────────
   29:   {name:'Sky Go',         logo:null,                                regions:['GB']},
@@ -1268,7 +1268,7 @@ const PROVIDERS = {
 };
 
 // ── RELEASE YEARS ─────────────────────────────────────────────────────────
-const YEAR_MIN          = 1961;
+const YEAR_MIN          = 1950;
 const YEAR_MAX          = Math.max(2027, new Date().getFullYear());
 const NEW_RELEASES_FROM = 2025;
 
@@ -1819,7 +1819,7 @@ function _updateContentCounts(){
   if(tc) tc.querySelector('div:last-child').textContent=`${TV_SHOWS.length.toLocaleString()} titles`;
 }
 
-function selectContent(type){ S.contentType=type; createSession(S.mode); }
+function selectContent(type){ S.contentType=type; if(S.mode==='solo') startSolo(); else createSession(S.mode); }
 
 async function createSession(mode){
   resetSession();
@@ -1914,7 +1914,7 @@ async function saveSoloHistory(){
   const myName  = AUTH.displayName || AUTH.email?.split('@')[0] || 'Me';
   const date    = new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
   const genre   = (S.filters?.genres?.length===1) ? S.filters.genres[0] : '';
-  // Use the stable key set when session started (soloTest sets S.soloKey).
+  // Use the stable key set when session started (startSolo sets S.soloKey).
   // No fallback — if key is missing, something went wrong upstream.
   const key = S.soloKey;
   if(!key){ console.warn('saveSoloHistory: no soloKey set'); return; }
@@ -1973,7 +1973,7 @@ async function leaveSession(){
   go('s-home'); toast('Session ended');
 }
 
-function soloTest(){
+function startSolo(){
   S.myName=AUTH?.displayName||'You'; S.role='host'; S.code='';
   resetSession();
   S.soloMode    = true;                       // flag set AFTER resetSession
@@ -2310,7 +2310,7 @@ function drawFilters(){
   from.value=f.yearFrom; to.value=f.yearTo;
   from.style.zIndex=f.yearFrom>(YEAR_MIN+YEAR_MAX)/2?1:''; // reachable when both ends sit at the right
   drawChoices('rating-choices',[[0,'Any'],[6,'6+'],[7,'7+'],[8,'8+']],setMinRating,v=>Number(v)===f.minRating);
-  document.getElementById('person-label').textContent=isTV?'Actor':'Director or actor';
+  document.getElementById('person-label').textContent=isTV?'Creator or actor':'Director or actor';
   const person=document.getElementById('person-input');
   if(person!==document.activeElement) person.value=f.person;
   setShown('tv-filters',isTV);
@@ -2344,7 +2344,7 @@ function filterSummary(){
     ['Released',f.newest?`${yearsLabel()}, newest first`:yearsLabel()],
     ['Rated',f.minRating?`${f.minRating}+`:'Any rating'],
   ];
-  if(f.person) rows.push([isTV?'Actor':'Director or actor',f.person]);
+  if(f.person) rows.push([isTV?'Creator or actor':'Director or actor',f.person]);
   if(isTV&&f.seasons.length) rows.push(['Seasons',chosenLabels(SEASONS,f.seasons).join(', ')]);
   if(isTV&&f.statuses.length) rows.push(['Status',chosenLabels(STATUSES,f.statuses).join(', ')]);
   rows.push(['Kids Mode',f.parentalControl?'On':'Off']);
@@ -2678,7 +2678,7 @@ function renderSwipe(){
             <div class="card-meta" style="margin-top:3px">
               <span>${movie[1]}</span>
               ${movie[8]>0?`<span>·</span><span>${movie[8]} min</span>`:''}
-              <span>·</span><span style="color:var(--muted2)">Dir: ${esc(movie[4])}</span>
+              ${movie[4]?`<span>·</span><span style="color:var(--muted2)">${isTV?'By':'Dir'}: ${esc(movie[4])}</span>`:''}
             </div>
             <div class="card-cast">🎭 ${esc(movie[5])}</div>
             <div style="font-size:10px;color:var(--muted2);margin-top:4px;text-align:right;opacity:.6">Tap to see summary →</div>
@@ -3034,7 +3034,7 @@ function showMatchPopup(title){
   const dirEl=document.getElementById('mb-director');
   if(movie[4]) dirEl.innerHTML=`<span style="cursor:pointer;text-decoration:underline;color:var(--muted2)" onclick="event.stopPropagation();openPerson(this.dataset.name,'director')" data-name="${esc(movie[4])}">${isTV?'📺':'🎬'} ${esc(movie[4])}</span>`;
   else dirEl.textContent='';
-  if(isTV&&movie[11]) dirEl.textContent+=(movie[4]?' · ':'')+`${movie[11]} season${movie[11]!==1?'s':''} · ${movie[12]||''}`;
+  if(isTV&&movie[11]) dirEl.append(`${movie[4]?' · ':''}${movie[11]} season${movie[11]!==1?'s':''} · ${movie[12]||''}`);
 
   // Clickable cast
   const castEl=document.getElementById('mb-cast');
@@ -3602,7 +3602,7 @@ function openRecommendations(title){
 
 async function startGenreSession(genre, contentType){
   hideMatch();
-  const mode = S.mode || 'couples';
+  const mode = S.mode==='family' ? 'family' : 'couples';
   resetSession();
   S.mode        = mode;
   S.contentType = contentType || 'movies';
@@ -3613,7 +3613,7 @@ async function startGenreSession(genre, contentType){
 
 function openDiscover(){
   const content=getActiveContent(), swiped=new Set(Object.keys(S.mySwipes||{}));
-  const GENRE_EMOJI={'Action':'💥','Adventure':'🗺️','Animation':'🎨','Comedy':'😂','Documentary':'📽️','Drama':'🎭','Family':'👨‍👩‍👧','Horror':'👻','Romance':'❤️','Sci-Fi':'🚀','Thriller':'🔪','Reality':'📺'};
+  const GENRE_EMOJI={'Action':'💥','Adventure':'🗺️','Animation':'🎨','Comedy':'😂','Documentary':'📽️','Drama':'🎭','Family':'👨‍👩‍👧','Horror':'👻','Romance':'❤️','Sci-Fi':'🚀','Thriller':'🔪','Reality':'📺','Western':'🤠'};
   const container=document.getElementById('discover-content'); container.innerHTML='';
   const toggle=document.createElement('div'); toggle.style.cssText='display:flex;gap:8px;margin-bottom:16px;margin-top:8px';
   toggle.innerHTML=`<button class="btn ${S.contentType!=='tv'?'btn-primary':'btn-outline'}" style="flex:1;font-size:13px" onclick="S.contentType='movies';openDiscover()">Movies</button><button class="btn ${S.contentType==='tv'?'btn-primary':'btn-outline'}" style="flex:1;font-size:13px" onclick="S.contentType='tv';openDiscover()">TV Shows</button>`;

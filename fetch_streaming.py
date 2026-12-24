@@ -3,6 +3,7 @@
 MovieMatch — Fast Incremental Streaming + Ratings Fetcher (Movies)
 ------------------------------------------------------------------
 Fetches streaming availability AND age ratings (AU/US/GB) per movie.
+Also stores each movie's TMDB id, and files westerns under Western.
 Uses async/parallel requests — 10x faster than sequential.
 
 First run:  ~5-8 minutes
@@ -15,6 +16,8 @@ Usage:
 import asyncio, aiohttp, json, time, sys, os
 from pathlib import Path
 from datetime import datetime, timezone
+
+from fetch_new_titles import GENRE_MAP, best_match, map_genre
 
 API_KEY    = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE       = 'https://api.themoviedb.org/3'
@@ -32,7 +35,7 @@ INPUT_JSON  = 'movie_database_streaming.json' \
 OUTPUT_JSON = 'movie_database_streaming.json'
 
 def is_stale(movie):
-    if 'streaming' not in movie: return True
+    if 'streaming' not in movie or 'tmdb_id' not in movie: return True
     updated = movie.get('streaming_updated', 0)
     if not updated: return True
     return (time.time() - updated) / 86400 >= STALE_DAYS
@@ -54,34 +57,33 @@ async def fetch(session, url, params, retries=4):
             await asyncio.sleep(1)
     return {}
 
+async def find_tmdb_id(session, movie):
+    title, year = movie.get('title', ''), movie.get('year', 0)
+    results = []
+    for params in ({'query': title, 'year': year}, {'query': title}):
+        results += (await fetch(session, f'{BASE}/search/movie', params)).get('results', [])
+    match = best_match(results, title, year, movie.get('poster', ''))
+    return match['id'] if match else None
+
 async def process_movie(session, movie, semaphore):
     async with semaphore:
-        title = movie.get('title', '')
-        year  = movie.get('year', 0)
-
-        # Search for TMDB ID
-        data = await fetch(session, f'{BASE}/search/movie',
-                           {'query': title, 'year': year})
-        results = data.get('results', [])
-        if not results:
-            data = await fetch(session, f'{BASE}/search/movie', {'query': title})
-            results = data.get('results', [])
-
-        if not results:
+        tmdb_id = movie.get('tmdb_id') or await find_tmdb_id(session, movie)
+        movie['tmdb_id'] = tmdb_id
+        if not tmdb_id:
             movie['streaming']         = {}
             movie['ratings']           = {}
             movie['streaming_updated'] = time.time()
             return False
 
-        tmdb_id = results[0]['id']
+        details = await fetch(session, f'{BASE}/movie/{tmdb_id}',
+                              {'append_to_response': 'watch/providers,release_dates'})
+        if not details: return False  # keep last week's data and try again next week
 
-        # Fetch streaming + release_dates (ratings) in parallel
-        stream_task = fetch(session, f'{BASE}/movie/{tmdb_id}/watch/providers', {})
-        ratings_task = fetch(session, f'{BASE}/movie/{tmdb_id}/release_dates', {})
-        stream_data, ratings_data = await asyncio.gather(stream_task, ratings_task)
+        if map_genre([g['id'] for g in details.get('genres', [])], GENRE_MAP) == 'Western':
+            movie['genre'] = 'Western'
 
         # Streaming
-        res = stream_data.get('results', {})
+        res = details['watch/providers'].get('results', {})
         streaming = {}
         for region in REGIONS:
             flatrate = res.get(region, {}).get('flatrate', [])
@@ -90,7 +92,7 @@ async def process_movie(session, movie, semaphore):
 
         # Ratings — pick the certification for each region
         ratings = {}
-        for entry in ratings_data.get('results', []):
+        for entry in details['release_dates'].get('results', []):
             country = entry.get('iso_3166_1','')
             if country not in RATING_REGIONS: continue
             certs = entry.get('release_dates', [])

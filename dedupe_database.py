@@ -4,7 +4,8 @@ MovieMatch — Database Deduplication Cleanup
 --------------------------------------------
 Removes duplicate entries from movie_database_streaming.json and tvshows.json.
 Keeps the most complete entry when duplicates are found (most non-empty fields).
-Dedup key: (title.lower().strip(), str(year))
+Two entries are duplicates when they share a year and a title, ignoring case and
+accents, or share a TMDB id.
 
 Run once to clean existing duplicates:
     python3 dedupe_database.py
@@ -33,26 +34,40 @@ def completeness(entry, is_dict):
     else:
         return sum(1 for v in entry if v not in (None, '', 0, {}, []))
 
+class Seen:
+    """Where each title kept so far sits in the output list."""
+    def __init__(self):
+        self.places = {}
+
+    def keys(self, title, year, tmdb_id):
+        return [(normalize_title(title), str(year)), *([tmdb_id] if tmdb_id else [])]
+
+    def find(self, title, year, tmdb_id):
+        return next((self.places[k] for k in self.keys(title, year, tmdb_id) if k in self.places), None)
+
+    def add(self, place, title, year, tmdb_id):
+        for key in self.keys(title, year, tmdb_id): self.places[key] = place
+
 def dedupe_movies(movies):
-    """Deduplicate movie dicts. Key = (title_lower, year). Keep most complete."""
-    seen   = {}  # key → index in output list
+    """Deduplicate movie dicts. Keep most complete."""
+    seen   = Seen()
     output = []
     removed = 0
 
     for m in movies:
-        title = (m.get('title') or '').lower().strip()
-        year  = str(m.get('year') or '')
+        title = m.get('title') or ''
+        year  = m.get('year')
         if not title:
             output.append(m)
             continue
 
-        key = (title, year)
-        if key not in seen:
-            seen[key] = len(output)
+        key          = (title, year, m.get('tmdb_id'))
+        existing_idx = seen.find(*key)
+        if existing_idx is None:
+            seen.add(len(output), *key)
             output.append(m)
         else:
             # Duplicate found — keep the more complete entry
-            existing_idx   = seen[key]
             existing_score = completeness(output[existing_idx], is_dict=True)
             new_score      = completeness(m, is_dict=True)
             if new_score > existing_score:
@@ -64,24 +79,24 @@ def dedupe_movies(movies):
     return output, removed
 
 def dedupe_shows(shows):
-    """Deduplicate TV show arrays. Key = (title_lower, year). Keep most complete."""
-    seen   = {}
+    """Deduplicate TV show arrays. Keep most complete."""
+    seen   = Seen()
     output = []
     removed = 0
 
     for s in shows:
-        title = (s[0] or '').lower().strip() if s else ''
-        year  = str(s[1] or '') if len(s) > 1 else ''
+        title = s[0]
+        year  = s[1]
         if not title:
             output.append(s)
             continue
 
-        key = (title, year)
-        if key not in seen:
-            seen[key] = len(output)
+        key          = (title, year, s[14])
+        existing_idx = seen.find(*key)
+        if existing_idx is None:
+            seen.add(len(output), *key)
             output.append(s)
         else:
-            existing_idx   = seen[key]
             existing_score = completeness(output[existing_idx], is_dict=False)
             new_score      = completeness(s, is_dict=False)
             if new_score > existing_score:

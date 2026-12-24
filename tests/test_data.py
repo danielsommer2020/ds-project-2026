@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SHARED_FIELDS = (str, int, str, (int, float), str, str, str, str, int, str, dict)
 FORMATS = {
     'movies.json': (*SHARED_FIELDS, dict),
-    'tvshows.json': (*SHARED_FIELDS, int, str, dict),
+    'tvshows.json': (*SHARED_FIELDS, int, str, dict, (int, type(None))),
 }
 
 
