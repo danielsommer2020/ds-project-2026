@@ -143,3 +143,10 @@ test('family: saving a session does not add a match the group has not made', asy
   await app.run('savePairingData()');
   assert.equal(app.run('S.matches.length'), 0);
 });
+
+test('a match message already showing goes away when Filters opens', () => {
+  const app = loadApp();
+  app.run("var removed = 0; document.getElementById('toast').classList.remove = () => removed++");
+  app.run("toast('🎉 New match: Heat'); go('s-filters')");
+  assert.equal(app.run('removed'), 1);
+});

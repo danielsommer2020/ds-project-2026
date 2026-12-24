@@ -75,7 +75,7 @@ test('home offers to resume until the session is ended', async () => {
 
 test('a guest cannot change the filters for everyone', () => {
   const app = openApp();
-  app.run("S.code = '1234'; S.role = 'member'; pushFilters(); clearFilters(); setRegion('US')");
+  app.run("S.code = '1234'; S.role = 'member'; pushFilters()");
   assert.deepEqual(app.json('writes'), []);
   app.run("S.role = 'host'; pushFilters()");
   assert.equal(app.json('writes').length, 1);
@@ -118,7 +118,7 @@ test('changed filters deal a new deck without titles already swiped', () => {
 test('Keep Swiping drops filter changes that were not applied', () => {
   const app = hostMidSession();
   const before = app.card();
-  app.run("S.filters.genres = ['Drama']; document.getElementById('filters-back-btn').onclick()");
+  app.run("S.filters.genres = ['Drama']; keepSwiping()");
   assert.deepEqual(app.json('S.filters.genres'), []);
   assert.equal(app.card(), before);
 });

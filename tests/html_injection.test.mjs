@@ -17,9 +17,23 @@ function assertSafe(html, marker) {
   assert.doesNotMatch(html, /\son\w+="[^"]*attack/);
 }
 
-test('a player name cannot inject HTML into the waiting room', () => {
+test('a player name cannot inject HTML into the list of people to invite', async () => {
+  const users = { me: { name: 'Me' }, eve: { name: `Eve${TAG}` } };
+  const app = loadApp({
+    database: { '/pairings/me': { 1111: { code: '1111' } }, '/sessions/1111/users': users },
+  });
+  await app.run('loadInvitePeople()');
+  assertSafe(app.html(), 'Eve');
+});
+
+test('an invite cannot inject HTML into the home screen', () => {
   const app = loadApp();
-  app.run(`updateMembersList({ a: { name: 'Eve' + ${JSON.stringify(TAG)}, role: 'host' } })`);
+  const invite = { from: `Eve${TAG}`, contentType: TAG, at: Date.now() };
+  app.run('(invites) => { _fbDb.listen = (path, callback) => { callback(invites); return () => {}; }; }')({
+    1111: invite,
+    [`2${TAG}`]: invite,
+  });
+  app.run("listenForInvites('me')");
   assertSafe(app.html(), 'Eve');
 });
 
@@ -92,8 +106,9 @@ for (const payload of [TAG, SCRIPT_BREAKOUT, `\\${SCRIPT_BREAKOUT}`]) {
     app.run('S.matches = [MOVIES[0][0]]; renderMatchesList()');
     app.run("openHistory('x', { matches: [MOVIES[0][0]] })");
     app.run("_renderRecGrid(MOVIES, 's-recommendations')");
-    app.run("document.getElementById('director-input').value = 'mann'; updateDirectorFilter()");
-    app.run("document.getElementById('actor-input').value = 'pacino'; updateActorFilter()");
+    app.run("setPerson('mann')");
+    assertSafe(app.html(), 'Mann');
+    app.run("setPerson('pacino')");
     app.run('showMatchPopup(MOVIES[0][0])');
     app.run("openPerson(MOVIES[0][4], 'director')");
     for (const marker of ['Heat', 'Mann', 'Pacino', 'Plot', 'p.jpg', 'trailer', 'MA15+']) {

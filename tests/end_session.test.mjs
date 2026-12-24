@@ -12,10 +12,13 @@ function openFilters(state) {
   return app;
 }
 
-test('while swiping, the top button returns to the cards', () => {
+const shown = (app, id) => app.run(`document.getElementById('${id}').style.display`) !== 'none';
+
+test('while swiping, Filters offers a way back to the same card', () => {
   const app = openFilters("S.code = '1234'; S.role = 'member'; buildQueue(1); S.myIdx = 1");
-  assert.equal(text(app, 'filters-back-btn'), '← Keep Swiping');
-  app.run("document.getElementById('filters-back-btn').onclick()");
+  assert.equal(shown(app, 'filters-nav'), true);
+  assert.equal(shown(app, 'filters-close-btn'), false);
+  app.run('keepSwiping()');
   assert.equal(app.run('S.screen'), 's-swipe');
   assert.equal(app.run('S.myIdx'), 1);
   assert.equal(app.run('ended'), 0);
@@ -23,8 +26,9 @@ test('while swiping, the top button returns to the cards', () => {
 
 test('ending a session asks first', () => {
   const app = openFilters("S.code = '1234'; S.role = 'host'");
-  assert.equal(text(app, 'filters-back-btn'), '✕ End Session');
-  app.run("document.getElementById('filters-back-btn').onclick()");
+  assert.equal(shown(app, 'filters-nav'), false);
+  assert.equal(shown(app, 'filters-close-btn'), true);
+  app.run('confirmEndSession()');
   assert.equal(app.run('ended'), 0);
   assert.equal(text(app, 'delete-sheet-title'), 'End this session?');
   assert.equal(text(app, 'delete-sheet-confirm'), 'End Session');
@@ -34,7 +38,7 @@ test('ending a session asks first', () => {
 
 test('leaving solo mode before swiping has nothing to confirm', () => {
   const app = openFilters('S.soloMode = true');
-  app.run("document.getElementById('filters-back-btn').onclick()");
+  app.run('confirmEndSession()');
   assert.equal(app.run('ended'), 1);
 });
 

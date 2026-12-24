@@ -14,7 +14,10 @@ function fakeElement() {
     classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
     addEventListener() {},
     appendChild() {},
-    setAttribute() {},
+    attributes: {},
+    setAttribute(name, value) {
+      this.attributes[name] = String(value);
+    },
     querySelector: () => null,
     querySelectorAll: () => [],
     getContext: () => ({ clearRect() {} }),
@@ -27,6 +30,10 @@ export function loadApp({ database = {}, movies = [], shows = [] } = {}) {
   const created = [];
   const app = vm.createContext({
     addEventListener() {},
+    URL,
+    URLSearchParams,
+    location: { href: 'https://moviematch.example/', search: '', pathname: '/' },
+    navigator: { userAgent: '' },
     clearTimeout() {},
     setTimeout() {},
     requestAnimationFrame() {},

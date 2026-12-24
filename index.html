@@ -29,7 +29,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword,
          signOut, updateProfile, sendPasswordResetEmail,
          updatePassword, reauthenticateWithCredential, EmailAuthProvider }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getDatabase, ref, get, set, update, onValue, off }
+import { getDatabase, ref, get, set, update, onValue, off, runTransaction }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const firebaseConfig = {
@@ -75,12 +75,17 @@ window._fbDb = {
     }
   },
   set: async (path, data) => {
-    try { await set(ref(db, path), data); }
-    catch(e) { console.warn('fbSet error:', path, e.code || e.message); }
+    try { await set(ref(db, path), data); return true; }
+    catch(e) { console.warn('fbSet error:', path, e.code || e.message); return false; }
   },
   update: async (path, data) => {
     try { await update(ref(db, path), data); }
     catch(e) { console.warn('fbUpdate error:', path, e.code || e.message); }
+  },
+  // Writes only if isFree(what is there now). Resolves to whether it was written.
+  claim: async (path, data, isFree) => {
+    const result = await runTransaction(ref(db, path), current => isFree(current) ? data : undefined);
+    return result.committed;
   },
   listen: (path, callback) => {
     const r = ref(db, path);
@@ -233,46 +238,79 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .join-row input:focus{border-color:var(--accent)}
 .join-row input::placeholder{color:var(--muted2);letter-spacing:2px;font-size:14px}
 
-/* ── WAITING SCREEN ── */
-#s-waiting{align-items:center;justify-content:center;padding:20px;text-align:center;gap:16px}
-.code-display{background:var(--surface2);border:2px solid var(--border);border-radius:20px;
-  padding:24px 40px;margin:8px 0}
-.code-display .label{color:var(--muted);font-size:13px;font-weight:600;
-  text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
-.code-display .code{font-size:52px;font-weight:900;letter-spacing:16px;color:var(--accent)}
-.status-row{display:flex;gap:16px;justify-content:center;margin-top:8px}
-.status-dot{display:flex;align-items:center;gap:8px;font-size:14px;
-  background:var(--surface2);padding:8px 16px;border-radius:100px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+/* ── INVITE SCREENS ── */
+#s-waiting,#s-invite{padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.invite-page{display:flex;flex-direction:column;gap:18px;width:100%;max-width:420px;min-height:100%;margin:0 auto}
+.invite-page h1,.f-top h1{font-size:28px;font-weight:800;letter-spacing:-.6px;line-height:1.15;text-wrap:balance}
+.invite-page .btn{min-height:52px}
+.invite-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:var(--surface2);color:var(--text);
+  font-size:16px;font-family:inherit;flex-shrink:0;cursor:pointer}
+.qr-card{background:var(--surface2);border-radius:24px;padding:20px;display:flex;flex-direction:column;
+  align-items:center;gap:12px;font-size:15px;font-weight:600}
+.qr-card svg{display:block;width:176px;height:176px;border-radius:12px}
+.qr-card .code{font-size:22px;font-weight:800;letter-spacing:4px;margin-left:6px;color:var(--text)}
+#w-people:empty{display:none}
+#w-people .chips{margin-top:8px}
+.invite-card{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--accent);
+  border-radius:14px;padding:12px 12px 12px 16px;text-align:left}
+.invite-card div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.invite-card span{font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:8px}
 .dot.green{background:var(--accent2)}
-.dot.pulse{animation:pulse 1.5s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
 /* ── FILTERS SCREEN ── */
-#s-filters{padding:0 20px 32px}
-.filter-section{margin:20px 0}
-.filter-section h3{font-size:13px;font-weight:700;color:var(--muted);
-  text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 16px;border-radius:100px;border:2px solid var(--border);
-  background:transparent;color:var(--muted);cursor:pointer;font-size:14px;font-weight:600;
-  transition:all .15s;font-family:inherit}
-.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.range-row{display:flex;align-items:center;gap:12px}
-.range-val{color:var(--text);font-weight:700;font-size:15px;min-width:42px;text-align:center}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;
-  background:var(--surface3);border-radius:3px;outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
-  width:22px;height:22px;background:var(--accent);border-radius:50%;cursor:pointer;
-  box-shadow:0 0 0 3px var(--bg)}
-
-.filter-ready-bar{background:var(--surface2);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px 16px;display:flex;
-  align-items:center;justify-content:space-between;margin-top:16px}
-.filter-ready-bar .side{display:flex;align-items:center;gap:10px;font-size:14px}
-.ready-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);
-  display:flex;align-items:center;justify-content:center;font-size:12px}
-.ready-check.done{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:none;background:var(--surface3);
+  color:var(--text);cursor:pointer;font-size:14px;font-weight:600;font-family:inherit}
+.chip:disabled{opacity:.6}
+#s-filters{overflow:hidden}
+.f-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.f-scroll>div{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px 24px}
+.f-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.f-row h2,.f-row h3{font-size:15px;font-weight:600}
+.f-row h2 span{color:var(--muted);font-weight:400}
+.f-link{min-height:44px;border:none;background:none;color:var(--text);font-size:14px;font-weight:600;
+  font-family:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.f-section{margin-top:18px}
+.f-choices button{min-height:44px;border:none;border-radius:12px;background:var(--surface3);color:var(--text);
+  font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.f-choices button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.f-tiles,.f-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.f-choices.f-tiles button{min-height:52px;padding:0 4px;border-radius:14px;border:2px solid var(--surface3);
+  background:transparent;color:var(--muted)}
+.f-choices.f-tiles button[aria-pressed=true]{border-color:var(--text);background:var(--surface3);color:var(--text)}
+.f-choices.chips button{padding:0 16px;border-radius:22px}
+.f-split{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:6px}
+.f-more{width:100%;min-height:64px;margin-top:20px;padding:0 4px;border:solid var(--surface3);border-width:1px 0;
+  background:none;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;
+  text-align:left;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.f-more span span{display:block;margin-top:3px;font-size:13px;font-weight:400;color:var(--muted)}
+.f-bar{flex-shrink:0;border-top:1px solid var(--surface3);background:var(--bg);padding:12px 20px 16px}
+.f-bar>div{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.f-count{min-width:84px;font-size:13px;color:var(--muted)}
+.f-count strong{display:block;font-size:24px;font-weight:800;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
+.f-bar .btn{flex:1;min-height:56px}
+.f-summary{margin-top:20px;border-top:1px solid var(--surface3)}
+.f-summary div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:15px;border-bottom:1px solid var(--surface3)}
+.f-summary dt{color:var(--muted);flex-shrink:0}
+.f-summary dd{font-weight:600;text-align:right}
+.more-sheet{max-height:88dvh;max-width:520px;margin:0 auto;overflow-y:auto}
+.more-sheet .f-section:last-of-type{margin-bottom:20px}
+.more-sheet select,.more-sheet input[type=text]{width:100%;min-height:48px;border:1px solid var(--border);border-radius:12px;
+  background:var(--bg);color:var(--text);padding:0 14px;font-size:16px;font-family:inherit}
+.year-range{position:relative;height:44px}
+.year-range::before{content:'';position:absolute;top:19px;left:0;right:0;height:6px;border-radius:3px;background:var(--surface3)}
+.year-range input{position:absolute;inset:0;width:100%;height:44px;-webkit-appearance:none;appearance:none;
+  background:none;pointer-events:none}
+.year-range input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:28px;height:28px;
+  border:none;border-radius:50%;background:var(--text);cursor:pointer}
+.year-range input::-moz-range-thumb{pointer-events:auto;width:28px;height:28px;border:none;border-radius:50%;background:var(--text)}
+.kids-switch{width:60px;height:44px;border:none;background:none;padding:6px 0;flex-shrink:0;cursor:pointer}
+.kids-switch span{display:block;width:60px;height:32px;padding:4px;border-radius:16px;background:var(--border)}
+.kids-switch span::before{content:'';display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.kids-switch[aria-checked=true] span{background:#16a34a}
+.kids-switch[aria-checked=true] span::before{transform:translateX(28px)}
 
 /* ── SWIPE SCREEN ── */
 #s-swipe{align-items:center;justify-content:flex-start;padding:0;overflow:hidden}
@@ -376,15 +414,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
   font-family:inherit;text-decoration:none;transition:opacity .15s}
 .trailer-btn:active{opacity:.8}
 .trailer-none{font-size:12px;color:var(--muted2);font-style:italic;padding:8px 0}
-/* ── STREAMER FILTER CHIPS ── */
-.streamer-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.streamer-chip{display:flex;align-items:center;gap:6px;padding:6px 12px;
-  border-radius:100px;border:2px solid var(--border);background:transparent;
-  cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);
-  font-family:inherit;transition:all .15s}
-.streamer-chip.active{border-color:var(--accent2);color:var(--text);
-  background:rgba(34,197,94,.1)}
-.streamer-chip img{width:18px;height:18px;border-radius:4px;object-fit:cover}
 /* ── STREAMING (match popup only) ── */
 .streaming-wrap{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);
   width:100%;max-width:280px;text-align:center}
@@ -545,60 +574,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 @keyframes spin{to{transform:rotate(360deg)}}
 
 
-
-/* ── PARENTAL CONTROL SLIDER ── */
-.parental-wrap{margin-bottom:20px}
-.parental-track{
-  position:relative;width:100%;height:58px;border-radius:29px;
-  background:var(--surface2);border:1.5px solid var(--border);
-  overflow:hidden;cursor:pointer;
-  user-select:none;-webkit-user-select:none;touch-action:none;
-  transition:border-color .25s,background .25s;
-}
-.parental-track.is-on{border-color:#1a7f37;background:rgba(26,127,55,.1)}
-.parental-track.locked-guest{opacity:.5;pointer-events:none}
-.parental-fill{
-  position:absolute;inset:0;border-radius:29px;
-  background:rgba(26,127,55,.15);width:0%;
-  transition:width .25s ease;pointer-events:none;
-}
-.parental-track.is-on .parental-fill{width:100%}
-.parental-thumb{
-  position:absolute;top:5px;left:5px;
-  width:48px;height:48px;border-radius:50%;
-  background:var(--surface);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.15);
-  transition:left .25s ease,background .25s,border-color .25s;
-  will-change:left;z-index:2;
-}
-.parental-track.is-on .parental-thumb{background:#1a7f37;border-color:#1a7f37}
-.parental-label-off{
-  position:absolute;inset:0;display:flex;align-items:center;
-  padding-left:66px;padding-right:16px;gap:6px;pointer-events:none;
-  transition:opacity .2s;
-}
-.parental-label-off span:first-child{font-size:14px;font-weight:600;color:var(--text)}
-.parental-label-off span:last-child{font-size:13px;color:var(--muted)}
-.parental-label-on{
-  position:absolute;inset:0;display:flex;align-items:center;
-  padding-left:16px;padding-right:66px;gap:8px;
-  pointer-events:none;opacity:0;transition:opacity .2s;
-}
-.parental-label-on span:first-child{font-size:14px;font-weight:700;color:#1a7f37}
-.parental-label-on span:last-child{font-size:12px;color:#1a7f37;opacity:.8}
-.parental-track.is-on .parental-label-off{opacity:0}
-.parental-track.is-on .parental-label-on{opacity:1}
-.parental-arr{
-  position:absolute;right:14px;top:50%;transform:translateY(-50%);
-  font-size:20px;color:var(--muted);opacity:.4;pointer-events:none;
-  animation:arr-pulse 1.5s ease-in-out infinite;transition:opacity .2s;
-}
-.parental-track.is-on .parental-arr{opacity:0}
-@keyframes arr-pulse{
-  0%,100%{opacity:.2;transform:translateY(-50%) translateX(0)}
-  50%{opacity:.55;transform:translateY(-50%) translateX(4px)}
-}
 
 /* ── DELETE BOTTOM SHEET ── */
 .delete-sheet-overlay{
@@ -825,6 +800,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
     </div>
     <!-- Action buttons -->
     <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px">
+      <div id="home-invites" style="display:flex;flex-direction:column;gap:10px"></div>
       <button class="btn btn-secondary btn-full" id="resume-btn" style="display:none" onclick="resumeSession()"></button>
       <button class="btn btn-primary btn-full" onclick="go('s-mode')">Create New Session</button>
       <button class="btn btn-outline btn-full" style="font-size:14px" onclick="soloTest()">Solo Mode</button>
@@ -892,162 +868,126 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
   </div>
 </div>
 
+<!-- INVITE LINK OPENED -->
+<div id="s-invite" class="screen hidden">
+  <div class="invite-page" style="text-align:center">
+    <img src="MovieMatch-Logo-Stacked.png" alt="MovieMatch" style="width:180px;height:auto;margin:12vh auto 0">
+    <h1 id="invite-title"></h1>
+    <p class="text-muted">Swipe on the same titles. When you both like one, it's a match.</p>
+    <div class="invite-foot">
+      <button class="btn btn-primary btn-full" id="invite-google-btn" onclick="authGoogle()">Join with Google</button>
+      <button class="btn btn-outline btn-full" onclick="go('s-auth')">Use email instead</button>
+      <p class="text-muted text-sm" id="invite-note"></p>
+    </div>
+  </div>
+</div>
+
 <!-- WAITING -->
 <div id="s-waiting" class="screen hidden">
-  <div class="center" style="height:100%;padding:20px;gap:20px;text-align:center">
-    <img src="MovieMatch-Logo-Stacked.png" alt="MovieMatch" style="width:200px;height:auto;display:block;margin:0 auto">
+  <div class="invite-page">
     <div>
-      <p class="text-muted text-sm" style="margin-bottom:20px">Share this code with your partner</p>
-      <div class="code-display">
-        <div class="label">Session Code</div>
-        <div class="code" id="w-code">----</div>
+      <div class="f-row">
+        <h1 id="w-title"></h1>
+        <button class="icon-btn" aria-label="Cancel session" onclick="leaveSession()">✕</button>
       </div>
-      <button class="btn btn-outline btn-sm mt-8" onclick="copyCode()">📋 Copy Code</button>
+      <p class="text-muted" id="w-sub" style="font-size:15px;margin-top:6px"></p>
     </div>
-    <div id="w-members-list" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:320px"></div>
-    <p class="text-muted text-sm" id="w-status">Waiting for others to join...</p>
-
-    <button class="btn btn-primary" id="w-go-filters-btn" style="display:none" onclick="goToFilters()">Set Filters →</button>
-    <button class="btn btn-outline btn-sm" onclick="leaveSession()">Cancel</button>
+    <button class="btn btn-primary btn-full" id="w-send-btn" onclick="sendInvite()">Send invite link</button>
+    <div id="w-people"></div>
+    <div class="qr-card">
+      <span>Sitting together? Scan this</span>
+      <div id="w-qr"></div>
+      <span class="text-muted">or type <span class="code" id="w-code"></span></span>
+    </div>
+    <div class="invite-foot">
+      <p class="text-muted text-sm text-center"><span class="dot" id="w-dot"></span><span id="w-status"></span></p>
+      <button class="btn btn-outline btn-full" id="w-go-filters-btn"></button>
+    </div>
   </div>
 </div>
 
 <!-- FILTERS -->
 <div id="s-filters" class="screen hidden">
-  <div class="header">
-    <button class="back-btn" id="filters-back-btn" style="font-size:13px"></button>
-    <span class="text-muted text-sm" id="f-count">—</span>
-  </div>
-  <div style="padding:0 20px calc(120px + env(safe-area-inset-bottom))">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px">
-      <h2 style="font-size:24px;font-weight:800">Filters</h2>
-      <div style="display:flex;align-items:center;gap:8px">
-        <span style="font-size:13px;color:var(--muted)">Region</span>
-        <select id="region-select" onchange="setRegion(this.value)"
-          style="background:var(--surface3);border:1px solid var(--border);color:var(--text);
-            border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;font-family:inherit">
-          <option value="AU">🇦🇺 AU</option>
-          <option value="US">🇺🇸 US</option>
-          <option value="GB">🇬🇧 GB</option>
-          <option value="NZ">🇳🇿 NZ</option>
-          <option value="CA">🇨🇦 CA</option>
-          <option value="DE">🇩🇪 DE</option>
-          <option value="FR">🇫🇷 FR</option>
-        </select>
-      </div>
+  <div class="f-scroll"><div>
+    <div class="f-row" id="filters-nav">
+      <button class="back-btn" onclick="keepSwiping()">← Keep swiping</button>
+      <button class="f-link" onclick="confirmEndSession()">End session</button>
     </div>
-    <p class="text-muted text-sm" id="filters-mode-hint">Changes sync to both devices in real time.</p>
-    <div id="filters-host-only" style="display:none;background:rgba(229,9,20,.08);
-      border:1px solid rgba(229,9,20,.2);border-radius:10px;padding:10px 14px;
-      font-size:13px;color:var(--muted);margin-top:8px">
-      👑 You are the host — your filters apply to everyone in the session.
+    <div class="f-row f-top">
+      <h1 id="f-title"></h1>
+      <button class="icon-btn" id="filters-close-btn" aria-label="End session" onclick="confirmEndSession()">✕</button>
     </div>
-    <div id="filters-guest-locked" style="display:none;background:var(--surface3);
-      border:1px solid var(--border);border-radius:10px;padding:10px 14px;
-      font-size:13px;color:var(--muted);margin-top:8px">
-      🔒 Only the host can change filters.
-    </div>
+    <p class="text-muted" id="f-sub" style="font-size:15px;margin-top:2px"></p>
 
-    <!-- Parental Control Slider -->
-    <div class="parental-wrap" id="parental-wrap">
-      <div class="parental-track" id="parental-track">
-        <div class="parental-fill" id="parental-fill"></div>
-        <div class="parental-thumb" id="parental-thumb">🔓</div>
-        <div class="parental-label-off">
-          <span>Kids Mode</span>
-          <span>— slide to enable</span>
+    <div id="filters-host">
+      <div class="f-choices f-split f-section" id="newest-choices"></div>
+      <div class="f-section">
+        <div class="f-row">
+          <h2>Streaming on <span id="f-any-service">any service</span></h2>
+          <button class="f-link" id="all-services-btn" onclick="showAllServices()"></button>
         </div>
-        <div class="parental-label-on">
-          <span>Kids Mode ON</span>
-          <span id="parental-on-label">G · PG · M only</span>
-        </div>
-        <div class="parental-arr">›</div>
+        <div class="f-choices f-tiles" id="service-choices"></div>
       </div>
-      <p class="text-muted" style="font-size:11px;margin-top:6px;text-align:center" id="parental-hint"></p>
-    </div>
-
-    <div class="filter-section">
-      <h3>Streaming Services <span style="color:var(--muted2);font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">— optional</span></h3>
-      <p class="text-muted" style="font-size:12px;margin-bottom:10px" id="streaming-hint">Only show titles available on selected platforms. Leave blank to show all.</p>
-      <div class="streamer-chips" id="streamer-chips">
-        <div class="text-muted" style="font-size:12px">Loading...</div>
+      <div class="f-section">
+        <div class="f-row"><h2>In the mood for <span id="f-any-genre">anything</span></h2></div>
+        <div class="f-choices chips" id="genre-choices"></div>
       </div>
+      <button class="f-more" onclick="openMoreFilters()">
+        <span>More filters<span id="f-more-summary"></span></span><span class="text-muted">›</span>
+      </button>
     </div>
+    <dl class="f-summary" id="filters-summary"></dl>
+  </div></div>
+  <div class="f-bar"><div>
+    <div class="f-count"><strong id="f-count"></strong><span id="f-count-label"></span></div>
+    <button class="btn btn-primary" onclick="lockFiltersAndStart()" id="start-btn">Start swiping</button>
+  </div></div>
+</div>
 
-    <div class="filter-section">
-      <h3>Genre</h3>
-      <div class="chips" id="genre-chips"></div>
-    </div>
-
-    <div class="filter-section">
-      <h3>Year Range</h3>
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="range-val" id="yr-from-val" style="min-width:38px;font-size:14px">1980</span>
-        <input type="range" id="yr-from" min="1980" max="2025" value="1980" step="1" oninput="updateFilter()" style="flex:1">
-        <span style="color:var(--muted2);font-size:13px;flex-shrink:0">–</span>
-        <input type="range" id="yr-to" min="1980" max="2026" value="2026" step="1" oninput="updateFilter()" style="flex:1">
-        <span class="range-val" id="yr-to-val" style="min-width:38px;font-size:14px;text-align:right">2025</span>
+<!-- MORE FILTERS -->
+<div class="delete-sheet-overlay" id="more-filters" onclick="closeMoreFilters()" inert>
+  <div class="delete-sheet more-sheet" role="dialog" aria-label="More filters" onclick="event.stopPropagation()">
+    <div class="f-row"><h2 style="font-size:20px;font-weight:700">More filters</h2>
+      <button class="f-link" onclick="resetMoreFilters()">Reset</button></div>
+    <div class="f-section">
+      <div class="f-row"><h3>Released</h3><span class="text-muted text-sm" id="f-years"></span></div>
+      <div class="year-range">
+        <input type="range" id="yr-from" aria-label="Released from" oninput="setYears(this)">
+        <input type="range" id="yr-to" aria-label="Released up to" oninput="setYears(this)">
       </div>
     </div>
-
-    <div class="filter-section">
-      <h3>Min IMDb Rating</h3>
-      <div class="range-row">
-        <span style="font-size:18px">⭐</span>
-        <input type="range" id="min-rating" min="0" max="10" value="0" step="0.5" oninput="updateFilter()">
-        <span class="range-val" id="rating-val">0</span>
-      </div>
+    <div class="f-section">
+      <div class="f-row"><h3>Rated</h3></div>
+      <div class="f-choices f-split" id="rating-choices"></div>
     </div>
-
-    <div class="filter-section">
-      <h3>Director (optional)</h3>
-      <div class="field" style="margin:0">
-        <input id="director-input" type="text" list="director-options"
-          placeholder="e.g. Christopher Nolan" autocomplete="off"
-          oninput="updateDirectorFilter()" onchange="updateDirectorFilter()">
-        <datalist id="director-options"></datalist>
-      </div>
+    <div class="f-section">
+      <div class="f-row"><h3><label for="person-input" id="person-label"></label></h3></div>
+      <input id="person-input" type="text" list="person-options" placeholder="Search a name" autocomplete="off" oninput="setPerson(this.value)">
+      <datalist id="person-options"></datalist>
     </div>
-
-    <div class="filter-section">
-      <h3>Actor (optional)</h3>
-      <div class="field" style="margin:0">
-        <input id="actor-input" type="text" list="actor-options"
-          placeholder="e.g. Tom Hanks" autocomplete="off"
-          oninput="updateActorFilter()" onchange="updateActorFilter()">
-        <datalist id="actor-options"></datalist>
-      </div>
+    <div class="f-section" id="tv-filters">
+      <div class="f-row"><h3>Seasons</h3></div>
+      <div class="f-choices f-split" id="season-choices"></div>
+      <div class="f-row" style="margin-top:12px"><h3>Status</h3></div>
+      <div class="f-choices f-split" id="status-choices"></div>
     </div>
-
-    <!-- TV-only filters (hidden for movies) -->
-    <div class="filter-section" id="tv-filters-section" style="display:none">
-      <h3>Seasons</h3>
-      <div class="chips" id="seasons-chips">
-        <button class="chip" onclick="toggleSeason('1')" data-val="1">1 season</button>
-        <button class="chip" onclick="toggleSeason('2-3')" data-val="2-3">2–3 seasons</button>
-        <button class="chip" onclick="toggleSeason('4+')" data-val="4+">4+ seasons</button>
-      </div>
+    <div class="f-section f-row">
+      <div><h3>Kids Mode</h3><p class="text-muted" style="font-size:13px;margin-top:3px" id="kids-hint"></p></div>
+      <button class="kids-switch" id="kids-switch" role="switch" aria-label="Kids Mode" onclick="toggleKids()"><span></span></button>
     </div>
-    <div class="filter-section" id="tv-status-section" style="display:none">
-      <h3>Status</h3>
-      <div class="chips" id="status-chips">
-        <button class="chip" onclick="toggleStatus('Returning Series')" data-val="Returning Series">▶ Still Running</button>
-        <button class="chip" onclick="toggleStatus('Ended')" data-val="Ended">✓ Ended</button>
-        <button class="chip" onclick="toggleStatus('Canceled')" data-val="Canceled">✕ Canceled</button>
-      </div>
+    <div class="f-section">
+      <div class="f-row"><h3><label for="region-select">Country</label></h3></div>
+      <select id="region-select" onchange="setRegion(this.value)">
+        <option value="AU">Australia</option>
+        <option value="US">United States</option>
+        <option value="GB">United Kingdom</option>
+        <option value="NZ">New Zealand</option>
+        <option value="CA">Canada</option>
+        <option value="DE">Germany</option>
+        <option value="FR">France</option>
+      </select>
     </div>
-
-    <div class="divider"></div>
-    <div class="filter-ready-bar">
-      <div class="side"><div class="ready-check done" id="ready-you">✓</div><span id="ready-you-name">You</span></div>
-      <div class="side"><span id="ready-partner-name">Partner</span><div class="ready-check" id="ready-partner">–</div></div>
-    </div>
-    <div style="display:flex;gap:10px;margin-top:12px">
-      <button class="btn btn-outline" style="flex:1" id="filters-clear-btn" onclick="clearFilters()">Clear All</button>
-      <button class="btn btn-primary" style="flex:2" onclick="lockFiltersAndStart()" id="start-btn">🎬 Start Swiping</button>
-    </div>
-    <p class="text-muted" style="font-size:12px;text-align:center;margin-top:8px" id="f-hint"></p>
-    <button class="btn btn-outline btn-sm" id="filters-end-btn" style="display:none;margin:16px auto 0" onclick="confirmEndSession()">End Session</button>
+    <button class="btn btn-secondary btn-full" onclick="closeMoreFilters()">Done</button>
   </div>
 </div>
 
@@ -1327,6 +1267,14 @@ const PROVIDERS = {
   230:  {name:'TVNZ+',          logo:null,                                regions:['NZ']},
 };
 
+// ── RELEASE YEARS ─────────────────────────────────────────────────────────
+const YEAR_MIN          = 1961;
+const YEAR_MAX          = Math.max(2027, new Date().getFullYear());
+const NEW_RELEASES_FROM = 2025;
+
+const REGIONS = {AU:'Australia',US:'the United States',GB:'the United Kingdom',NZ:'New Zealand',
+                 CA:'Canada',DE:'Germany',FR:'France'};
+
 // ── STATE ─────────────────────────────────────────────────────────────────
 const S = {
   // Session
@@ -1334,20 +1282,21 @@ const S = {
   contentType: 'movies',  // 'movies' | 'tv'
   myName:      '', partnerName: '', members: {},
   // Swiping
-  filters: {genres:[],yearFrom:1980,yearTo:2026,minRating:0,
-            director:'',actor:'',streamers:[],seasons:[],statuses:[]},
+  filters: normalizeFilters(),
   queue: [], seed: 0, deckFilters: '', myIdx: 0, mySwipes: {}, partnerSwipes: {},
   matches: [], seenMatches: new Set(),
   allSwipes: {},
   // UI
   screen: '', region: 'AU', flipped: false,
+  myServices: [], allServices: false,  // services remembered on this phone, and whether to list every service
+  invites: [], inviteCode: '', inviteFrom: '',  // invites sent to me, and the invite link I opened
   soloMode: false,
   soloKey:  '',
   navStack: [],  // navigation history for goBack()
   recStack: [],  // grid-content snapshots for each s-recommendations level
   drag: {active:false}, undoStack: [],
   // Sync
-  sseSource: null, _pollTimer: null, _unsubscribeSync: null,
+  sseSource: null, _pollTimer: null, _unsubscribeSync: null, _unsubscribeInvites: null,
   // Timers
   _filterTimer: null, _saveTimer: null,
   // Cache
@@ -1363,9 +1312,9 @@ let _matchFlipped    = false;
 let _currentMatch    = null;  // full movie/show object
 let _historyData     = null;
 let _personName      = '';
-let _personType      = '';
 let _personTitles    = [];
 let _toastTimer      = null;
+let _signingUp       = false; // true until a new account has its name
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 1. FIREBASE HELPERS (SDK — auth automatic, no tokens)
@@ -1376,24 +1325,42 @@ function _db(){
   return window._fbDb;
 }
 
+// Firebase refuses these characters in keys, and titles such as "Mr. Bean" and "Face/Off" are keys
+function mapKeys(data,rename){
+  if(Array.isArray(data)) return data.map(v=>mapKeys(v,rename));
+  if(!data||typeof data!=='object') return data;
+  return Object.fromEntries(Object.entries(data).map(([k,v])=>[rename(k),mapKeys(v,rename)]));
+}
+function encodeKeys(data){ return mapKeys(data,k=>k.replace(/[.#$/[\]]/g,c=>`%${c.charCodeAt(0).toString(16).toUpperCase()}`)); }
+function decodeKeys(data){ return mapKeys(data,k=>k.replace(/%(2E|23|24|2F|5B|5D)/g,(_,hex)=>String.fromCharCode(parseInt(hex,16)))); }
+
 async function fbGet(path){
-  try{ return await _db().get(path); }
+  try{ return decodeKeys(await _db().get(path)); }
   catch(e){ console.warn('fbGet:', path, e.message); return null; }
 }
 
 async function fbSet(path, data){
-  try{ await _db().set(path, data); }
-  catch(e){ console.warn('fbSet:', path, e.message); }
+  try{ return await _db().set(path, encodeKeys(data)); }
+  catch(e){ console.warn('fbSet:', path, e.message); return false; }
 }
 
 async function fbPatch(path, data){
-  try{ await _db().update(path, data); }
+  try{ await _db().update(path, encodeKeys(data)); }
   catch(e){ console.warn('fbPatch:', path, e.message); }
 }
 
 function fbListen(path, callback){
-  try{ return _db().listen(path, callback); }
+  try{ return _db().listen(path, data=>callback(decodeKeys(data))); }
   catch(e){ console.warn('fbListen:', path, e.message); return ()=>{}; }
+}
+
+// true: written. false: something else is there. null: no answer from Firebase.
+async function fbClaim(path, data, isFree){
+  let timer;
+  const timeout=new Promise((_,reject)=>{ timer=setTimeout(()=>reject(new Error('timed out')),10000); });
+  try{ return await Promise.race([_db().claim(path, encodeKeys(data), isFree), timeout]); }
+  catch(e){ console.warn('fbClaim:', path, e.message); return null; }
+  finally{ clearTimeout(timer); }
 }
 
 function storeSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
@@ -1404,7 +1371,7 @@ function storeGet(k){ try{ const r=localStorage.getItem(k); return r?JSON.parse(
 // ═══════════════════════════════════════════════════════════════════════════
 const SCREEN_HOOKS = {
   's-matches':        ()=>renderMatchesList(),
-  's-filters':        ()=>syncFilters(),
+  's-filters':        ()=>{ hideToast(); syncFilters(); },
   's-swipe':          ()=>renderSwipe(),
   's-home':           ()=>{ if(AUTH) updateHomeProfile(AUTH); },
   's-history-list':   ()=>{ if(AUTH) loadPairings(AUTH.uid); },
@@ -1415,7 +1382,7 @@ const SCREEN_HOOKS = {
 
 // Screens that reset navigation — going to these clears the back stack
 // Screens that clear the nav stack — they represent fresh contexts
-const NAV_RESET_SCREENS = new Set(['s-home','s-auth','s-swipe','s-waiting','s-filters']);
+const NAV_RESET_SCREENS = new Set(['s-home','s-auth','s-invite','s-swipe','s-waiting','s-filters']);
 
 // Internal navigate — renders the screen without touching the nav stack.
 // Used by goBack() so popping doesn't re-push the current screen.
@@ -1536,6 +1503,11 @@ function findTitle(title){
     : (MOVIES.find(m=>m[0]===title)   || TV_SHOWS.find(m=>m[0]===title));
 }
 
+function kidsRatings(){
+  const ratings = S.contentType==='tv' ? PARENTAL_ALLOWED_TV : PARENTAL_ALLOWED;
+  return ratings[S.region] || ratings.AU;
+}
+
 // ── Filtering ──────────────────────────────────────────────────────────────
 function getFilteredMovies(){
   const f = S.filters, content = getActiveContent();
@@ -1543,19 +1515,15 @@ function getFilteredMovies(){
     if(f.genres.length   && !f.genres.includes(m[2]))   return false;
     if(m[1]<f.yearFrom   || m[1]>f.yearTo)              return false;
     if(m[3]<f.minRating)                                 return false;
-    if(f.director && !m[4].toLowerCase().includes(f.director.toLowerCase())) return false;
-    if(f.actor    && !m[5].toLowerCase().includes(f.actor.toLowerCase()))    return false;
+    if(f.person && ![m[4],m[5]].some(names=>names.toLowerCase().includes(f.person.toLowerCase()))) return false;
     if(f.streamers?.length){
       const movieIds  = ((m[10]&&m[10][S.region])||[]).map(Number);
       const filterIds = f.streamers.map(Number);
       if(!filterIds.some(id=>movieIds.includes(id))) return false;
     }
     if(f.parentalControl){
-      const isTV   = S.contentType==='tv';
-      const allowed = (isTV ? PARENTAL_ALLOWED_TV : PARENTAL_ALLOWED)[S.region]
-                    || (isTV ? PARENTAL_ALLOWED_TV : PARENTAL_ALLOWED)['AU'];
-      const rating  = isTV ? (m[13]?.[S.region]||'') : (m[11]?.[S.region]||'');
-      if(!rating || !allowed.has(rating)) return false;
+      const rating = m[S.contentType==='tv'?13:11]?.[S.region]||'';
+      if(!kidsRatings().has(rating)) return false;
     }
     if(S.contentType==='tv'){
       if(f.seasons?.length){
@@ -1577,12 +1545,13 @@ function initAuth(){
       AUTH = user;
       if(user){
         updateHomeProfile(user);
-        if(S.screen==='s-auth') go('s-home');
+        listenForInvites(user.uid);
+        if(!_signingUp) enterApp();
         // Silently refresh recent sessions in background (7 day window)
         // Slight delay so app UI loads first
         setTimeout(()=>silentRefreshRecentSessions(user.uid), 3000);
       }
-      else go('s-auth');
+      else go(S.inviteCode?'s-invite':'s-auth');
     });
   } else {
     // Wait for both Auth and Database SDK to be ready
@@ -1601,6 +1570,11 @@ function initAuth(){
   });
   window.addEventListener('pagehide', _emergencySave);
   }
+}
+
+function enterApp(){
+  if(S.inviteCode) openInviteLink();
+  else if(S.screen==='s-auth') go('s-home');
 }
 
 function updateHomeProfile(user){
@@ -1653,6 +1627,7 @@ async function authEmail(){
   try{
     if(AUTH_MODE==='signup'){
       const name=document.getElementById('auth-name').value.trim()||email.split('@')[0];
+      _signingUp=true;
       const cred=await window._fbAuth.createUser(email,pass);
       await window._fbAuth.updateProfile(cred.user,{displayName:name});
       await fbSet(`/users/${cred.user.uid}`,{name,email,created:Date.now()});
@@ -1667,7 +1642,9 @@ async function authEmail(){
       'auth/invalid-email':'Please enter a valid email address',
       'auth/invalid-credential':'Incorrect email or password'};
     showAuthError(msgs[e.code]||e.message);
+  }finally{
     btn.disabled=false; btn.textContent=AUTH_MODE==='signup'?'Create Account':'Sign In';
+    if(_signingUp){ _signingUp=false; if(AUTH) enterApp(); }
   }
 }
 
@@ -1678,7 +1655,9 @@ async function authGoogle(){
     const existing=await fbGet(`/users/${user.uid}`);
     if(!existing) await fbSet(`/users/${user.uid}`,{name:user.displayName||'User',email:user.email,created:Date.now()});
   }catch(e){
-    if(e.code!=='auth/popup-closed-by-user') showAuthError('Google sign-in failed. Try email instead.');
+    if(e.code==='auth/popup-closed-by-user') return;
+    if(S.screen==='s-invite') go('s-auth');
+    showAuthError('Google sign-in failed. Try email instead.');
   }
 }
 
@@ -1698,7 +1677,7 @@ async function forgotPassword(){
 
 async function signOutUser(){
   if(!confirm('Sign out of MovieMatch?')) return;
-  stopSync(); resetSession(); await window._fbAuth.signOut();
+  stopSync(); stopInvites(); resetSession(); await window._fbAuth.signOut();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1828,6 +1807,7 @@ function resetSession(){
   S.allSwipes    = {};
   S.undoStack    = [];
   S.flipped      = false;
+  useMyServices();
 }
 
 function selectMode(mode){ S.mode=mode; _updateContentCounts(); go('s-content'); }
@@ -1842,38 +1822,41 @@ function _updateContentCounts(){
 function selectContent(type){ S.contentType=type; createSession(S.mode); }
 
 async function createSession(mode){
-  // Set identity fields, then reset swiping state, then re-apply identity
-  const code   = genCode();
-  const myName = AUTH?.displayName||'You';
   resetSession();
-  S.mode=mode; S.role='host'; S.code=code; S.myName=myName;
-  rememberSession();
-  document.getElementById('w-code').textContent=S.code;
-  document.getElementById('w-status').textContent=mode==='family'
-    ?'Share the code — up to 6 people can join'
-    :'Share the code with your partner';
-  document.getElementById('w-go-filters-btn').style.display='block';
-  updateMembersList({[AUTH?.uid||'host']:{name:S.myName,role:'host'}});
-  go('s-waiting');
-  if(CFG.fbUrl){
-    const uid=AUTH?.uid||'host';
-    await fbSet(`/sessions/${S.code}`,{
-      mode, contentType:S.contentType, maxMembers:mode==='family'?6:2,
-      users:{[uid]:{name:S.myName,role:'host'}},
-      filters:sessionFilters(), filtersLocked:false, created:Date.now(),
-      swipes:{}, progress:{}
-    });
-    startSync();
+  S.mode=mode;
+  if(await hostSession()) showWaiting();
+}
+
+// Puts a new session under a code nobody else is using, with me as its host
+async function hostSession(){
+  stopSync();
+  S.code=''; S.role='host'; S.myName=myName();
+  S.members={[AUTH?.uid||'host']:{name:S.myName,role:'host'}};
+  toast('Starting your session...');
+  const session={
+    mode:S.mode, contentType:S.contentType, maxMembers:S.mode==='family'?6:2,
+    users:S.members, filters:sessionFilters(), filtersLocked:false, created:Date.now(),
+  };
+  const isFree=old=>!old||Date.now()-old.created>SESSION_EXPIRY_MS;
+  for(let tries=0;tries<20;tries++){
+    const code=genCode(), claimed=await fbClaim(`/sessions/${code}`,session,isFree);
+    if(claimed===null) break;
+    if(!claimed) continue;
+    S.code=code; rememberSession(); startSync();
+    return true;
   }
+  toast('Could not start a session. Check your connection.');
+  return false;
 }
 
 async function joinSession(code=document.getElementById('join-code').value.trim()){
-  const name=AUTH?.displayName||'Guest';
+  const name=myName();
   if(code.length!==4){ toast('Enter the 4-digit code'); return; }
 
   // ── Phase 1: Read session — nothing set yet ───────────────────────────
   const data=await fbGet(`/sessions/${code}`);
   if(!data){ toast('Session not found'); forgetSession(); return; }
+  if(S.invites.some(i=>i.code===code)) dismissInvite(code);
 
   const uid   = AUTH?.uid||`guest_${Date.now()}`;
   const users = data.users||{};
@@ -1887,7 +1870,7 @@ async function joinSession(code=document.getElementById('join-code').value.trim(
   resetSession();
   S.myName=name; S.role=me?.role||'member'; S.mode=data.mode||'couples';
   S.code=code; S.contentType=data.contentType||'movies';
-  receiveFilters(data.filters); S.members=users;
+  receiveFilters(data.filters); S.members={...users,[uid]:{name,role:S.role}};
   S.mySwipes=data.swipes?.[uid]||{};
   S.matches=saved?.matches||[]; S.seenMatches=new Set(S.matches);
   updateMatchCount();
@@ -1898,19 +1881,12 @@ async function joinSession(code=document.getElementById('join-code').value.trim(
   rememberSession();
   await fbPatch(`/sessions/${code}/users`,{[uid]:{name,role:S.role}});
 
-  // ── Phase 3: Go to my card if swiping has started, or wait ────────────
+  // ── Phase 3: Go to my card if swiping has started, or wait for it ─────
   if(data.filtersLocked&&data.seed){
     buildQueue(data.seed);
     go('s-swipe');
-  }else{
-    document.getElementById('w-code').textContent=code;
-    document.getElementById('w-status').textContent=S.role==='host'
-      ?'Share the code to invite others'
-      :`Joined! Waiting for ${S.partnerName||'the host'} to start the session...`;
-    document.getElementById('w-go-filters-btn').style.display=S.role==='host'?'block':'none';
-    updateMembersList({...users,[uid]:{name,role:S.role}});
-    go('s-waiting');
-  }
+  }else if(isGuest()) go('s-filters');
+  else showWaiting();
   startSync();
 }
 
@@ -1997,11 +1973,6 @@ async function leaveSession(){
   go('s-home'); toast('Session ended');
 }
 
-function copyCode(){
-  navigator.clipboard?.writeText(document.getElementById('w-code').textContent).catch(()=>{});
-  toast('Code copied!');
-}
-
 function soloTest(){
   S.myName=AUTH?.displayName||'You'; S.role='host'; S.code='';
   resetSession();
@@ -2010,14 +1981,182 @@ function soloTest(){
   go('s-filters'); toast('Solo mode — swipe for yourself');
 }
 
-function updateMembersList(users){
-  const el=document.getElementById('w-members-list'); if(!el) return;
-  el.innerHTML=Object.entries(users||{}).map(([,u])=>
-    `<div class="status-dot"><div class="dot green"></div><span>${esc(u.name)}${u.role==='host'?' (host)':''}</span></div>`
-  ).join('');
+function myName(){ return AUTH?.displayName||AUTH?.email?.split('@')[0]||'Guest'; }
+
+// ── Inviting people ────────────────────────────────────────────────────────
+const INVITE_LIFE_MS = 24 * 60 * 60 * 1000;
+const INVITE_CODE    = /^\d{4}$/;
+
+// A name from a link is text a stranger could write, so only a plain first name gets through
+function firstName(name){ return (name||'').trim().split(/\s+/)[0].match(/^[\p{L}\p{M}'-]{1,20}$/u)?.[0]||''; }
+
+function inviteLink(params={}){ return new URL(`?${new URLSearchParams({join:S.code,...params})}`,location.href).href; }
+
+async function sendInvite(){
+  const from=firstName(AUTH?.displayName), url=inviteLink(from?{from}:{});
+  if(navigator.share){
+    try{ await navigator.share({title:'MovieMatch',text:'Pick something to watch with me on MovieMatch',url}); return; }
+    catch(e){ if(e.name==='AbortError') return; }
+  }
+  try{ await navigator.clipboard.writeText(url); toast('Invite link copied'); }
+  catch(e){ toast(`Could not copy the link. Share code ${S.code}`,3500); }
 }
 
-function goToFilters(){ go('s-filters'); }
+// start: what the button under the invite does, when it is not opening Filters
+function showWaiting(start){
+  const family=S.mode==='family', btn=document.getElementById('w-go-filters-btn');
+  document.getElementById('w-title').textContent=family?'Invite your group':'Invite your partner';
+  document.getElementById('w-sub').textContent=`They tap the link and land in this session.${family?' Up to 6 people can join.':''}`;
+  document.getElementById('w-code').textContent=S.code;
+  document.getElementById('w-qr').innerHTML=qrSvg(inviteLink());
+  btn.textContent=start?.label||'Set filters';
+  btn.onclick=start?.run||(()=>go('s-filters'));
+  updateWaiting(S.mode,S.members,family?6:2);
+  hideToast(); go('s-waiting');
+  loadInvitePeople();
+}
+
+function updateWaiting(mode,members,max){
+  const names=Object.entries(members).filter(([uid])=>uid!==AUTH?.uid).map(([,u])=>u.name), ready=names.length>0;
+  document.getElementById('w-status').textContent=mode==='family'
+    ?`${names.length+1} of ${max} here${ready?`: ${names.join(', ')}`:''}`
+    :ready?`${names[0]} is here`:'Waiting for your partner';
+  document.getElementById('w-dot').classList.toggle('green',ready);
+  const next=document.getElementById('w-go-filters-btn'), send=document.getElementById('w-send-btn');
+  next.classList.toggle('btn-primary',ready);   next.classList.toggle('btn-outline',!ready);
+  send.classList.toggle('btn-primary',!ready);  send.classList.toggle('btn-outline',ready);
+}
+
+// People from my recent sessions get the invite inside their own app. iPhone links open in Safari,
+// never in the home screen app, so this is how those people join without signing in again.
+async function loadInvitePeople(){
+  const box=document.getElementById('w-people'), code=S.code;
+  box.innerHTML='';
+  const pairings=await fbGet(`/pairings/${AUTH?.uid}`)||{};
+  const recent=Object.values(pairings).filter(p=>INVITE_CODE.test(p.code))
+    .sort((a,b)=>(b.lastPlayed||0)-(a.lastPlayed||0)).slice(0,10);
+  const people=new Map();
+  (await Promise.all(recent.map(p=>fbGet(`/sessions/${p.code}/users`)))).forEach(users=>{
+    if(!users?.[AUTH.uid]) return;
+    Object.entries(users).forEach(([uid,u])=>{ if(uid!==AUTH.uid&&!people.has(uid)) people.set(uid,u.name); });
+  });
+  if(S.code!==code||!people.size) return;
+  box.innerHTML='<p class="text-muted text-sm">Played before? Invite them in the app</p><div class="chips">'
+    +[...people].slice(0,4).map(([uid,name])=>
+      `<button class="chip" data-uid="${esc(uid)}" data-name="${esc(name)}" onclick="inviteInApp(this)">Invite ${esc(name)}</button>`
+    ).join('')+'</div>';
+}
+
+async function inviteInApp(btn){
+  const {uid,name}=btn.dataset;
+  btn.disabled=true;
+  const sent=await fbSet(`/invites/${uid}/${S.code}`,
+    {by:AUTH.uid,from:S.myName.slice(0,30),contentType:S.contentType,at:Date.now()});
+  btn.disabled=!!sent;
+  if(sent) btn.textContent=`✓ ${name} invited`;
+  toast(sent?`${name} will see it on their MovieMatch home screen`:'Could not send that. Use the invite link instead.',3500);
+}
+
+function listenForInvites(uid){
+  stopInvites();
+  S._unsubscribeInvites=fbListen(`/invites/${uid}`,data=>{
+    S.invites=Object.entries(data||{}).map(([code,invite])=>({...invite,code}))
+      .filter(i=>INVITE_CODE.test(i.code)&&Date.now()-i.at<INVITE_LIFE_MS).sort((a,b)=>b.at-a.at);
+    renderInvites();
+  });
+}
+function stopInvites(){ S._unsubscribeInvites?.(); S._unsubscribeInvites=null; S.invites=[]; }
+function dismissInvite(code){ fbSet(`/invites/${AUTH.uid}/${code}`,null); }
+
+function renderInvites(){
+  document.getElementById('home-invites').innerHTML=S.invites.map(i=>`
+    <div class="invite-card">
+      <div><strong>${esc(i.from)} invited you</strong><span>${i.contentType==='tv'?'TV shows':'Movies'}</span></div>
+      <button class="btn btn-primary btn-sm" data-code="${i.code}" onclick="joinSession(this.dataset.code)">Join</button>
+      <button class="icon-btn" aria-label="Dismiss invite" data-code="${i.code}" onclick="dismissInvite(this.dataset.code)">✕</button>
+    </div>`).join('');
+}
+
+// ── Opening an invite link: /?join=1234&from=Daniel ────────────────────────
+function readInviteLink(){
+  const params=new URLSearchParams(location.search), code=params.get('join')||'';
+  if(!INVITE_CODE.test(code)) return;
+  S.inviteCode=code; S.inviteFrom=firstName(params.get('from'));
+  document.getElementById('invite-title').textContent=S.inviteFrom
+    ?`${S.inviteFrom} wants to pick something to watch with you`:"You're invited to pick something to watch";
+  // Google refuses to sign people in from the browser built into these apps
+  const inApp=/Instagram|FBAN|FBAV|Messenger|TikTok|musical_ly|Snapchat/.test(navigator.userAgent);
+  document.getElementById('invite-google-btn').style.display=inApp?'none':'';
+  const onIphone=/iPhone|iPad/.test(navigator.userAgent);
+  document.getElementById('invite-note').textContent=inApp
+    ?'To join with Google, open this page in Safari or Chrome.'
+    :onIphone?`Got MovieMatch on your home screen? Open it there and enter code ${code}.`:'';
+}
+async function openInviteLink(){
+  const code=S.inviteCode;
+  S.inviteCode='';
+  history.replaceState(null,'',location.pathname);
+  go('s-home');
+  await joinSession(code);
+}
+
+// ── QR code ────────────────────────────────────────────────────────────────
+// Version 4, error correction L, mask 0: one fixed size that holds a link of up to 78 characters
+const QR_SIZE = 33, QR_DATA = 80, QR_CHECK = 20;
+
+function qrBytes(text){
+  const bits=`0100${text.length.toString(2).padStart(8,'0')}${[...text].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join('')}0000`;
+  const data=bits.match(/.{1,8}/g).map(b=>parseInt(b.padEnd(8,'0'),2));
+  for(let i=0;data.length<QR_DATA;i++) data.push(i%2?0x11:0xEC);
+  // Reed-Solomon check bytes, so a camera can read past glare
+  const times=(a,b)=>{ let r=0; for(;b;b>>=1){ if(b&1) r^=a; a=a<<1^(a>127?0x11D:0); } return r; };
+  const generator=[...Array(QR_CHECK-1).fill(0),1];
+  let factor=1, check=Array(QR_CHECK).fill(0);
+  for(let i=0;i<QR_CHECK;i++){
+    for(let j=0;j<QR_CHECK;j++) generator[j]=times(generator[j],factor)^(generator[j+1]||0);
+    factor=times(factor,2);
+  }
+  data.forEach(byte=>{
+    const lead=byte^check.shift(); check.push(0);
+    check=check.map((c,i)=>c^times(generator[i],lead));
+  });
+  return [...data,...check];
+}
+
+function qrGrid(text){
+  const last=QR_SIZE-1, grid=Array.from({length:QR_SIZE},()=>Array(QR_SIZE).fill(null));
+  const square=(row,col,reach,isDark)=>{
+    for(let r=-reach;r<=reach;r++) for(let c=-reach;c<=reach;c++)
+      if(grid[row+r]?.[col+c]!==undefined) grid[row+r][col+c]=isDark(Math.max(Math.abs(r),Math.abs(c)));
+  };
+  for(let i=0;i<QR_SIZE;i++) grid[6][i]=grid[i][6]=i%2===0;
+  [[3,3],[3,last-3],[last-3,3]].forEach(([r,c])=>square(r,c,4,ring=>ring!==2&&ring!==4));
+  square(last-6,last-6,2,ring=>ring!==1);
+  // The format strip tells the camera which level and mask this is
+  [...'001000111110111'].forEach((bit,i)=>{
+    const dark=bit==='1';
+    grid[i<6?i:i<8?i+1:QR_SIZE-15+i][8]=dark;
+    grid[8][i<8?last-i:i===8?7:14-i]=dark;
+  });
+  grid[last-7][8]=true;
+  const bits=qrBytes(text).map(b=>b.toString(2).padStart(8,'0')).join('');
+  let next=0;
+  for(let right=last;right>0;right-=2){
+    if(right===6) right--;
+    const up=(right+1&2)===0;
+    for(let i=0;i<QR_SIZE;i++) for(const col of [right,right-1]){
+      const row=up?last-i:i;
+      if(grid[row][col]===null) grid[row][col]=(bits[next++]==='1')!==((row+col)%2===0);
+    }
+  }
+  return grid;
+}
+
+function qrSvg(text){
+  if(text.length>QR_DATA-2) return '';
+  const dark=qrGrid(text).flatMap((row,r)=>row.map((on,c)=>on?`M${c} ${r}h1v1h-1z`:'')).join('');
+  return `<svg viewBox="-4 -4 ${QR_SIZE+8} ${QR_SIZE+8}" role="img" aria-label="QR code that joins this session" shape-rendering="crispEdges"><path fill="#fff" d="M-4-4h${QR_SIZE+8}v${QR_SIZE+8}h-${QR_SIZE+8}z"/><path d="${dark}"/></svg>`;
+}
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 7. FIREBASE SSE SYNC
@@ -2047,10 +2186,11 @@ function normalizeGenres(g){
 }
 
 function normalizeFilters(f){
-  if(!f) return {genres:[],yearFrom:1980,yearTo:2026,minRating:0,director:'',actor:'',streamers:[],seasons:[],statuses:[]};
+  f=f||{};
   return {
-    genres:normalizeGenres(f.genres), yearFrom:f.yearFrom||1980, yearTo:f.yearTo||2026,
-    minRating:f.minRating||0, director:f.director||'', actor:f.actor||'',
+    genres:normalizeGenres(f.genres), newest:!!f.newest,
+    yearFrom:f.yearFrom||YEAR_MIN, yearTo:f.yearTo||YEAR_MAX, minRating:f.minRating||0,
+    person:f.person||'',
     streamers:Array.isArray(f.streamers)?f.streamers.map(Number):[],
     parentalControl:!!f.parentalControl,
     seasons:Array.isArray(f.seasons)?f.seasons:[],
@@ -2068,30 +2208,13 @@ function handleSync(data){
   const myUid=AUTH?.uid||(S.role==='host'?'host':'guest');
 
   // Member updates
-  if(data.users) S.members=data.users;
-  if(data.users&&S.screen==='s-waiting'){
-    updateMembersList(data.users);
-    const count=Object.keys(data.users).length;
-    const max=data.maxMembers||2;
-    document.getElementById('w-status').textContent=data.mode==='family'
-      ?`${count}/${max} joined — ${S.role==='host'?'tap Set Filters when ready':'waiting for host to start'}`
-      :count>=2?'Both joined! Ready to set filters.':'Waiting for your partner...';
-    if(count>=2){
-      const other=Object.keys(data.users).find(u=>u!==myUid);
-      if(other) S.partnerName=data.users[other].name;
-    }
-    // Only host gets Set Filters button — and only in normal sessions (not genre sessions)
-    const isGenreSession = !!(data.filters?.genres?.length===1 && data.filtersLocked===false && data.mode);
-    if(S.role==='host' && count>=2){
-      document.getElementById('w-go-filters-btn').style.display='block';
-      if(count>=2){
-        document.getElementById('w-status').textContent =
-          `Both joined! Set your filters and start swiping.`;
-      }
-    } else if(S.role!=='host'){
-      document.getElementById('w-status').textContent =
-        `Joined! Waiting for ${S.partnerName||'the host'} to start...`;
-    }
+  if(data.users){
+    const others=Object.keys(data.users).filter(uid=>uid!==myUid);
+    const joined=others.find(uid=>!S.members[uid]);
+    S.members=data.users;
+    if(S.mode==='couples'&&others.length) S.partnerName=data.users[others[0]].name;
+    if(S.screen==='s-waiting') updateWaiting(data.mode,data.users,data.maxMembers||2);
+    if(joined&&S.role==='host'&&S.screen==='s-filters') toast(`${data.users[joined].name} joined`);
   }
 
   // Start swiping — only fire when guest is on waiting or filters screen
@@ -2139,317 +2262,171 @@ function handleSync(data){
 // ═══════════════════════════════════════════════════════════════════════════
 // 8. FILTERS
 // ═══════════════════════════════════════════════════════════════════════════
-function syncFilters(){
-  S.filters.genres=normalizeGenres(S.filters.genres);
-  // Genre chips
-  const gc=document.getElementById('genre-chips');
-  const genres=getGenres();
-  gc.innerHTML=genres.length
-    ?genres.map(g=>`<button class="genre-chip chip${S.filters.genres.includes(g)?' active':''}" onclick="toggleGenre('${g}')">${g}</button>`).join('')
-    :'<div class="text-muted text-sm">Loading...</div>';
-  // Sliders
-  document.getElementById('yr-from').value=S.filters.yearFrom;
-  document.getElementById('yr-to').value=S.filters.yearTo;
-  document.getElementById('min-rating').value=S.filters.minRating;
-  document.getElementById('yr-from-val').textContent=S.filters.yearFrom;
-  document.getElementById('yr-to-val').textContent=S.filters.yearTo;
-  document.getElementById('rating-val').textContent=S.filters.minRating;
-  document.getElementById('director-input').value=S.filters.director||'';
-  document.getElementById('actor-input').value=S.filters.actor||'';
-  document.getElementById('ready-you-name').textContent=S.myName||'You';
-  document.getElementById('ready-partner-name').textContent=S.partnerName||'Partner';
-  document.getElementById('region-select').value=S.region||'AU';
-  // Streamer chips
-  buildStreamerChips();
-  // TV-specific
-  const isTV=S.contentType==='tv';
-  _setTVFiltersVisible(isTV);
-  if(isTV){
-    document.querySelectorAll('#seasons-chips .chip').forEach(c=>c.classList.toggle('active',(S.filters.seasons||[]).includes(c.dataset.val)));
-    document.querySelectorAll('#status-chips .chip').forEach(c=>c.classList.toggle('active',(S.filters.statuses||[]).includes(c.dataset.val)));
-  }
-  // Labels
-  const guest = isGuest();
-  const hb=document.getElementById('filters-host-only');
-  const gl=document.getElementById('filters-guest-locked');
-  const sb=document.getElementById('start-btn');
-  // Host sees banner only in family mode; guest always sees locked banner
-  if(hb) hb.style.display=(!guest && S.mode==='family') ? 'block' : 'none';
-  if(gl) gl.style.display=guest ? 'block' : 'none';
-  if(sb) sb.style.display=guest ? 'none' : '';
-  document.getElementById('filters-clear-btn').style.display=guest ? 'none' : '';
-  // Only the host can change filters
-  ['yr-from','yr-to','min-rating','director-input','actor-input','region-select'].forEach(id=>{
-    const el=document.getElementById(id); if(el) el.disabled=guest;
-  });
-  document.querySelectorAll('#s-filters .chip,#s-filters .streamer-chip').forEach(c=>{
-    c.disabled      = guest;
-    c.style.opacity = guest ? '0.5' : '';
-  });
-  // Mid-session the top button goes back to the cards, and ending moves to the bottom
-  const swiping=S.queue.length>0;
-  const backBtn=document.getElementById('filters-back-btn');
-  backBtn.textContent=swiping?'← Keep Swiping':'✕ End Session';
-  backBtn.onclick=swiping?keepSwiping:confirmEndSession;
-  sb.textContent=swiping?'Apply Filters':'🎬 Start Swiping';
-  document.getElementById('filters-end-btn').style.display=swiping?'block':'none';
-  updateFilterCount();
-  initParentalSlider();
-  // Refresh after async load
-  setTimeout(()=>{ if(S.screen==='s-filters') updateFilterCount(); },700);
+function setShown(id,shown){ document.getElementById(id).style.display=shown?'':'none'; }
+
+// Draws a row of on/off buttons. Redraws only when the choices change, so a tapped button keeps its focus.
+function drawChoices(id,choices,onTap,isOn){
+  const box=document.getElementById(id);
+  const html=choices.map(([value,label])=>`<button data-value="${esc(value)}" onclick="${onTap.name}(this.dataset.value)">${esc(label)}</button>`).join('');
+  if(box._html!==html){ box.innerHTML=html; box._html=html; }
+  box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',isOn(b.dataset.value)));
 }
+
+function syncFilters(){
+  const f=S.filters, guest=isGuest(), swiping=S.queue.length>0, isTV=S.contentType==='tv';
+  const host=Object.values(S.members).find(u=>u.role==='host')?.name||'The host';
+  document.getElementById('f-title').textContent=!guest?'Pick your mood':swiping?`${host} chose the filters`:`${host} is choosing the filters`;
+  document.getElementById('f-sub').textContent=!guest
+    ?`${isTV?'TV shows':'Movies'} in ${REGIONS[S.region]}${f.newest?', newest first':''}`
+    :swiping?'Only the host can change them.':'This updates live. You start together.';
+  setShown('filters-nav',swiping); setShown('filters-close-btn',!swiping);
+  setShown('filters-host',!guest); setShown('filters-summary',guest); setShown('start-btn',!guest);
+  if(guest) document.getElementById('filters-summary').innerHTML=filterSummary()
+    .map(([name,value])=>`<div><dt>${name}</dt><dd>${esc(value)}</dd></div>`).join('');
+  else drawFilters();
+
+  const count=getFilteredMovies().length, start=document.getElementById('start-btn');
+  document.getElementById('f-count').textContent=count.toLocaleString();
+  document.getElementById('f-count-label').textContent=isTV?(count===1?'show':'shows'):(count===1?'movie':'movies');
+  start.disabled=!count;
+  start.textContent=!count?'Try fewer filters':swiping?'Apply filters':'Start swiping';
+}
+
+function drawFilters(){
+  const f=S.filters, isTV=S.contentType==='tv', services=serviceGroups();
+  drawChoices('newest-choices',[['','All titles'],['on','New releases']],setNewest,v=>!!v===f.newest);
+  const shown=S.allServices?services:services.slice(0,Math.max(6,S.myServices.length));
+  drawChoices('service-choices',shown.map(g=>[g.name,g.name]),toggleService,name=>services.find(g=>g.name===name).on);
+  setShown('all-services-btn',shown.length<services.length);
+  document.getElementById('all-services-btn').textContent=`All ${services.length} services`;
+  document.getElementById('f-any-service').textContent=f.streamers.length?'':'any service';
+  drawChoices('genre-choices',getGenres().map(g=>[g,g]),toggleGenre,g=>f.genres.includes(g));
+  document.getElementById('f-any-genre').textContent=f.genres.length?'':'anything';
+  // More filters
+  document.getElementById('f-more-summary').textContent=moreSummary();
+  document.getElementById('f-years').textContent=yearsLabel();
+  const from=document.getElementById('yr-from'), to=document.getElementById('yr-to');
+  [from,to].forEach(el=>{ el.min=YEAR_MIN; el.max=YEAR_MAX; });
+  from.value=f.yearFrom; to.value=f.yearTo;
+  from.style.zIndex=f.yearFrom>(YEAR_MIN+YEAR_MAX)/2?1:''; // reachable when both ends sit at the right
+  drawChoices('rating-choices',[[0,'Any'],[6,'6+'],[7,'7+'],[8,'8+']],setMinRating,v=>Number(v)===f.minRating);
+  document.getElementById('person-label').textContent=isTV?'Actor':'Director or actor';
+  const person=document.getElementById('person-input');
+  if(person!==document.activeElement) person.value=f.person;
+  setShown('tv-filters',isTV);
+  drawChoices('season-choices',SEASONS,toggleSeason,v=>f.seasons.includes(v));
+  drawChoices('status-choices',STATUSES,toggleStatus,v=>f.statuses.includes(v));
+  document.getElementById('kids-hint').textContent=`Only titles rated ${[...kidsRatings()].join(', ')}`;
+  document.getElementById('kids-switch').setAttribute('aria-checked',f.parentalControl);
+  document.getElementById('region-select').value=S.region;
+}
+
+const SEASONS  = [['1','1 season'],['2-3','2 to 3'],['4+','4 or more']];
+const STATUSES = [['Returning Series','Still running'],['Ended','Ended'],['Canceled','Canceled']];
+
+function yearsLabel(){
+  const {yearFrom,yearTo}=S.filters;
+  if(yearFrom===YEAR_MIN&&yearTo===YEAR_MAX) return 'Any year';
+  return yearFrom===yearTo?`${yearFrom}`:`${yearFrom} to ${yearTo}`;
+}
+function chosenLabels(choices,chosen){ return choices.filter(([value])=>chosen.includes(value)).map(([,label])=>label); }
+function moreSummary(){
+  const f=S.filters, tv=S.contentType==='tv'?[...chosenLabels(SEASONS,f.seasons),...chosenLabels(STATUSES,f.statuses)]:[];
+  return [yearsLabel(),f.minRating?`rated ${f.minRating}+`:'any rating',f.person,...tv,f.parentalControl&&'Kids Mode on'].filter(Boolean).join(', ');
+}
+// What a guest sees in place of the controls
+function filterSummary(){
+  const f=S.filters, isTV=S.contentType==='tv';
+  const rows=[
+    ['Watching',`${isTV?'TV shows':'Movies'} in ${REGIONS[S.region]}`],
+    ['Streaming on',serviceGroups().filter(g=>g.on).map(g=>g.name).join(', ')||'Any service'],
+    ['In the mood for',f.genres.join(', ')||'Anything'],
+    ['Released',f.newest?`${yearsLabel()}, newest first`:yearsLabel()],
+    ['Rated',f.minRating?`${f.minRating}+`:'Any rating'],
+  ];
+  if(f.person) rows.push([isTV?'Actor':'Director or actor',f.person]);
+  if(isTV&&f.seasons.length) rows.push(['Seasons',chosenLabels(SEASONS,f.seasons).join(', ')]);
+  if(isTV&&f.statuses.length) rows.push(['Status',chosenLabels(STATUSES,f.statuses).join(', ')]);
+  rows.push(['Kids Mode',f.parentalControl?'On':'Off']);
+  return rows;
+}
+
+// The region's services, one entry per name: mine first, then the ones with the most titles
+function serviceGroups(){
+  const groups=new Map();
+  Object.entries(PROVIDERS).filter(([,p])=>p.regions.includes(S.region)).forEach(([id,p])=>{
+    if(!groups.has(p.name)) groups.set(p.name,{name:p.name,ids:[],titles:0});
+    groups.get(p.name).ids.push(Number(id));
+  });
+  const all=[...groups.values()], mine=g=>g.ids.some(id=>S.myServices.includes(id));
+  getActiveContent().forEach(m=>{
+    const on=(m[10]?.[S.region]||[]).map(Number);
+    all.forEach(g=>{ if(g.ids.some(id=>on.includes(id))) g.titles++; });
+  });
+  all.forEach(g=>{ g.on=g.ids.some(id=>S.filters.streamers.includes(id)); });
+  return all.filter(g=>g.titles||g.on).sort((a,b)=>mine(b)-mine(a)||b.titles-a.titles);
+}
+// This phone remembers the region and services I picked, for my next session
+function useMyServices(){
+  const mine=storeGet('my_services');
+  S.region=mine?.region||'AU'; S.myServices=mine?.streamers||[]; S.allServices=false;
+  S.filters.streamers=[...S.myServices];
+}
+function rememberServices(){ storeSet('my_services',{region:S.region,streamers:S.filters.streamers}); }
 
 // Leave Filters without applying what was changed there
 function keepSwiping(){ receiveFilters(JSON.parse(S.deckFilters)); go('s-swipe'); }
 
-function toggleGenre(g){
-  const i=S.filters.genres.indexOf(g);
-  if(i>=0) S.filters.genres.splice(i,1); else S.filters.genres.push(g);
-  document.querySelectorAll('.genre-chip').forEach(c=>c.classList.toggle('active',S.filters.genres.includes(c.textContent)));
-  updateFilterCount();
-  pushFilters();
+function filtersChanged(){
+  syncFilters();
+  clearTimeout(S._filterTimer); S._filterTimer=setTimeout(pushFilters,300);
 }
-
-function updateFilter(){
-  let from=parseInt(document.getElementById('yr-from').value);
-  let to  =parseInt(document.getElementById('yr-to').value);
-  if(from>to){ [from,to]=[to,from]; document.getElementById('yr-from').value=from; document.getElementById('yr-to').value=to; }
-  S.filters.yearFrom=from; S.filters.yearTo=to;
-  S.filters.minRating=parseFloat(document.getElementById('min-rating').value);
-  document.getElementById('yr-from-val').textContent=from;
-  document.getElementById('yr-to-val').textContent=to;
-  document.getElementById('rating-val').textContent=S.filters.minRating.toFixed(1);
-  updateFilterCount();
-  clearTimeout(S._filterTimer); S._filterTimer=setTimeout(pushFilters,500);
-}
-
-// Mid-session changes wait for Apply Filters
+// Mid-session changes wait for Apply filters
 function pushFilters(){ if(S.code&&!isGuest()&&!S.queue.length) fbPatch(`/sessions/${S.code}`,{filters:sessionFilters()}); }
 
-function initParentalSlider(){
-  const track = document.getElementById('parental-track');
-  const thumb = document.getElementById('parental-thumb');
-  if(!track || !thumb) return;
-
-  const guest = isGuest();
-  track.classList.toggle('locked-guest', guest);
-
-  // Reflect current state without animation
-  const on  = !!S.filters.parentalControl;
-  const max = track.offsetWidth - thumb.offsetWidth - 10;
-  track.classList.toggle('is-on', on);
-  thumb.style.transition = 'none';
-  thumb.style.left = on ? max + 'px' : '5px';
-  thumb.textContent = on ? '🔒' : '🔓';
-  updateParentalHint(on);
-  requestAnimationFrame(()=>{ thumb.style.transition = ''; });
-
-  // Pointer drag
-  let dragging=false, startX=0, startLeft=0, moved=false;
-
-  thumb.onpointerdown = e => {
-    if(guest) return;
-    dragging=true; moved=false;
-    startX    = e.clientX;
-    startLeft = parseFloat(thumb.style.left)||5;
-    thumb.setPointerCapture(e.pointerId);
-    thumb.style.transition='none';
-    e.stopPropagation();
-  };
-
-  thumb.onpointermove = e => {
-    if(!dragging) return;
-    const dx  = e.clientX - startX;
-    if(Math.abs(dx) > 3) moved = true;
-    const max = track.offsetWidth - thumb.offsetWidth - 10;
-    const nx  = Math.max(5, Math.min(startLeft + dx, max));
-    thumb.style.left = nx + 'px';
-    // Live fill feedback
-    const pct = (nx - 5) / (max - 5);
-    const fill = document.getElementById('parental-fill');
-    if(fill) fill.style.width = (pct*100) + '%';
-    track.style.borderColor = pct > 0.5 ? '#1a7f37' : '';
-    e.stopPropagation();
-  };
-
-  thumb.onpointerup = e => {
-    if(!dragging) return;
-    dragging = false;
-    thumb.style.transition = '';
-    const fill = document.getElementById('parental-fill');
-    if(fill) fill.style.width = '';
-    track.style.borderColor = '';
-    const max  = track.offsetWidth - thumb.offsetWidth - 10;
-    const curX = parseFloat(thumb.style.left)||5;
-    const pct  = (curX - 5) / (max - 5);
-    const newOn = moved ? pct >= 0.6 : !S.filters.parentalControl;
-    setParentalControl(newOn);
-    e.stopPropagation();
-  };
-
-  // Tap track (anywhere except thumb) to toggle
-  track.onclick = e => {
-    if(guest || e.target===thumb || e.target.closest('#parental-thumb')) return;
-    setParentalControl(!S.filters.parentalControl);
-  };
+function flip(list,value){ const i=list.indexOf(value); if(i<0) list.push(value); else list.splice(i,1); }
+function toggleGenre(genre){ flip(S.filters.genres,genre); filtersChanged(); }
+function toggleSeason(value){ flip(S.filters.seasons,value); filtersChanged(); }
+function toggleStatus(value){ flip(S.filters.statuses,value); filtersChanged(); }
+function toggleKids(){ S.filters.parentalControl=!S.filters.parentalControl; filtersChanged(); }
+function setMinRating(value){ S.filters.minRating=Number(value); filtersChanged(); }
+function showAllServices(){ S.allServices=true; syncFilters(); }
+function toggleService(name){
+  const {ids,on}=serviceGroups().find(g=>g.name===name);
+  S.filters.streamers=S.filters.streamers.filter(id=>!ids.includes(id));
+  if(!on) S.filters.streamers.push(...ids);
+  rememberServices(); filtersChanged();
+}
+function setRegion(region){
+  S.region=region; S.streamingCache={}; S.filters.streamers=[]; S.myServices=[];
+  rememberServices(); filtersChanged();
+}
+function setNewest(on){
+  Object.assign(S.filters,{newest:!!on,yearFrom:on?NEW_RELEASES_FROM:YEAR_MIN,yearTo:YEAR_MAX});
+  filtersChanged();
+}
+// The end being dragged stops at the other one
+function setYears(input){
+  const from=document.getElementById('yr-from'), to=document.getElementById('yr-to');
+  if(Number(from.value)>Number(to.value)) input.value=(input===from?to:from).value;
+  Object.assign(S.filters,{newest:false,yearFrom:Number(from.value),yearTo:Number(to.value)});
+  filtersChanged();
+}
+function setPerson(text){
+  const name=text.trim(), found=new Set();
+  S.filters.person=name;
+  if(name.length>=2) getActiveContent().forEach(m=>`${m[4]},${m[5]}`.split(',').forEach(n=>{ if(n.toLowerCase().includes(name.toLowerCase())) found.add(n.trim()); }));
+  document.getElementById('person-options').innerHTML=[...found].slice(0,10).map(n=>`<option value="${esc(n)}"></option>`).join('');
+  filtersChanged();
+}
+function resetMoreFilters(){
+  const {genres,streamers}=S.filters;
+  S.filters={...normalizeFilters(),genres,streamers};
+  filtersChanged();
 }
 
-function setParentalControl(on){
-  const track = document.getElementById('parental-track');
-  const thumb = document.getElementById('parental-thumb');
-  if(!track||!thumb) return;
-  S.filters.parentalControl = on;
-  const max = track.offsetWidth - thumb.offsetWidth - 10;
-  track.classList.toggle('is-on', on);
-  thumb.style.left = on ? max + 'px' : '5px';
-  thumb.textContent = on ? '🔒' : '🔓';
-  updateParentalHint(on);
-  updateFilterCount();
-  pushFilters();
-}
-
-function updateParentalHint(on){
-  const hint  = document.getElementById('parental-hint');
-  const label = document.getElementById('parental-on-label');
-  if(!on){ if(hint) hint.textContent=''; return; }
-  const region  = S.region||'AU';
-  const allowed = PARENTAL_ALLOWED[region] || PARENTAL_ALLOWED['AU'];
-  const str     = [...allowed].join(' · ');
-  if(hint)  hint.textContent  = `Showing: ${str} only`;
-  if(label) label.textContent = `${str} only`;
-}
-
-function updateFilterCount(){
-  const n=getFilteredMovies().length;
-  const isTV=S.contentType==='tv';
-  const sc=S.filters.streamers?.length||0;
-  const sn=sc>0?` on ${sc} service${sc>1?'s':''}`:' ';
-  const label=isTV?`TV show${n!==1?'s':''}`:` movie${n!==1?'s':''}`;
-  document.getElementById('f-count').textContent=`${n}${label}${sn}`;
-  document.getElementById('f-hint').textContent=n===0?`No ${label} match — try loosening filters`:'';
-  // Keep streamer chips in sync with filter state
-  document.querySelectorAll('.streamer-chip').forEach(btn=>{
-    const ids = btn._providerIds;
-    if(ids) btn.classList.toggle('active', ids.some(id=>(S.filters.streamers||[]).includes(id)));
-  });
-}
-
-function clearFilters(){
-  S.filters={genres:[],yearFrom:1980,yearTo:2026,minRating:0,director:'',actor:'',streamers:[],seasons:[],statuses:[]};
-  document.getElementById('director-input').value='';
-  document.getElementById('actor-input').value='';
-  document.getElementById('director-options').innerHTML='';
-  document.getElementById('actor-options').innerHTML='';
-  document.querySelectorAll('#seasons-chips .chip,#status-chips .chip,.genre-chip').forEach(c=>c.classList.remove('active'));
-  syncFilters();
-  pushFilters();
-}
-
-function setRegion(val){ S.region=val; S.streamingCache={}; document.getElementById('region-select').value=val; buildStreamerChips(); updateFilterCount(); pushFilters(); toast(`Region: ${val}`); }
-
-function updateDirectorFilter(){
-  const val=document.getElementById('director-input').value.trim();
-  S.filters.director=val;
-  const dl=document.getElementById('director-options');
-  if(val.length>=2){ const t=new Set(); MOVIES.forEach(m=>{ if(m[4].toLowerCase().includes(val.toLowerCase())) t.add(m[4]); }); dl.innerHTML=[...t].slice(0,10).map(v=>`<option value="${esc(v)}"></option>`).join(''); }
-  else dl.innerHTML='';
-  updateFilter();
-}
-
-function updateActorFilter(){
-  const val=document.getElementById('actor-input').value.trim();
-  S.filters.actor=val;
-  const dl=document.getElementById('actor-options');
-  if(val.length>=2){ const t=new Set(); getActiveContent().forEach(m=>{ m[5].split(',').forEach(a=>{ const n=a.trim(); if(n.toLowerCase().includes(val.toLowerCase())) t.add(n); }); }); dl.innerHTML=[...t].slice(0,10).map(v=>`<option value="${esc(v)}"></option>`).join(''); }
-  else dl.innerHTML='';
-  updateFilter();
-}
-
-function buildStreamerChips(){
-  const chips=document.getElementById('streamer-chips'); if(!chips) return;
-  if(typeof PROVIDERS==='undefined'){
-    chips.innerHTML='<div class="text-muted" style="font-size:12px">Streaming data unavailable</div>';
-    return;
-  }
-  const region   = S.region||'AU';
-  const selected = S.filters.streamers||[];
-
-  // Group by service name — multiple IDs for same service become one chip
-  const groups = new Map();
-  Object.entries(PROVIDERS).filter(([,p])=>p.regions.includes(region)).forEach(([idStr,p])=>{
-    const id = parseInt(idStr,10);
-    if(!groups.has(p.name)) groups.set(p.name, {name:p.name, logo:p.logo, ids:[id]});
-    else groups.get(p.name).ids.push(id);
-  });
-
-  const sorted = [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  chips.innerHTML='';
-  if(!sorted.length){
-    chips.innerHTML='<div class="text-muted" style="font-size:12px">No providers for this region</div>';
-    return;
-  }
-  sorted.forEach(group=>{
-    const anyActive = group.ids.some(id=>selected.includes(id));
-    const btn = document.createElement('button');
-    btn.className = 'streamer-chip'+(anyActive?' active':'');
-    btn._providerIds = group.ids;
-    const logo = group.logo
-      ? `<img src="https://image.tmdb.org/t/p/w45${group.logo}" alt="${group.name}" onerror="this.style.display='none'">`
-      : '';
-    btn.innerHTML = `${logo}${group.name}`;
-    btn.addEventListener('click',()=>toggleStreamerGroup(group.ids,btn));
-    chips.appendChild(btn);
-  });
-}
-
-function toggleStreamer(id,btn){
-  const numId = parseInt(id,10);
-  if(!S.filters.streamers) S.filters.streamers=[];
-  const i = S.filters.streamers.indexOf(numId);
-  if(i>=0){ S.filters.streamers.splice(i,1); btn.classList.remove('active'); }
-  else { S.filters.streamers.push(numId); btn.classList.add('active'); }
-  updateFilterCount(); pushFilters();
-}
-
-function toggleStreamerGroup(ids, btn){
-  // Toggle all IDs for a service (e.g. Amazon Prime = [119, 1796])
-  if(!S.filters.streamers) S.filters.streamers=[];
-  const anyActive = ids.some(id=>S.filters.streamers.includes(id));
-  if(anyActive){
-    // Remove all IDs for this service
-    S.filters.streamers = S.filters.streamers.filter(id=>!ids.includes(id));
-    btn.classList.remove('active');
-  } else {
-    // Add all IDs for this service
-    ids.forEach(id=>{ if(!S.filters.streamers.includes(id)) S.filters.streamers.push(id); });
-    btn.classList.add('active');
-  }
-  updateFilterCount(); pushFilters();
-}
-
-function toggleSeason(val){
-  const i=(S.filters.seasons||[]).indexOf(val);
-  if(i>=0) S.filters.seasons.splice(i,1); else { if(!S.filters.seasons) S.filters.seasons=[]; S.filters.seasons.push(val); }
-  document.querySelectorAll('#seasons-chips .chip').forEach(c=>c.classList.toggle('active',(S.filters.seasons||[]).includes(c.dataset.val)));
-  updateFilterCount(); pushFilters();
-}
-
-function toggleStatus(val){
-  const i=(S.filters.statuses||[]).indexOf(val);
-  if(i>=0) S.filters.statuses.splice(i,1); else { if(!S.filters.statuses) S.filters.statuses=[]; S.filters.statuses.push(val); }
-  document.querySelectorAll('#status-chips .chip').forEach(c=>c.classList.toggle('active',(S.filters.statuses||[]).includes(c.dataset.val)));
-  updateFilterCount(); pushFilters();
-}
-
-function _setTVFiltersVisible(show){
-  const s1=document.getElementById('tv-filters-section'), s2=document.getElementById('tv-status-section');
-  if(s1) s1.style.display=show?'':'none';
-  if(s2) s2.style.display=show?'':'none';
-  document.querySelectorAll('.filter-section h3').forEach(h=>{
-    if(h.textContent.startsWith('Director')||h.textContent.startsWith('Creator'))
-      h.textContent=show?'Creator (optional)':'Director (optional)';
-  });
-}
+function openMoreFilters(){ const sheet=document.getElementById('more-filters'); sheet.inert=false; sheet.classList.add('visible'); }
+function closeMoreFilters(){ const sheet=document.getElementById('more-filters'); sheet.inert=true; sheet.classList.remove('visible'); }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 9. QUEUE / SHUFFLE
@@ -2467,6 +2444,7 @@ function buildQueue(seed){
   const content=getActiveContent();
   const deck=seededShuffle(getFilteredMovies().map(m=>content.indexOf(m)),seed);
   const isSwiped=i=>Object.hasOwn(S.mySwipes,content[i][0]);
+  if(S.filters.newest) deck.sort((a,b)=>content[b][1]-content[a][1]); // keeps the shuffle within each year
   const swiped=deck.filter(isSwiped);
   S.queue=[...swiped,...deck.filter(i=>!isSwiped(i))]; S.myIdx=swiped.length;
   S.seed=seed; S.deckFilters=JSON.stringify(sessionFilters()); S.undoStack=[];
@@ -3544,7 +3522,7 @@ async function loadMatchRating(title){
 // 17. PERSON BROWSE
 // ═══════════════════════════════════════════════════════════════════════════
 function openPerson(name,type){
-  _personName=name; _personType=type;
+  _personName=name;
   const content=getActiveContent();
   _personTitles=content.filter(m=>type==='director'
     ?m[4]&&m[4].toLowerCase().includes(name.toLowerCase())
@@ -3564,8 +3542,7 @@ function closePerson(){ go(S.screen==='s-person'&&document.getElementById('match
 function swipeWithPerson(){
   if(isGuest()){ toast('Only the host can change filters'); return; }
   if(!_personTitles.length) return;
-  if(_personType==='director'){ S.filters.director=_personName; S.filters.actor=''; }
-  else{ S.filters.actor=_personName; S.filters.director=''; }
+  S.filters.person=_personName;
   hideMatch(); go('s-filters'); toast(`Filtered to ${_personName}'s titles`);
 }
 
@@ -3625,65 +3602,13 @@ function openRecommendations(title){
 
 async function startGenreSession(genre, contentType){
   hideMatch();
-
-  const code    = genCode();
-  const mode    = S.mode || 'couples';
-  const type    = contentType || 'movies';
-  const myName  = AUTH?.displayName || 'You';
-  const filters = {genres:[genre],yearFrom:1980,yearTo:2026,
-                   minRating:0,director:'',actor:'',
-                   streamers:[],seasons:[],statuses:[]};
-
-  // Reset swiping state, then set all session fields
+  const mode = S.mode || 'couples';
   resetSession();
-  S.code        = code;
-  S.role        = 'host';
   S.mode        = mode;
-  S.myName      = myName;
-  S.contentType = type;
-  S.filters     = filters;
-
-  rememberSession();
-
-  // Update waiting screen
-  const typeLabel = type === 'tv' ? 'TV Shows' : 'Movies';
-  document.getElementById('w-code').textContent  = code;
-  document.getElementById('w-status').textContent =
-    `${genre} ${typeLabel} session ready — share this code!`;
-
-  // Hide Set Filters — genre is already locked in
-  document.getElementById('w-go-filters-btn').style.display = 'none';
-
-  // Show a Start Swiping button instead
-  const existing = document.getElementById('w-start-genre-btn');
-  if(existing) existing.remove();
-  const startBtn = document.createElement('button');
-  startBtn.id        = 'w-start-genre-btn';
-  startBtn.className = 'btn btn-primary';
-  startBtn.textContent = `Start ${genre} ${typeLabel} →`;
-  startBtn.onclick   = ()=> lockFiltersAndStart();
-  // Insert after the copy button
-  const copyBtn = document.querySelector('[onclick="copyCode()"]');
-  if(copyBtn) copyBtn.parentNode.insertBefore(startBtn, copyBtn.nextSibling);
-
-  updateMembersList({[AUTH?.uid||'host']: {name:myName, role:'host'}});
-  go('s-waiting');
-
-  if(CFG.fbUrl){
-    const uid = AUTH?.uid || 'host';
-    await fbSet(`/sessions/${code}`, {
-      mode, contentType: type,
-      maxMembers:    mode === 'family' ? 6 : 2,
-      users:         {[uid]: {name:myName, role:'host'}},
-      filters:       sessionFilters(),
-      filtersLocked: false,
-      created:       Date.now(),
-      swipes:        {},
-      progress:      {}
-    });
-    startSync();
-  }
-  toast(`${genre} session ready — share the code!`, 3000);
+  S.contentType = contentType || 'movies';
+  S.filters     = normalizeFilters({genres:[genre]});
+  if(!await hostSession()) return;
+  showWaiting({label:`Start ${genre} ${S.contentType==='tv'?'TV shows':'movies'}`, run:()=>lockFiltersAndStart()});
 }
 
 function openDiscover(){
@@ -3756,8 +3681,9 @@ function _renderRecGrid(titles, source, isRestore){
 // ═══════════════════════════════════════════════════════════════════════════
 function toast(msg,dur=2200){
   const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(_toastTimer); _toastTimer=setTimeout(()=>t.classList.remove('show'),dur);
+  clearTimeout(_toastTimer); _toastTimer=setTimeout(hideToast,dur);
 }
+function hideToast(){ document.getElementById('toast').classList.remove('show'); }
 
 document.addEventListener('keydown',e=>{
   if(S.screen!=='s-swipe') return;
@@ -3774,7 +3700,9 @@ async function init(){
   const saved=await storeGet('all_matches');
   if(saved) S.matches=saved;
   updateMatchCount();
-  go('s-auth');
+  useMyServices();
+  readInviteLink();
+  go(S.inviteCode?'s-invite':'s-auth');
 }
 
 loadMovieData().then(()=>{ init(); initAuth(); });
