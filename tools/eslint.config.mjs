@@ -41,4 +41,9 @@ export default [
     },
   },
   { files: ['**/*.html/*.js'], languageOptions: { sourceType: 'script' } },
+  {
+    files: ['functions/*.js', 'sw.js'],
+    ...js.configs.recommended,
+    languageOptions: { globals: globals.serviceworker },
+  },
 ];

@@ -15,6 +15,6 @@ mypy --config-file tools/pyproject.toml ./*.py tests
 pytest -c tools/pyproject.toml --rootdir . tests
 node --test tests/*.test.mjs
 tools/node_modules/.bin/eslint -c tools/eslint.config.mjs \
-  --suppressions-location tools/eslint-suppressions.json index.html
+  --suppressions-location tools/eslint-suppressions.json index.html functions sw.js
 pip-audit -r tools/requirements.txt
 npm audit --prefix tools

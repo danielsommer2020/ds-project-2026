@@ -54,6 +54,7 @@ window._fbAuth = {
   createUser:    (e,p) => createUserWithEmailAndPassword(auth,e,p),
   signInGoogle:  ()    => signInWithPopup(auth, gProvider),
   signOut:       ()    => signOut(auth),
+  token:         ()    => auth.currentUser.getIdToken(),
   updateProfile: (u,d) => updateProfile(u,d),
   onAuthStateChanged: (cb) => onAuthStateChanged(auth, cb),
   resetPassword:  (email)     => sendPasswordResetEmail(auth, email),
@@ -456,15 +457,19 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   border:4px solid}
 .ov-yes .ov-label{color:#22c55e;border-color:#22c55e;transform:rotate(-20deg)}
 .ov-no .ov-label{color:#ef4444;border-color:#ef4444;transform:rotate(20deg)}
-.swipe-btns{position:relative;display:flex;align-items:center;justify-content:center;gap:24px;
-  padding:16px 0 calc(20px + env(safe-area-inset-bottom));flex-shrink:0;width:100%}
+.swipe-btns{position:relative;display:flex;align-items:center;justify-content:center;gap:min(24px,5vw);
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom));flex-shrink:0;width:100%}
 .swipe-btn{width:68px;height:68px;border-radius:50%;border:none;padding:0;cursor:pointer;
   display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .swipe-btn:active{transform:scale(.88)}
 .sb-no{background:var(--text);color:var(--bg)}
 .sb-yes{background:var(--accent);color:var(--text)}
 .sb-undo{background:var(--surface3);color:var(--text)}
-.sb-undo,.sb-space{width:52px;height:52px}
+.sb-seen{background:var(--surface3);color:#fbbf24;border:2px solid #fbbf24}
+.sb-seen+span{color:#fbbf24;font-weight:600}
+.sb-undo,.sb-seen{width:52px;height:52px}
+.swipe-extra{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:13px;color:var(--muted);white-space:nowrap}
 .done-card{display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:16px;color:var(--muted);text-align:center;padding:20px}
 .done-card h2{color:var(--text);font-size:24px;font-weight:800}
@@ -707,6 +712,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       <div id="profile-email-display" style="font-size:15px;font-weight:600;margin-top:4px;margin-bottom:4px"></div>
       <div style="font-size:12px;color:var(--muted2)" id="profile-provider-note"></div>
     </div>
+
+    <!-- Notifications: filled by renderPush() -->
+    <div id="profile-push"></div>
 
     <!-- Change Password (email users only) -->
     <div class="profile-section" id="profile-password-section">
@@ -1021,16 +1029,24 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="card-stack" id="card-stack"></div>
   </div>
   <div class="swipe-btns">
+    <div class="swipe-extra">
     <button class="swipe-btn sb-undo" onclick="undoSwipe()" aria-label="Undo">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>
     </button>
+    <span aria-hidden="true">Undo</span>
+    </div>
     <button class="swipe-btn sb-no" onclick="doSwipe('left')" aria-label="Nope">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
     <button class="swipe-btn sb-yes" onclick="doSwipe('right')" aria-label="Like">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9.2C.7 8 2.9 4 6.7 4c2.2 0 4 1.2 5.3 3 1.3-1.8 3.1-3 5.3-3 3.8 0 6 4 4.3 7.8C19.5 16.3 12 21 12 21z"/></svg>
     </button>
-    <div class="sb-space"></div>
+    <div class="swipe-extra">
+    <button class="swipe-btn sb-seen" onclick="doSwipe('seen')" aria-label="Seen it">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <span aria-hidden="true">Seen it</span>
+    </div>
   </div>
 </div>
 
@@ -1314,6 +1330,7 @@ const S = {
   myServices: [], allServices: false,  // services remembered on this phone, and whether to list every service
   invites: [], inviteCode: '', inviteFrom: '',  // invites sent to me, and the invite link I opened
   invited: [],  // uids I invited to this session
+  push: '', pushKey: '',  // notifications here: '' unavailable | 'install' | 'off' | 'on' | 'blocked'
   soloMode: false,
   soloKey:  '',
   navStack: [],  // navigation history for goBack()
@@ -1584,6 +1601,7 @@ function initAuth(){
       if(user){
         updateHomeProfile(user);
         listenForInvites(user.uid);
+        loadPush();
         if(!_signingUp) enterApp();
         // Silently refresh recent sessions in background (7 day window)
         // Slight delay so app UI loads first
@@ -1716,6 +1734,7 @@ async function forgotPassword(){
 
 async function signOutUser(){
   if(!confirm('Sign out of MovieMatch?')) return;
+  await stopPush();
   stopSync(); stopInvites(); resetSession(); await window._fbAuth.signOut();
 }
 
@@ -1743,6 +1762,7 @@ function openProfileScreen(){
   const pn=document.getElementById('profile-provider-note');
   if(pw) pw.style.display=isGoogle?'none':'';
   if(pn) pn.textContent=isGoogle?'Signed in with Google':'Signed in with email & password';
+  renderPush();
   ['name-save-indicator','photo-save-indicator','password-save-indicator']
     .forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display='none'; });
   ['current-password','new-password','confirm-password']
@@ -2122,7 +2142,7 @@ async function inviteInApp(btn){
   const sent=await fbSet(`/invites/${uid}/${S.code}`,
     {by:AUTH.uid,from:S.myName.slice(0,30),contentType:S.contentType,at:Date.now()});
   btn.disabled=!!sent;
-  if(sent){ btn.textContent=`✓ ${name} invited`; S.invited.push(uid); }
+  if(sent){ btn.textContent=`✓ ${name} invited`; S.invited.push(uid); tellOthers('invite',uid); }
   toast(sent?`${name} will see it on their MovieMatch home screen`:'Could not send that. Use the invite link instead.',3500);
 }
 
@@ -2144,6 +2164,83 @@ function renderInvites(){
       <button class="btn btn-primary btn-sm" data-code="${i.code}" onclick="joinSession(this.dataset.code)">Join</button>
       <button class="icon-btn" aria-label="Dismiss invite" data-code="${i.code}" onclick="dismissInvite(this.dataset.code)">✕</button>
     </div>`).join('');
+}
+
+// ── Notifications ──────────────────────────────────────────────────────────
+// Phones that want them are listed under /push/{uid}. functions/push.js writes and sends the messages.
+// iPhones only allow them once MovieMatch is on the home screen.
+async function loadPush(){
+  S.pushKey=await fetch('push').then(r=>r.json()).then(d=>d.key||'').catch(()=>'');
+  const ready='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  if(!S.pushKey) S.push='';
+  else if(!ready) S.push=/iPhone|iPad/.test(navigator.userAgent)?'install':'';
+  else if(Notification.permission==='denied') S.push='blocked';
+  else S.push=Notification.permission==='granted'&&storeGet('push_device')?.uid===AUTH?.uid&&await savePushDevice()?'on':'off';
+  renderPush();
+}
+
+// Phones change their address now and then, so this runs every time the app opens
+async function savePushDevice(){
+  const uid=AUTH?.uid, id=storeGet('push_device')?.id||crypto.randomUUID();
+  try{
+    await navigator.serviceWorker.register('sw.js');
+    const {pushManager}=await navigator.serviceWorker.ready;
+    const {endpoint,keys}=(await pushManager.subscribe({userVisibleOnly:true,applicationServerKey:S.pushKey})).toJSON();
+    if(!uid||!await fbSet(`/push/${uid}/${id}`,{endpoint,p256dh:keys.p256dh,auth:keys.auth,at:Date.now()})) return false;
+    storeSet('push_device',{uid,id});
+    return true;
+  }catch(e){
+    console.warn('push:',e.message);
+    await dropPushSubscription(); // so the next try starts clean
+    return false;
+  }
+}
+async function dropPushSubscription(){
+  try{
+    const registration=await navigator.serviceWorker.getRegistration();
+    await (await registration?.pushManager.getSubscription())?.unsubscribe();
+  }catch(e){ console.warn('push:',e.message); }
+}
+
+async function startPush(btn){
+  btn.disabled=true;
+  const allowed=await Notification.requestPermission();
+  const on=allowed==='granted'&&await savePushDevice();
+  S.push=on?'on':allowed==='denied'?'blocked':'off';
+  btn.disabled=false;
+  toast(on?'Notifications are on':allowed==='granted'?'Could not turn on notifications. Try again.':'Notifications stay off',3000);
+  renderPush();
+  if(S.screen==='s-swipe') renderSwipe();
+}
+
+async function stopPush(){
+  const device=storeGet('push_device');
+  if(!device) return;
+  S.push='off'; storeSet('push_device',null);
+  fbSet(`/push/${device.uid}/${device.id}`,null); // not awaited: it would never finish offline
+  await dropPushSubscription();
+  renderPush();
+}
+
+function renderPush(){
+  const [text,button]={
+    install:['To get notifications on an iPhone, open this page in Safari, tap Share, then "Add to Home Screen". Open MovieMatch from there and come back to this page.'],
+    off:['Hear when your partner finishes swiping, sends you a list or invites you.','<button class="btn btn-primary btn-full" onclick="startPush(this)">Turn on notifications</button>'],
+    on:['On for this phone.','<button class="btn btn-secondary btn-full" onclick="stopPush()">Turn off</button>'],
+    blocked:["Notifications are blocked for MovieMatch. Allow them in your phone's settings, then open the app again."],
+  }[S.push]||[];
+  document.getElementById('profile-push').innerHTML=text?`<div class="profile-section">
+    <h3>Notifications</h3><p class="text-muted text-sm">${text}</p>${button?`<div style="margin-top:14px">${button}</div>`:''}</div>`:'';
+}
+
+// event: 'invite' (to one person), 'list' or 'done' (to everyone else in the session)
+async function tellOthers(event,to){
+  const code=S.code;
+  if(!S.pushKey||!code||!AUTH) return;
+  try{
+    const token=await window._fbAuth.token();
+    await fetch('push',{method:'POST',keepalive:true,headers:{authorization:`Bearer ${token}`},body:JSON.stringify({event,code,to})});
+  }catch(e){ console.warn('push:',e.message); }
 }
 
 // ── Opening an invite link: /?join=1234&from=Daniel ────────────────────────
@@ -2512,7 +2609,7 @@ const TRAIT_WEIGHTS = {genre:1, decade:.5, director:1, actor:.5};
 
 function hasPicks(session){ return !!session.filtersLocked&&Array.isArray(session.picks); }
 
-// What everyone in this session swiped in the last six months, as {uid:{title key:'left' or 'right'}}. I can't
+// What everyone in this session swiped in the last six months, as {uid:{title key:'left', 'right' or 'seen'}}. I can't
 // read other people's histories, so theirs come only from sessions we were in together.
 async function loadHistory(){
   const me=AUTH?.uid||'host', here=S.soloMode?[]:Object.keys(S.members).filter(uid=>uid!==me);
@@ -2528,6 +2625,7 @@ async function loadHistory(){
     .map((swipes,i)=>past[i][1].mode==='couples'?Object.keys(swipes).filter(uid=>uid!==me):[]).findLast(uids=>uids.length===1)||[];
 
   const others=[...here,...coming], history=Object.fromEntries([me,...others].map(uid=>[uid,{}]));
+  Object.keys(await fbGet(`/users/${me}/seen/${S.contentType}`)||{}).forEach(key=>{ history[me][key]='seen'; });
   past.forEach(([,p],i)=>{
     Object.assign(history[me],p.mySwipes);
     others.forEach(uid=>Object.assign(history[uid],shared[i][uid]));
@@ -2548,7 +2646,7 @@ function tasteOf(swipes){
   const tally=new Map();
   let likes=0, total=0;
   getActiveContent().forEach(movie=>{
-    const swipe=swipes[titleKey(movie)]; if(!swipe) return;
+    const swipe=swipes[titleKey(movie)]; if(!swipe||swipe==='seen') return; // seen says nothing about taste
     const liked=swipe==='right'?1:0;
     likes+=liked; total++;
     traits(movie).forEach(trait=>{ const t=trait.join(), [l,n]=tally.get(t)||[0,0]; tally.set(t,[l+liked,n+1]); });
@@ -2576,7 +2674,7 @@ function pickTitles(history,skip=[]){
   const usualGenres=[...genreLikes].sort(([,a],[,b])=>b-a).slice(0,3).map(([genre])=>genre);
 
   const pool=getFilteredMovies().flatMap(movie=>{
-    const key=titleKey(movie), votes=people.map(h=>h[key]).filter(Boolean), nopes=votes.filter(v=>v==='left').length;
+    const key=titleKey(movie), votes=people.map(h=>h[key]).filter(Boolean), nopes=votes.filter(v=>v!=='right').length;
     // Leaves out what everyone has answered, and what can no longer be a match
     if(skipped.has(key)||votes.length>=total||(!S.soloMode&&!isMatch(total-nopes,total,S.mode))) return [];
     const quality=fairScore(movie)+Math.random();
@@ -2627,6 +2725,7 @@ async function lockFiltersAndStart(){
       picks,
       contentType:  S.contentType
     });
+    tellOthers('list');
     // Wait for Firebase to confirm write, then give SSE time to propagate
     // 800ms covers slow mobile connections (SSE push is typically <200ms)
     await new Promise(r=>setTimeout(r,800));
@@ -2642,7 +2741,7 @@ async function morePicks(btn){
   const more=pickTitles(await loadHistory(),S.picks);
   if(!more.length){ renderSwipe(); toast('Nothing else fits. Try other filters.',3500); return; }
   buildQueue([...S.picks,...more]);
-  if(S.code) fbPatch(`/sessions/${S.code}`,{picks:S.picks});
+  if(S.code) fbPatch(`/sessions/${S.code}`,{picks:S.picks}).then(()=>tellOthers('list'));
   renderSwipe();
 }
 
@@ -2822,7 +2921,8 @@ function endCard(){
     <img src="MovieMatch-Logo-Only.png" alt="" style="width:96px;height:auto">
     <h2>That's all ${S.queue.length}!</h2>
     <p>${found} ${waiting}</p>
-    ${behind.length?"<p>You can close the app. Check back later to see what you matched.</p>":''}
+    ${behind.length?`<p>You can close the app. ${S.push==='on'?"You'll get a notification when it's time to look.":'Check back later to see what you matched.'}</p>`:''}
+    ${behind.length&&S.push==='off'?'<button class="btn btn-primary btn-full" onclick="startPush(this)">Notify me when we\'re done</button>':''}
     ${n?see:''}
     ${alone?'<button class="btn btn-primary btn-full" onclick="sendInvite()">Send invite link</button>':''}
     ${isGuest()?`<p>${esc(host)} can add ${PICKS} more.</p>`
@@ -2970,16 +3070,24 @@ function doSwipe(dir){
     if(isMatch(likes,Object.keys(S.members).length,S.mode)){ recordMatches([key]); showMatchPopup(key); }
   }
   const uid=AUTH?.uid||'anon';
-  if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[key]:dir}); }
+  if(dir==='seen') markSeen(key,true);
+  if(S.code){
+    const saved=fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[key]:dir});
+    if(S.myIdx>=S.queue.length) saved.then(()=>tellOthers('done'));
+  }
   updateMatchCount();
   if(S.code) autoSavePairing();      // coupled/family session
   else if(S.soloMode) autoSaveSolo(); // solo session
   setTimeout(renderSwipe,10);
 }
 
+// Swipes are forgotten after six months. What I've seen is kept for good, so it never comes back.
+function markSeen(key,seen){ if(AUTH) fbPatch(`/users/${AUTH.uid}/seen/${S.contentType}`,{[key]:seen}); }
+
 function undoSwipe(){
   if(!S.undoStack.length){ toast('Nothing to undo'); return; }
   const prev=S.undoStack.pop(); S.myIdx=prev.idx; S.mySwipes=prev.swipesCopy;
+  if(prev.dir==='seen') markSeen(prev.title,null);
   renderSwipe(); toast('Undone');
 }
 
