@@ -1,0 +1,29 @@
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["B", "E9", "F", "S"]
+
+# Findings that predate these checks. Delete a line once its file is fixed.
+[tool.ruff.lint.per-file-ignores]
+"fetch_new_titles.py" = ["F541"]
+"fetch_tv_streaming.py" = ["F541"]
+"rebuild_app.py" = ["F541", "S110"]
+"test_*.py" = ["S101", "S603"]
+
+[tool.mypy]
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "rebuild_app"
+disable_error_code = ["misc", "operator"]
+
+[[tool.mypy.overrides]]
+module = "fetch_new_titles"
+disable_error_code = ["var-annotated"]
+
+[tool.pytest.ini_options]
+pythonpath = [".."]

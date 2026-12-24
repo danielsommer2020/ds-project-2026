@@ -1,0 +1,10 @@
+{
+  "index.html": {
+    "no-unused-vars": {
+      "count": 5
+    },
+    "no-useless-escape": {
+      "count": 5
+    }
+  }
+}

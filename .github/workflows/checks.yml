@@ -1,0 +1,33 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  # Pushes made by the weekly bot do not trigger "push", so follow its workflow instead.
+  workflow_run:
+    workflows: ["Weekly Update — Streaming + New Titles"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Set up Node 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install tools
+        run: |
+          pip install -r tools/requirements.txt
+          npm ci --prefix tools --ignore-scripts
+      - name: Run checks
+        run: tools/check.sh
