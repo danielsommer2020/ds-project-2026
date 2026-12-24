@@ -314,9 +314,13 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 
 /* ── SWIPE SCREEN ── */
 #s-swipe{align-items:center;justify-content:flex-start;padding:0;overflow:hidden}
-.swipe-header{width:100%;padding:16px 20px 8px;display:flex;
-  align-items:center;justify-content:space-between;flex-shrink:0}
-.swipe-header .count{font-size:13px;color:var(--muted)}
+.swipe-header{width:100%;padding:max(16px,calc(env(safe-area-inset-top) + 4px)) 20px 8px;display:flex;
+  align-items:center;gap:14px;flex-shrink:0}
+.swipe-status{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:600}
+.swipe-bar{height:5px;margin-top:6px;border-radius:3px;background:var(--border);overflow:hidden}
+.swipe-bar span{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .2s}
+#sw-partner-status{margin-top:4px;font-size:12px;font-weight:400;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .matches-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);
   padding:8px 14px;border-radius:100px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px;
   display:flex;align-items:center;gap:6px;position:relative}
@@ -324,7 +328,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   font-weight:800;padding:2px 7px;min-width:20px;text-align:center}
 .card-area{flex:1;display:flex;align-items:center;justify-content:center;
   position:relative;width:100%;padding:0 20px}
-.card-stack{position:relative;width:var(--card-w);height:var(--card-h);perspective:1200px}
+.card-stack{--h:min(545px,calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  position:relative;width:min(340px,calc(100vw - 40px),calc(var(--h) * .74));height:var(--h);perspective:1200px}
 @media(max-height:700px){:root{--card-h:400px}}
 @media(max-width:380px){:root{--card-w:290px}}
 .card{position:absolute;inset:0;border-radius:20px;
@@ -347,18 +352,23 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .card.flipped .card-back{pointer-events:auto}
 .card.flipped .card-front{pointer-events:none}
 /* ── FRONT LAYERS ── */
-.card-img-wrap{flex:1;min-height:0;background:#000;display:flex;
-  align-items:center;justify-content:center;overflow:hidden}
-.card-img{max-width:100%;max-height:100%;width:auto;height:auto;
-  object-fit:contain;display:block}
+.card-img-wrap{position:absolute;inset:0 0 56px;overflow:hidden}
+.card-img{width:100%;height:auto;display:block}
 .card-no-img{flex:1;min-height:0;background:linear-gradient(135deg,#18181b,#27272a);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:8px;color:var(--muted2)}
 .card-no-img .ni-title{font-size:18px;font-weight:800;color:var(--muted);
   text-align:center;padding:0 16px;line-height:1.2}
 .card-no-img .ni-year{font-size:13px}
-.card-body{flex-shrink:0;padding:12px 14px 14px;background:var(--surface2);
-  border-top:1px solid var(--border)}
+/* Fades the poster out behind the words, however many lines they take */
+.card-body{position:absolute;left:0;right:0;bottom:0;padding:84px 16px 16px;display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(transparent,rgba(24,24,27,.88) 76px,var(--surface2) 130px)}
+.card-services{display:flex;align-items:center;gap:7px;min-height:32px;margin-top:2px;font-size:13px;color:var(--muted)}
+.card-services img{width:32px;height:32px;border-radius:8px}
+.card-services b{color:var(--text)}
+.card-services span{white-space:nowrap}
+.card-tap{margin-left:auto}
+@media(max-width:350px){.card-tap{display:none}.swipe-header{gap:8px;padding-left:12px;padding-right:12px}}
 /* ── BACK CONTENT ── */
 .cb-genre{display:inline-flex;padding:4px 10px;border-radius:100px;font-size:11px;
   font-weight:700;background:rgba(229,9,20,.15);color:var(--accent);
@@ -428,16 +438,11 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .streaming-link{font-size:12px;color:var(--accent);text-decoration:none;margin-top:6px;display:inline-block}
 /* ── FLIP HINT ON FRONT ── */
 .flip-hint-front{display:none}
-.card-genre{display:inline-block;padding:4px 10px;border-radius:100px;font-size:11px;
-  font-weight:700;background:rgba(229,9,20,.15);color:var(--accent);
-  border:1px solid rgba(229,9,20,.3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
-.card-title{font-size:20px;font-weight:800;line-height:1.2;margin-bottom:4px}
-.card-meta{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
-.card-meta .rating{color:#fbbf24;font-weight:700}
-.card-director{font-size:12px;color:var(--muted2);margin-top:3px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-cast{font-size:11px;color:var(--muted2);margin-top:3px;line-height:1.4;
+.card-title{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.5px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{font-size:14px;font-weight:500;color:#d4d4d8;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.card-meta .rating{color:#fbbf24;font-weight:700}
+.rating-badge{padding:1px 6px;border:1px solid var(--muted2);border-radius:5px;font-size:12px;font-weight:600;color:#d4d4d8}
 .ov-yes,.ov-no{position:absolute;inset:0;opacity:0;pointer-events:none;
   display:flex;align-items:flex-start;justify-content:flex-end;padding:20px;z-index:5}
 .ov-yes{background:rgba(34,197,94,.2);justify-content:flex-start}
@@ -446,17 +451,15 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   border:4px solid}
 .ov-yes .ov-label{color:#22c55e;border-color:#22c55e;transform:rotate(-20deg)}
 .ov-no .ov-label{color:#ef4444;border-color:#ef4444;transform:rotate(20deg)}
-.swipe-btns{display:flex;align-items:center;justify-content:center;gap:24px;
+.swipe-btns{position:relative;display:flex;align-items:center;justify-content:center;gap:24px;
   padding:16px 0 calc(20px + env(safe-area-inset-bottom));flex-shrink:0;width:100%}
-.swipe-btn{width:60px;height:60px;border-radius:50%;border:3px solid;background:transparent;
-  font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:transform .15s,background .15s,color .15s;font-family:inherit}
+.swipe-btn{width:68px;height:68px;border-radius:50%;border:none;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .swipe-btn:active{transform:scale(.88)}
-.sb-no{border-color:#ef4444;color:#ef4444}
-.sb-no:active{background:#ef4444;color:#fff}
-.sb-yes{border-color:#22c55e;color:#22c55e;width:68px;height:68px;font-size:30px}
-.sb-yes:active{background:#22c55e;color:#fff}
-.sb-undo{border-color:var(--border);color:var(--muted);width:50px;height:50px;font-size:20px}
+.sb-no{background:var(--text);color:var(--bg)}
+.sb-yes{background:var(--accent);color:var(--text)}
+.sb-undo{background:var(--surface3);color:var(--text)}
+.sb-undo,.sb-space{width:52px;height:52px}
 .done-card{display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:16px;color:var(--muted);text-align:center;padding:20px}
 .done-card h2{color:var(--text);font-size:24px;font-weight:800}
@@ -997,10 +1000,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <div id="s-swipe" class="screen hidden" style="overflow:hidden">
   <div class="swipe-header">
     <button class="back-btn" onclick="go('s-filters')" style="font-size:13px">☰ Filters</button>
-    <div style="text-align:center">
-      <div class="text-sm fw-700" id="sw-progress"></div>
-      <div class="text-sm text-muted" id="sw-content-type"></div>
-      <div class="text-sm text-muted" id="sw-partner-status"></div>
+    <div class="swipe-status">
+      <div id="sw-progress"></div>
+      <div class="swipe-bar"><span id="sw-bar"></span></div>
+      <div id="sw-partner-status"></div>
     </div>
     <button class="matches-btn" onclick="go('s-matches')">
       ❤️ <span class="match-badge" id="match-count">0</span>
@@ -1010,9 +1013,16 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="card-stack" id="card-stack"></div>
   </div>
   <div class="swipe-btns">
-    <button class="swipe-btn sb-undo" onclick="undoSwipe()" title="Undo">↩</button>
-    <button class="swipe-btn sb-no"   onclick="doSwipe('left')"  title="Nope">✕</button>
-    <button class="swipe-btn sb-yes"  onclick="doSwipe('right')" title="Like">♥</button>
+    <button class="swipe-btn sb-undo" onclick="undoSwipe()" aria-label="Undo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>
+    </button>
+    <button class="swipe-btn sb-no" onclick="doSwipe('left')" aria-label="Nope">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button class="swipe-btn sb-yes" onclick="doSwipe('right')" aria-label="Like">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9.2C.7 8 2.9 4 6.7 4c2.2 0 4 1.2 5.3 3 1.3-1.8 3.1-3 5.3-3 3.8 0 6 4 4.3 7.8C19.5 16.3 12 21 12 21z"/></svg>
+    </button>
+    <div class="sb-space"></div>
   </div>
 </div>
 
@@ -1291,6 +1301,7 @@ const S = {
   queue: [], seed: 0, deckFilters: '', myIdx: 0, mySwipes: {}, partnerSwipes: {},
   matches: [], seenMatches: new Set(),
   allSwipes: {},
+  tonight: null,  // {id, count, at}: swipes in this sitting, and in which session
   // UI
   screen: '', region: 'AU', flipped: false,
   myServices: [], allServices: false,  // services remembered on this phone, and whether to list every service
@@ -2271,7 +2282,7 @@ function handleSync(data){
     if(S.screen==='s-swipe'){
       const others=Object.keys(data.users||{}).filter(u=>u!==myUid);
       const el=document.getElementById('sw-partner-status');
-      if(el&&S.mode==='couples'&&others[0]) el.textContent=`${data.users[others[0]]?.name||'Partner'}: ${data.progress?.[others[0]]||0}/${S.queue.length}`;
+      if(el&&S.mode==='couples'&&others[0]) el.textContent=`${data.users[others[0]]?.name||'Partner'}: ${data.progress?.[others[0]]||0} swiped`;
       else if(el&&S.mode==='family') el.textContent=others.map(u=>`${data.users[u]?.name||'?'}: ${data.progress?.[u]||0}`).join(' · ');
     }
   }
@@ -2597,24 +2608,31 @@ function ratingBadge(movie){
   return `<span class="rating-badge ${cls}">${esc(r)}</span>`;
 }
 
+// The region's services showing this title, mine first
+function servicesOn(movie){
+  const named=ids=>new Map((ids||[]).map(id=>PROVIDERS[id]).filter(Boolean).map(p=>[p.name,p]));
+  const mine=named(S.myServices);
+  return [...named(movie[10]?.[S.region]).values()].sort((a,b)=>mine.has(b.name)-mine.has(a.name));
+}
+
+// Up to three logos for the front of the card
+function cardServices(movie){
+  const services=servicesOn(movie);
+  if(!services.length) return '';
+  const logos=services.slice(0,3).map(p=>p.logo
+    ?`<img src="https://image.tmdb.org/t/p/w92${p.logo}" alt="${p.name}" onerror="this.replaceWith(this.alt)">`
+    :`<b>${p.name}</b>`).join('');
+  return `<span>Watch on</span>${logos}${services.length>3?`<b>+${services.length-3}</b>`:''}`;
+}
+
 // Render streaming badges from LOCAL data (index 10) — instant, no API call
 function renderStreamingFromLocal(movie, containerId){
   const container = document.getElementById(containerId);
   if(!container) return;
-  const streamData = movie[10];
-  if(!streamData || typeof streamData !== 'object'){ container.style.display='none'; return; }
-  const ids = (streamData[S.region] || []).map(Number);
-  if(!ids.length){ container.style.display='none'; return; }
+  const services = servicesOn(movie);
+  if(!services.length){ container.style.display='none'; return; }
 
-  // Deduplicate by service name — same as buildStreamerChips
-  const seen = new Map();
-  ids.forEach(id => {
-    const p = PROVIDERS[id];
-    if(p && !seen.has(p.name)) seen.set(p.name, p);
-  });
-  if(!seen.size){ container.style.display='none'; return; }
-
-  const chips = [...seen.values()].map(p => {
+  const chips = services.map(p => {
     const logoHTML = p.logo
       ? `<img class="provider-logo"
              src="https://image.tmdb.org/t/p/w45${p.logo}"
@@ -2648,14 +2666,30 @@ function renderStreamingHTML(region,section){
 // ═══════════════════════════════════════════════════════════════════════════
 // 11. SWIPE
 // ═══════════════════════════════════════════════════════════════════════════
+// A sitting starts over in another session, or after a break of six hours
+const TONIGHT_GOAL = 20;
+const TONIGHT_GAP  = 6 * 60 * 60 * 1000;
+function tonightCount(){
+  S.tonight=S.tonight||storeGet('tonight');
+  return S.tonight?.id===(S.code||S.soloKey)&&Date.now()-S.tonight.at<TONIGHT_GAP ? S.tonight.count : 0;
+}
+function countTonight(step){
+  S.tonight={id:S.code||S.soloKey, count:Math.max(0,tonightCount()+step), at:Date.now()};
+  storeSet('tonight',S.tonight);
+}
+// A short deck has a smaller goal, so it can always be reached
+function showProgress(remaining){
+  const count=tonightCount(), goal=Math.min(TONIGHT_GOAL,count+remaining);
+  document.getElementById('sw-progress').textContent=count>goal?`${count} swiped tonight`:`${count} of ${goal} tonight`;
+  document.getElementById('sw-bar').style.width=`${goal?Math.min(100,count/goal*100):100}%`;
+}
+
 function renderSwipe(){
   S.flipped=false;
   const stack=document.getElementById('card-stack');
   stack.innerHTML='';
   const remaining=S.queue.length-S.myIdx;
-  document.getElementById('sw-progress').textContent=`${S.myIdx} / ${S.queue.length} swiped`;
-  const ctEl=document.getElementById('sw-content-type');
-  if(ctEl) ctEl.textContent=S.contentType==='tv'?'TV Shows':'Movies';
+  showProgress(remaining);
   updateMatchCount();
   if(remaining<=0){
     stack.innerHTML=`<div class="card done-card"><img src="MovieMatch-Logo-Only.png" alt="MovieMatch" style="width:120px;height:auto;display:block;margin:0 auto 12px"><h2>All done!</h2><p class="text-muted">You\'ve seen everything.</p>${S.soloMode?`<button class="btn btn-primary mt-16" onclick="viewSoloLiked()">View Liked Movies</button>`:`<button class="btn btn-primary mt-16" onclick="go(\'s-matches\')">View Matches</button>`}</div>`;
@@ -2685,21 +2719,15 @@ function renderSwipe(){
         <div class="card-front">
           ${posterHTML}
           <div class="card-body">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-              <div class="card-genre">${movie[2]}</div>
-              <div style="display:flex;align-items:center;gap:6px">
-                ${ratingBadge(movie)}
-                <span style="font-size:13px;color:#fbbf24;font-weight:700">★ ${movie[3]}</span>
-              </div>
-            </div>
             <div class="card-title">${esc(movie[0])}</div>
-            <div class="card-meta" style="margin-top:3px">
+            <div class="card-meta">
+              <span class="rating">★ ${movie[3]}</span>
               <span>${movie[1]}</span>
-              ${movie[8]>0?`<span>·</span><span>${movie[8]} min</span>`:''}
-              ${movie[4]?`<span>·</span><span style="color:var(--muted2)">${isTV?'By':'Dir'}: ${esc(movie[4])}</span>`:''}
+              ${movie[8]>0?`<span>${movie[8]} min</span>`:''}
+              <span>${movie[2]}</span>
+              ${ratingBadge(movie)}
             </div>
-            <div class="card-cast">🎭 ${esc(movie[5])}</div>
-            <div style="font-size:10px;color:var(--muted2);margin-top:4px;text-align:right;opacity:.6">Tap to see summary →</div>
+            <div class="card-services">${cardServices(movie)}<span class="card-tap">Tap for details</span></div>
           </div>
         </div>
         <div class="card-back">
@@ -2787,7 +2815,7 @@ function doSwipe(dir){
   if(S.flipped){ const tc=document.getElementById('card-stack')?.querySelector('.card:not(.card-behind)'); if(tc) tc.classList.remove('flipped'); S.flipped=false; }
   const key=titleKey(movie);
   S.undoStack.push({idx:S.myIdx,title:key,dir,swipesCopy:{...S.mySwipes}});
-  S.mySwipes[key]=dir; S.myIdx++;
+  S.mySwipes[key]=dir; S.myIdx++; countTonight(1);
   // Immediate match check — my like plus everyone else's
   if(dir==='right'&&S.code&&!S.seenMatches.has(key)){
     const uids=Object.keys(S.allSwipes||{}).filter(u=>u!==(AUTH?.uid||'host'));
@@ -2797,6 +2825,7 @@ function doSwipe(dir){
   const uid=AUTH?.uid||'anon';
   if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[key]:dir}); fbPatch(`/sessions/${S.code}/progress`,{[uid]:S.myIdx}); }
   updateMatchCount();
+  if(tonightCount()===TONIGHT_GOAL) toast(S.matches.length?`${TONIGHT_GOAL} done! Time to pick from your matches`:`${TONIGHT_GOAL} done! Keep going or call it a night`,3500);
   if(S.code) autoSavePairing();      // coupled/family session
   else if(S.soloMode) autoSaveSolo(); // solo session
   setTimeout(renderSwipe,10);
@@ -2804,7 +2833,7 @@ function doSwipe(dir){
 
 function undoSwipe(){
   if(!S.undoStack.length){ toast('Nothing to undo'); return; }
-  const prev=S.undoStack.pop(); S.myIdx=prev.idx; S.mySwipes=prev.swipesCopy;
+  const prev=S.undoStack.pop(); S.myIdx=prev.idx; S.mySwipes=prev.swipesCopy; countTonight(-1);
   renderSwipe(); toast('Undone');
 }
 
