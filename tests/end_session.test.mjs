@@ -18,7 +18,7 @@ test('while swiping, Filters offers a way back to the same card', () => {
   const app = openFilters("S.code = '1234'; S.role = 'member'; buildQueue(MOVIES.map(titleKey)); S.myIdx = 1");
   assert.equal(shown(app, 'filters-nav'), true);
   assert.equal(shown(app, 'filters-close-btn'), false);
-  app.run('keepSwiping()');
+  app.run("go('s-swipe')");
   assert.equal(app.run('S.screen'), 's-swipe');
   assert.equal(app.run('S.myIdx'), 1);
   assert.equal(app.run('ended'), 0);

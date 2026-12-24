@@ -636,7 +636,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       </div>
     </div>
     <button class="btn btn-outline btn-sm" style="margin-top:24px;color:var(--muted)"
-      onclick="go('s-home')">← Back</button>
+      onclick="goBack()">← Back</button>
   </div>
 </div>
 
@@ -787,6 +787,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px">
       <div id="home-invites" style="display:flex;flex-direction:column;gap:10px"></div>
       <div id="open-session"></div>
+      <div id="open-solo"></div>
       <button class="btn btn-primary btn-full" id="new-session-btn" onclick="go('s-mode')">Create New Session</button>
       <button class="btn btn-outline btn-full" style="font-size:14px" onclick="selectMode('solo')">Solo Mode</button>
       <div style="display:flex;align-items:center;gap:12px;margin:4px 0">
@@ -849,7 +850,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       </div>
     </div>
     <button class="btn btn-outline btn-sm" style="margin-top:24px;color:var(--muted)"
-      onclick="go('s-home')">← Back</button>
+      onclick="goBack()">← Back</button>
   </div>
 </div>
 
@@ -895,9 +896,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <div id="s-filters" class="screen hidden">
   <div class="f-scroll"><div>
     <div class="f-row" id="filters-nav">
-      <button class="back-btn" onclick="keepSwiping()">← Keep swiping</button>
+      <button class="back-btn" onclick="go('s-swipe')">← Keep swiping</button>
       <div style="display:flex;gap:18px">
-        <button class="f-link" id="filters-later-btn" onclick="go('s-home')">Finish later</button>
+        <button class="f-link" onclick="go('s-home')">Finish later</button>
         <button class="f-link" onclick="confirmEndSession()">End session</button>
       </div>
     </div>
@@ -1020,13 +1021,13 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- MATCHES -->
 <div id="s-matches" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="backFromMatches()">← Back</button>
+    <button class="back-btn" onclick="goBack()">← Back</button>
     <div class="logo">❤️ Matches <span id="matches-total" style="font-size:14px;color:var(--muted);font-weight:400"></span></div>
     <div></div>
   </div>
   <div style="padding:0 20px;display:flex;gap:8px">
     <button class="btn btn-outline btn-sm" onclick="randomPick()" style="font-size:12px">🎲 Pick One</button>
-    <button class="btn btn-outline btn-sm" onclick="go('s-home')" style="font-size:12px">📋 All History</button>
+    <button class="btn btn-outline btn-sm" onclick="go('s-history-list')" style="font-size:12px">📋 All History</button>
   </div>
   <div id="matches-grid" class="title-grid" style="padding:16px 20px 32px"></div>
 </div>
@@ -1050,7 +1051,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- PERSON BROWSE -->
 <div id="s-person" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="closePerson()">← Back</button>
+    <button class="back-btn" onclick="goBack()">← Back</button>
     <div class="logo" id="person-title" style="font-size:16px;max-width:60%">Person</div>
     <div></div>
   </div>
@@ -1276,6 +1277,7 @@ const S = {
   // Session
   code:        '', role:   '', mode:        '',
   contentType: 'movies',  // 'movies' | 'tv'
+  deckType: '',  // what tonight's list holds, while contentType follows what I'm looking at
   myName:      '', partnerName: '', members: {},
   // Swiping
   filters: normalizeFilters(),
@@ -1290,8 +1292,7 @@ const S = {
   push: '', pushKey: '',  // notifications here: '' unavailable | 'install' | 'off' | 'on' | 'blocked'
   soloMode: false,
   soloKey:  '',
-  navStack: [],  // navigation history for goBack()
-  recStack: [],  // grid-content snapshots for each s-recommendations level
+  navStack: [], view: null,  // the places goBack() returns to, and what redraws this screen when it has many contents
   drag: {active:false}, undoStack: [],
   // Sync
   sseSource: null, _pollTimer: null, _unsubscribeSync: null, _unsubscribeInvites: null,
@@ -1307,7 +1308,7 @@ let AUTH_MODE = 'signin'; // 'signin' | 'signup'
 
 // ── UI STATE ──────────────────────────────────────────────────────────────
 let _matchFlipped    = false;
-let _currentMatch    = null;  // full movie/show object
+let _currentMatch    = null;  // the movie or show whose card is open
 let _historyData     = null;
 let _personName      = '';
 let _personTitles    = [];
@@ -1370,7 +1371,7 @@ function storeGet(k){ try{ const r=localStorage.getItem(k); return r?JSON.parse(
 const SCREEN_HOOKS = {
   's-matches':        ()=>renderMatchesList(),
   's-filters':        ()=>{ hideToast(); syncFilters(); },
-  's-swipe':          ()=>renderSwipe(),
+  's-swipe':          ()=>{ if(S.deckFilters) receiveFilters(JSON.parse(S.deckFilters)); renderSwipe(); }, // drops filter changes I didn't apply
   's-home':           ()=>{ if(AUTH) updateHomeProfile(AUTH); },
   's-history-list':   ()=>{ if(AUTH) loadPairings(AUTH.uid); },
   's-history-sessions': ()=>{},  // populated by openPartnerFolder()
@@ -1378,9 +1379,9 @@ const SCREEN_HOOKS = {
   's-discover':       ()=>openDiscover(),
 };
 
-// Screens that reset navigation — going to these clears the back stack
-// Screens that clear the nav stack — they represent fresh contexts
-const NAV_RESET_SCREENS = new Set(['s-home','s-auth','s-invite','s-swipe','s-waiting','s-filters']);
+// Nothing comes before these, so Back never leaves them
+const ROOT_SCREENS = new Set(['s-home','s-auth','s-invite']);
+const HOME = {id:'s-home'};
 
 // Internal navigate — renders the screen without touching the nav stack.
 // Used by goBack() so popping doesn't re-push the current screen.
@@ -1395,65 +1396,104 @@ function _goRender(id){
     el.scrollTop = 0;
     S.screen = id;
   }
+  hideMatch(); closeMoreFilters();
   if(SCREEN_HOOKS[id]) SCREEN_HOOKS[id]();
 }
 
 // ─────────────────────────────────────────────────────────────────────────
 // NAVIGATION RULES — read before adding any screen or back button
 //
-//   go(id)        FORWARD navigation. Pushes current screen to the stack.
-//                 Use for: menu taps, opening a screen, drilling in.
-//   goBack()      BACKWARD navigation. Pops one level off the stack.
+//   go(id,view)   FORWARD navigation. Remembers the current place, with any open
+//                 title card. view redraws a screen that shows different things
+//                 at different times, such as an actor or a genre.
+//                 Going to a screen that is already behind me returns to it.
+//   goBack()      BACKWARD navigation, one place at a time.
 //                 Use for: EVERY "← Back" button. Never hardcode a destination.
-//   _goRender(id) SILENT navigation. No stack change. Internal use only —
-//                 do NOT call from buttons. goBack() uses it to avoid re-pushing.
+//   _goRender(id) SILENT navigation. Internal use only, do NOT call from buttons.
 //
-//   Reset screens (NAV_RESET_SCREENS) clear both stacks — they start fresh
-//   navigation contexts (home, auth, an active swipe session).
-//
-//   Functions that do work beyond navigation keep their own handlers:
-//   leaveSession() saves + clears, backFromMatches() checks queue state,
-//   closePerson() has conditional logic. These are NOT plain back buttons.
+//   Swiping always has Filters and then home behind it, however it was reached.
+//   The phone's own Back button and gesture follow the same path, see stepBack().
 // ─────────────────────────────────────────────────────────────────────────
-function go(id){
-  if(NAV_RESET_SCREENS.has(id)){
-    // Reset screens start a fresh navigation context — clear both stacks
-    S.navStack = [];
-    S.recStack = [];
-  } else if(S.screen){
-    // Push current screen so goBack() can return to it.
-    // s-recommendations always pushes (even same-screen) so each
-    // More Like This level is individually reversible.
-    const shouldPush = id === 's-recommendations' || S.screen !== id;
-    if(shouldPush){
-      S.navStack.push(S.screen);
-      if(S.navStack.length > 10) S.navStack.shift(); // cap at 10 levels
-    }
-  }
+function currentPlace(){
+  return {
+    id:S.screen, view:S.view, contentType:S.contentType, top:document.getElementById(S.screen).scrollTop,
+    card:_currentMatch&&{title:titleKey(_currentMatch),source:window._popupSource},
+  };
+}
+
+function go(id,view=null){
+  const behind=S.navStack.findIndex(place=>place.id===id);
+  if(ROOT_SCREENS.has(id)) S.navStack=[];
+  else if(id==='s-waiting') S.navStack=[HOME];
+  else if(id==='s-swipe') S.navStack=[HOME,{id:'s-filters'}];
+  else if(behind>=0&&!view&&id!=='s-filters') S.navStack.length=behind;
+  else if(S.screen!==id||view) S.navStack.push(currentPlace());
+  if(S.navStack.length>30) S.navStack.splice(1,1);
+  if(S.deckType&&['s-swipe','s-filters','s-matches'].includes(id)) S.contentType=S.deckType;
+  if(_closing) hideToast(); // "Press back again to close" no longer holds
+  S.view=view;
   _goRender(id);
+  if(view) view();
+  syncHistory();
 }
 
-// Go back exactly one level. Uses _goRender so no re-push occurs.
 function goBack(){
-  // Pop the grid snapshot for the level we're LEAVING
-  S.recStack.pop();
-  const prev = S.navStack.pop();
+  const {id,view,contentType,top,card}=S.navStack.pop()||HOME;
+  if(contentType) S.contentType=contentType;
+  S.view=view||null;
+  _goRender(id);
+  if(view) view();
+  document.getElementById(id).scrollTop=top||0;
+  if(card){ window._popupSource=card.source; showMatchPopup(card.title,true); }
+  syncHistory();
+}
 
-  if(prev === 's-recommendations' && S.recStack.length){
-    // Returning to a previous rec grid — restore its exact content
-    const snap = S.recStack[S.recStack.length - 1];
-    document.getElementById('rec-title').textContent    = snap.title;
-    document.getElementById('rec-subtitle').textContent = snap.subtitle;
-    _renderRecGrid(snap.titles, snap.source, true); // isRestore=true, no re-push
-    _goRender('s-recommendations');
-  } else if(prev){
-    _goRender(prev);
-  } else {
-    _goRender('s-home');
+// ── The phone's Back button and gesture ───────────────────────────────────
+// They walk through the browser's history, and close the app when it runs out. So there is always one
+// history step for each thing Back can undo here, and stepBack() undoes it.
+let _movingHistory = false; // true while my own history.go() is under way
+let _closing       = false; // true while the next Back closes the app
+
+const ON_ANDROID = /Android/.test(navigator.userAgent);
+
+function sheetOpen(id){ return document.getElementById(id).classList.contains('visible'); }
+
+function backSteps(){
+  const open=[sheetOpen('delete-sheet-overlay'),sheetOpen('more-filters'),!!_currentMatch,S.screen==='s-swipe'&&S.flipped];
+  // On Android one more step, so that home can ask before the app closes
+  const ask=ON_ANDROID&&!_closing&&(S.screen==='s-home'||S.navStack.length>0);
+  return S.navStack.length+open.filter(Boolean).length+(ask?1:0);
+}
+
+function stepBack(){
+  if(sheetOpen('delete-sheet-overlay')) hideDeleteSheet();
+  else if(sheetOpen('more-filters')) closeMoreFilters();
+  else if(_currentMatch) hideMatch();
+  else if(S.screen==='s-swipe'&&S.flipped) toggleFlip(document.querySelector('#card-stack .card.flipped'));
+  else if(S.navStack.length) goBack();
+  else if(S.screen==='s-home'){
+    toast('Press back again to close',2500);
+    _closing=true;
+    setTimeout(()=>{ _closing=false; syncHistory(); },2500);
   }
 }
 
-function backFromMatches(){
+function syncHistory(){
+  if(_movingHistory) return;
+  const step=history.state?.step||0, steps=backSteps();
+  for(let n=step+1;n<=steps;n++) history.pushState({step:n},'');
+  if(step>steps){ _movingHistory=true; history.go(steps-step); }
+}
+
+window.addEventListener('popstate',({state})=>{
+  if(_movingHistory) _movingHistory=false;
+  else if((state?.step||0)<backSteps()) stepBack();
+  syncHistory();
+});
+// Cards, sheets and flips open and close on taps. Chrome also ignores steps that are added before the first tap.
+['click','pointerup'].forEach(name=>document.addEventListener(name,()=>setTimeout(syncHistory),true));
+
+function backToSwiping(){
   if(S.queue.length > 0 && S.myIdx < S.queue.length) go('s-swipe');
   else go('s-home');
 }
@@ -1816,6 +1856,7 @@ function resetSession(){
   S.members      = {};
   S.picks        = [];
   S.queue        = [];
+  S.deckType     = '';
   S.myIdx        = 0;
   S.mySwipes     = {};
   S.partnerSwipes= {};
@@ -1917,7 +1958,32 @@ function activeSessionCode(){
 }
 async function resumeSession(toMatches){
   await joinSession(activeSessionCode());
-  if(toMatches&&S.code) go('s-matches');
+  if(!toMatches||!S.code) return;
+  go('s-matches'); S.navStack=[HOME]; syncHistory(); // that's where I came from
+}
+
+// An unfinished solo list stays on this phone, so home can offer to carry on
+function keepSoloList(){
+  const unfinished=S.myIdx<S.queue.length;
+  storeSet('solo_list',unfinished?{uid:AUTH?.uid,key:S.soloKey,contentType:S.deckType,picks:S.picks,swipes:S.mySwipes,
+    left:S.queue.length-S.myIdx,filters:sessionFilters()}:null);
+}
+function forgetSoloList(){ if(storeGet('solo_list')?.key===S.soloKey) storeSet('solo_list',null); }
+function openSoloList(){ const list=storeGet('solo_list'); return list?.uid===AUTH?.uid?list:null; }
+function resumeSolo(){
+  const list=openSoloList();
+  S.mode='solo'; S.contentType=list.contentType;
+  beginSolo(list.key);
+  receiveFilters(list.filters); S.mySwipes=list.swipes;
+  buildQueue(list.picks);
+  go('s-swipe');
+}
+function showSoloList(list){
+  document.getElementById('open-solo').innerHTML=list?`<div class="session-card">
+    <strong>Your solo ${list.contentType==='tv'?'TV shows':'movies'}</strong>
+    <span>You have ${list.left} left.</span>
+    <button class="btn btn-primary btn-full" onclick="resumeSolo()">Keep swiping</button>
+  </div>`:'';
 }
 
 // How many of tonight's picks someone has swiped
@@ -1926,7 +1992,9 @@ function swipedCount(session,uid){ return (session.picks||[]).filter(key=>sessio
 // People swipe at different times, so the home screen says how far everyone is and what has matched
 async function showOpenSession(session){
   const code=activeSessionCode(), box=document.getElementById('open-session'), fresh=document.getElementById('new-session-btn');
-  fresh.classList.toggle('btn-primary',!code); fresh.classList.toggle('btn-outline',!!code);
+  const solo=openSoloList(), open=!!code||!!solo;
+  showSoloList(solo);
+  fresh.classList.toggle('btn-primary',!open); fresh.classList.toggle('btn-outline',open);
   if(!code){ box.innerHTML=''; return; }
   const data=session||await fbGet(`/sessions/${code}`)||{};
   if(code!==activeSessionCode()) return;
@@ -1977,7 +2045,7 @@ async function saveSoloHistory(){
       partnerName:  'Solo',  // fixed name so all solo sessions group together
       myName,
       mode:         'solo',
-      contentType:  S.contentType || 'movies',
+      contentType:  S.deckType || S.contentType || 'movies',
       lastPlayed:   Date.now(),
       matches:      [],
       liked:        Object.entries(S.mySwipes||{}).filter(([,d])=>d==='right').map(([t])=>t),
@@ -2004,6 +2072,7 @@ async function leaveSession(){
   if(S.code){
     await savePairingData();
   } else if(S.soloMode){
+    forgetSoloList();
     try{
       await saveSoloHistory();
     }catch(e){
@@ -2019,11 +2088,14 @@ async function leaveSession(){
   go('s-home'); toast('Session ended');
 }
 
-function startSolo(){
+function beginSolo(key){
   S.myName=AUTH?.displayName||'You'; S.role='host'; S.code='';
   resetSession();
-  S.soloMode    = true;                       // flag set AFTER resetSession
-  S.soloKey     = `solo_${Date.now()}`;       // stable key for this session
+  S.soloMode    = true;   // flag set AFTER resetSession
+  S.soloKey     = key;    // stable key for this session
+}
+function startSolo(){
+  beginSolo(`solo_${Date.now()}`);
   go('s-filters'); toast('Solo mode — swipe for yourself');
 }
 
@@ -2218,7 +2290,7 @@ function readInviteLink(){
 async function openInviteLink(){
   const code=S.inviteCode;
   S.inviteCode='';
-  history.replaceState(null,'',location.pathname);
+  history.replaceState(history.state,'',location.pathname);
   go('s-home');
   await joinSession(code);
 }
@@ -2406,7 +2478,7 @@ function syncFilters(){
   document.getElementById('f-sub').textContent=!guest
     ?`${isTV?'TV shows':'Movies'} in ${REGIONS[S.region]}${f.newest?', newest first':''}`
     :swiping?'Only the host can change them.':'This updates live. Swipe any time after they start.';
-  setShown('filters-later-btn',!S.soloMode); setShown('filters-nav',swiping); setShown('filters-close-btn',!swiping);
+  setShown('filters-nav',swiping); setShown('filters-close-btn',!swiping);
   setShown('filters-host',!guest); setShown('filters-summary',guest); setShown('start-btn',!guest);
   if(guest) document.getElementById('filters-summary').innerHTML=filterSummary()
     .map(([name,value])=>`<div><dt>${name}</dt><dd>${esc(value)}</dd></div>`).join('');
@@ -2503,8 +2575,6 @@ function useMyServices(){
 function rememberServices(){ storeSet('my_services',{region:S.region,streamers:S.filters.streamers}); }
 
 // Leave Filters without applying what was changed there
-function keepSwiping(){ receiveFilters(JSON.parse(S.deckFilters)); go('s-swipe'); }
-
 function filtersChanged(){
   syncFilters();
   clearTimeout(S._filterTimer); S._filterTimer=setTimeout(pushFilters,300);
@@ -2658,7 +2728,8 @@ function pickTitles(history,skip=[]){
 
 // Everyone swipes the host's picks in the same order. Ones I've swiped go first, so I carry on after them.
 function buildQueue(picks){
-  const places=new Map(getActiveContent().map((m,i)=>[titleKey(m),i]));
+  S.deckType=S.deckType||S.contentType;
+  const places=new Map((S.deckType==='tv'?TV_SHOWS:MOVIES).map((m,i)=>[titleKey(m),i]));
   const deck=picks.filter(key=>places.has(key)), swiped=deck.filter(key=>Object.hasOwn(S.mySwipes,key));
   S.queue=[...swiped,...deck.filter(key=>!Object.hasOwn(S.mySwipes,key))].map(key=>places.get(key)); S.myIdx=swiped.length;
   S.picks=picks; S.deckFilters=JSON.stringify(sessionFilters()); S.undoStack=[];
@@ -2689,7 +2760,7 @@ async function lockFiltersAndStart(){
   }
 
   btn.disabled=false;
-  go('s-swipe');
+  if(S.screen==='s-filters'||S.screen==='s-waiting') go('s-swipe'); // unless I went back meanwhile
 }
 
 // Another round on top of this one, for everyone in the session
@@ -2931,6 +3002,7 @@ function renderSwipe(){
   document.getElementById('sw-progress').textContent=`${S.myIdx} of ${S.queue.length} tonight`;
   document.getElementById('sw-bar').style.width=`${S.myIdx/S.queue.length*100}%`;
   updateMatchCount();
+  if(S.soloMode) keepSoloList();
   if(remaining<=0){
     stack.innerHTML=endCard();
     return;
@@ -3235,7 +3307,7 @@ async function savePairingData(){
   const mergedSwipes={...existingSwipes,...S.mySwipes};
   const genre = (S.filters?.genres?.length===1) ? S.filters.genres[0] : '';
   await fbPatch(`/pairings/${uid}/${pid}`,{
-    partnerName:partnerLabel, mode:S.mode||'couples', contentType:S.contentType||'movies',
+    partnerName:partnerLabel, mode:S.mode||'couples', contentType:S.deckType||S.contentType||'movies',
     myName, lastPlayed:Date.now(), matches:mergedMatches,
     mySwipes:mergedSwipes, totalSwiped:S.myIdx, code:pid,
     ...(genre && {genre})
@@ -3275,7 +3347,7 @@ function autoSaveSolo(){ clearTimeout(S._saveTimer); S._saveTimer=setTimeout(sav
 // ═══════════════════════════════════════════════════════════════════════════
 // 13. MATCH POPUP
 // ═══════════════════════════════════════════════════════════════════════════
-function showMatchPopup(title){
+function showMatchPopup(title,again){
   const movie=findTitle(title); if(!movie) return;
   _currentMatch=movie;
   // _popupSource set by caller — defaults to current screen
@@ -3328,13 +3400,14 @@ function showMatchPopup(title){
   const banner=document.getElementById('match-live-banner');
   if(banner) banner.style.display=isLive?'flex':'none';
   document.getElementById('match-popup').classList.remove('hidden');
-  if(isLive) launchConfetti();
+  if(isLive&&!again) launchConfetti();
 
   // Load star rating
   loadMatchRating(titleKey(movie));
 
   // Inject correct action buttons based on session state
   _renderMatchButtons(movie);
+  syncHistory();
 }
 
 function _renderMatchButtons(movie){
@@ -3354,7 +3427,7 @@ function _renderMatchButtons(movie){
         Start ${genre} ${type} Session →
       </button>
       <button class="btn btn-secondary btn-full"
-        onclick="hideMatch();backToDiscover()">
+        onclick="hideMatch()">
         ← Back to Discovery
       </button>`;
 
@@ -3362,7 +3435,7 @@ function _renderMatchButtons(movie){
     // Active swipe session
     btns.innerHTML = `
       <button class="btn btn-primary btn-full"
-        onclick="hideMatch();backFromMatches()">Keep Swiping →</button>
+        onclick="backToSwiping()">Keep Swiping →</button>
       <button class="btn btn-secondary btn-full"
         onclick="hideMatch();go('s-matches')">View All Matches</button>`;
 
@@ -3377,22 +3450,15 @@ function _renderMatchButtons(movie){
         onclick="hideMatch()">← Back to Results</button>`;
 
   } else {
-    // Browsing history / matches list — all modes return to session history
+    // Browsing history, matches or an actor: closing the card returns to them
     btns.innerHTML = `
       <button class="btn btn-primary btn-full"
         onclick="startGenreSession('${safeGenre}','${contentType}')">
         Swipe more ${genre} ${type} →
       </button>
       <button class="btn btn-secondary btn-full"
-        onclick="hideMatch();go('s-history')">← Back to Selection</button>`;
+        onclick="hideMatch()">← Back to Selection</button>`;
   }
-}
-
-function backToDiscover(){
-  // Go back to the genre catalog the user came from
-  const genre = window._popupGenre;
-  if(genre) openDiscoverGenre(genre);
-  else go('s-discover');
 }
 
 function hideMatch(){
@@ -3405,6 +3471,7 @@ function hideMatch(){
   const inner=document.getElementById('match-card-inner');
   if(inner) inner.style.transform='';
   window._popupSource = null; // reset source for next popup
+  _currentMatch=null;
 }
 
 function toggleMatchFlip(){
@@ -3777,7 +3844,9 @@ async function loadMatchRating(title){
 // ═══════════════════════════════════════════════════════════════════════════
 // 17. PERSON BROWSE
 // ═══════════════════════════════════════════════════════════════════════════
-function openPerson(name,type){
+function openPerson(name,type){ go('s-person',()=>showPerson(name,type)); }
+
+function showPerson(name,type){
   _personName=name;
   const content=getActiveContent();
   _personTitles=content.filter(m=>type==='director'
@@ -3790,16 +3859,13 @@ function openPerson(name,type){
   const grid=document.getElementById('person-grid'); grid.innerHTML='';
   if(!_personTitles.length) grid.innerHTML='<div class="text-muted text-sm" style="grid-column:1/-1;text-align:center;padding:20px">No titles found</div>';
   _personTitles.forEach(movie=>grid.appendChild(titleTile(movie,()=>showMatchPopup(titleKey(movie)))));
-  hideMatch(); go('s-person');
 }
-
-function closePerson(){ go(S.screen==='s-person'&&document.getElementById('match-popup').classList.contains('hidden')?'s-home':'s-swipe'); }
 
 function swipeWithPerson(){
   if(isGuest()){ toast('Only the host can change filters'); return; }
   if(!_personTitles.length) return;
   Object.assign(S.filters,{person:_personName,minRating:0,genres:[...new Set(_personTitles.map(m=>m[2]))]}); // the button promised all of them
-  hideMatch(); go('s-filters'); toast(`Filtered to ${_personName}'s titles`);
+  go('s-filters'); toast(`Filtered to ${_personName}'s titles`);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -3850,10 +3916,8 @@ function openRecommendations(title){
   const movie=findTitle(title);
   if(!movie){ toast('Title not found'); return; }
   const similar=getSimilarTitles(movie,30);
-  document.getElementById('rec-title').textContent='More Like This';
-  document.getElementById('rec-subtitle').textContent=`Because you matched "${movie[0]}" — ${similar.length} similar titles`;
-  _renderRecGrid(similar, 's-recommendations');
-  hideMatch(); go('s-recommendations');
+  const about=`Because you matched "${movie[0]}" — ${similar.length} similar titles`;
+  go('s-recommendations',()=>showTitles('More Like This',about,similar,'s-recommendations'));
 }
 
 async function startGenreSession(genre, contentType){
@@ -3890,25 +3954,13 @@ function openDiscover(){
 function openDiscoverGenre(genre){
   const content=getActiveContent(), swiped=new Set(Object.keys(S.mySwipes||{}));
   const titles=content.filter(m=>m[2]===genre&&!swiped.has(titleKey(m))).sort((a,b)=>fairScore(b)-fairScore(a)).slice(0,30);
-  document.getElementById('rec-title').textContent=genre;
-  document.getElementById('rec-subtitle').textContent=`Top rated ${S.contentType==='tv'?'TV shows':'movies'} in ${genre} you haven't seen`;
-  _renderRecGrid(titles, 's-discover-genre'); go('s-recommendations');
+  const about=`Top rated ${S.contentType==='tv'?'TV shows':'movies'} in ${genre} you haven't seen`;
+  go('s-recommendations',()=>showTitles(genre,about,titles,'s-discover-genre'));
 }
 
-function _renderRecGrid(titles, source, isRestore){
-  window._recSource     = source || null;
-  window._recPrevScreen = S.screen || 's-home';
-  // Save a snapshot of this grid so goBack() can restore it exactly.
-  // Skipped when we're restoring (to avoid re-pushing what we just popped).
-  if(!isRestore){
-    S.recStack.push({
-      title:    document.getElementById('rec-title').textContent,
-      subtitle: document.getElementById('rec-subtitle').textContent,
-      titles:   titles.slice(),
-      source:   source || null
-    });
-    if(S.recStack.length > 10) S.recStack.shift();
-  }
+function showTitles(title,about,titles,source){
+  document.getElementById('rec-title').textContent=title;
+  document.getElementById('rec-subtitle').textContent=about;
   const grid=document.getElementById('rec-grid'); grid.innerHTML='';
   if(!titles.length){
     grid.innerHTML='<div class="text-muted text-sm" style="grid-column:1/-1;text-align:center;padding:20px">No titles found</div>';
@@ -3916,8 +3968,7 @@ function _renderRecGrid(titles, source, isRestore){
   }
   titles.forEach(movie=>{
     grid.appendChild(titleTile(movie,()=>{
-      window._popupSource = source || 's-recommendations';
-      window._popupGenre  = movie[2];
+      window._popupSource=source;
       showMatchPopup(titleKey(movie));
     }));
   });

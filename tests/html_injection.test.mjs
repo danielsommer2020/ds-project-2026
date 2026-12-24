@@ -105,7 +105,7 @@ for (const payload of [TAG, SCRIPT_BREAKOUT, `\\${SCRIPT_BREAKOUT}`]) {
     app.run('S.queue = [0]; renderSwipe()');
     app.run('S.matches = [MOVIES[0][0]]; renderMatchesList()');
     app.run("openHistory('x', { matches: [MOVIES[0][0]] })");
-    app.run("_renderRecGrid(MOVIES, 's-recommendations')");
+    app.run("showTitles('Drama', '', MOVIES, 's-recommendations')");
     app.run("setPerson('mann')");
     assertSafe(app.html(), 'Mann');
     app.run("setPerson('pacino')");

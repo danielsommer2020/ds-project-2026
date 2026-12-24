@@ -119,7 +119,7 @@ test('changed filters deal a new deck without titles already swiped', async () =
 test('Keep Swiping drops filter changes that were not applied', () => {
   const app = hostMidSession();
   const before = app.card();
-  app.run("S.filters.genres = ['Drama']; keepSwiping()");
+  app.run("S.filters.genres = ['Drama']; go('s-swipe')");
   assert.deepEqual(app.json('S.filters.genres'), []);
   assert.equal(app.card(), before);
 });

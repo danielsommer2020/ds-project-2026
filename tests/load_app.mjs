@@ -25,7 +25,7 @@ function fakeElement() {
 }
 
 // Runs the app's real script against a stand-in page and records the HTML it writes.
-export function loadApp({ database = {}, movies = [], shows = [] } = {}) {
+export function loadApp({ database = {}, movies = [], shows = [], globals = {} } = {}) {
   const byId = new Map();
   const created = [];
   const app = vm.createContext({
@@ -33,6 +33,7 @@ export function loadApp({ database = {}, movies = [], shows = [] } = {}) {
     URL,
     URLSearchParams,
     location: { href: 'https://moviematch.example/', search: '', pathname: '/' },
+    history: { state: null, pushState() {}, replaceState() {}, go() {} },
     navigator: { userAgent: '' },
     clearTimeout() {},
     setTimeout() {},
@@ -56,6 +57,7 @@ export function loadApp({ database = {}, movies = [], shows = [] } = {}) {
       set: async () => {},
       update: async () => {},
     },
+    ...globals,
   });
   app.window = app;
   vm.runInContext(appCode, app);

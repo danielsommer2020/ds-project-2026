@@ -13,7 +13,7 @@ function openApp({ search = '', userAgent = '', database = { '/sessions/2275': s
   app.run('(page) => { Object.assign(globalThis, page); }')({
     location: { href: `https://moviematch.example/${search}`, search, pathname: '/' },
     navigator: { userAgent },
-    history: { replaceState: (_state, _title, url) => app.run('(url) => { address = url; }')(url) },
+    history: { state: null, pushState() {}, go() {}, replaceState: (_state, _title, url) => app.run('(url) => { address = url; }')(url) },
   });
   app.run(`
     var address = '', messages = [], writes = {};
