@@ -21,7 +21,6 @@ Then:    python3 fetch_streaming.py
 import asyncio, aiohttp, json, time, sys, os, unicodedata
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
-from difflib import SequenceMatcher
 
 API_KEY    = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE       = 'https://api.themoviedb.org/3'
@@ -115,30 +114,6 @@ class Known:
 def released(item):
     return item.get('release_date') or item.get('first_air_date') or ''
 
-def best_match(results, title, year, poster):
-    """The TMDB search result that is this title, or None.
-
-    Search puts the most popular loose match first: "Society" finds Dead Poets Society.
-    """
-    def names(r):
-        return [normalize_title(r.get(field)) for field in
-                ('title', 'original_title', 'name', 'original_name')]
-    def years_off(r):
-        return abs(int(released(r)[:4] or 0) - year)
-    def likeness(r):
-        return max(SequenceMatcher(None, normalize_title(title), n).ratio() for n in names(r))
-
-    def has_poster(r):
-        return bool(r.get('poster_path')) and poster.endswith(r['poster_path'])
-
-    same_name = [r for r in results if normalize_title(title) in names(r) and years_off(r) <= 2]
-    if same_name:
-        return min(same_name, key=lambda r: (years_off(r), not has_poster(r), -r.get('vote_count', 0)))
-    same_poster = [r for r in results if has_poster(r) and years_off(r) <= 1]
-    if same_poster: return same_poster[0]
-    similar = [r for r in results if years_off(r) <= 1 and likeness(r) >= 0.6]
-    return max(similar, key=likeness, default=None)
-
 def take_new(items, known, limit=None):
     """The items not in the database yet, up to the limit. Marks them as known."""
     new = []
@@ -210,9 +185,18 @@ async def wanted_shows(session, known):
         **between('tv', *CLASSIC_YEARS), 'vote_count.gte': CLASSIC_SHOW_VOTES})
 
 # ── Database entries ───────────────────────────────────────────────────────
+def refresh_images(details, poster, trailer):
+    """TMDB's current poster, and the saved trailer if it is one of this title's videos."""
+    videos = [v for v in details.get('videos', {}).get('results', []) if v.get('site') == 'YouTube']
+    if trailer not in [v['key'] for v in videos]:
+        trailer = next((v['key'] for v in videos if v.get('type') == 'Trailer'), '')
+    if details.get('poster_path'):
+        poster = f"https://image.tmdb.org/t/p/w500{details['poster_path']}"
+    return poster, trailer
+
 def shared_fields(details, genre_map):
     people = details.get('credits', {})
-    videos = details.get('videos', {}).get('results', [])
+    poster, trailer = refresh_images(details, '', '')
     return {
         'title':  (details.get('title') or details['name']).strip(),
         'year':   int(released(details)[:4]),
@@ -220,9 +204,8 @@ def shared_fields(details, genre_map):
         'rating': round(float(details.get('vote_average', 0)), 1),
         'cast':   ', '.join(c['name'] for c in people.get('cast', [])[:5]),
         'plot':   (details.get('overview') or '').strip()[:220],
-        'poster': f"https://image.tmdb.org/t/p/w500{details['poster_path']}",
-        'trailer': next((v.get('key', '') for v in videos
-                         if v.get('type') == 'Trailer' and v.get('site') == 'YouTube'), ''),
+        'poster': poster,
+        'trailer': trailer,
     }
 
 def movie_entry(details):

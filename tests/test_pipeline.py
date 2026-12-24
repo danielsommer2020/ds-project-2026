@@ -139,7 +139,7 @@ def fake_tmdb(monkeypatch, module, answers):
     return asked
 
 
-def test_streaming_refresh_stores_the_id_and_files_westerns(monkeypatch):
+def test_streaming_refresh_updates_the_film_and_files_westerns(monkeypatch):
     details = tmdb_page('True Grit', 7)
     details['watch/providers'] = {'results': {'AU': {'flatrate': [{'provider_id': 8}]}}}
     details['release_dates'] = {
@@ -148,70 +148,30 @@ def test_streaming_refresh_stores_the_id_and_files_westerns(monkeypatch):
     fake_tmdb(
         monkeypatch,
         fetch_streaming,
-        {
-            '/search/movie': {'results': [tmdb_page('True Grit', 7)]},
-            '/movie/7': details,
-        },
+        {'/movie/7': details},
     )
-    film = movie('True Grit', 1969, genre='Action')
+    film = movie('True Grit', 1969, genre='Action', tmdb_id=7)
     assert asyncio.run(fetch_streaming.process_movie(None, film, asyncio.Semaphore()))
-    assert (film['tmdb_id'], film['genre']) == (7, 'Western')
+    assert film['genre'] == 'Western'
+    assert film['poster'].endswith('/p.jpg')
     assert (film['streaming'], film['ratings']) == ({'AU': [8]}, {'AU': 'PG'})
 
 
-@pytest.mark.parametrize(
-    ('title', 'year', 'expected'),
-    [
-        ('Society', 1989, 2),
-        ('The Ring', 2002, 4),
-        ('Twelve Monkeys', 1995, 5),
-        ('The Evil Dead', 1983, 6),
-        ('Good Boy', 2026, 8),
-        ('Nothing Like It', 1989, None),
-    ],
-)
-def test_best_match_is_the_title_itself_not_the_most_popular_result(
-    title, year, expected
-):
-    def found(name, tmdb_id, day, votes):
-        return tmdb_page(
-            name, tmdb_id, release_date=day, vote_count=votes, poster_path='/x'
-        )
-
-    results = [
-        found('Dead Poets Society', 1, '1989-06-02', 9000),
-        found('Society', 2, '1989-10-01', 500),
-        found(
-            'The Lord of the Rings: The Fellowship of the Ring', 3, '2001-12-18', 9000
-        ),
-        found('The Ring', 4, '2002-10-18', 5000),
-        found('12 Monkeys', 5, '1995-12-29', 7000),
-        found('The Evil Dead', 6, '1981-10-15', 3000),
-        found('Good Boy', 7, '2025-10-03', 900),
-        found('Good Boy', 8, '2026-02-27', 50),
-    ]
-    match = fetch_new_titles.best_match(results, title, year, poster='')
-    assert (match and match['id']) == expected
-
-
-def test_best_match_uses_the_poster_only_when_names_do_not_settle_it():
-    twins = [
-        tmdb_page('Home', 1, poster_path='/a.jpg'),
-        tmdb_page('Home', 2, poster_path='/b.jpg'),
-        tmdb_page('Home Alone', 3, poster_path='/c.jpg'),
-        tmdb_page('Nine to Five', 4, poster_path='/d.jpg'),
-    ]
-    found = [
-        fetch_new_titles.best_match(
-            twins, title, 1969, f'https://image.tmdb.org/t/p/w500{poster}'
-        )
-        for title, poster in [
-            ('Home', '/b.jpg'),
-            ('Home', '/c.jpg'),
-            ('9 to 5', '/d.jpg'),
-        ]
-    ]
-    assert [match['id'] for match in found] == [2, 1, 4]
+def test_refresh_images_drops_a_poster_and_trailer_from_another_film():
+    details = {
+        'poster_path': '/wild.jpg',
+        'videos': {
+            'results': [
+                {'site': 'YouTube', 'type': 'Clip', 'key': 'clip'},
+                {'site': 'YouTube', 'type': 'Trailer', 'key': 'trailer'},
+            ]
+        },
+    }
+    poster = 'https://image.tmdb.org/t/p/w500/wild.jpg'
+    refresh = fetch_new_titles.refresh_images
+    assert refresh(details, '/into-the-wild.jpg', 'other') == (poster, 'trailer')
+    assert refresh(details, poster, 'clip') == (poster, 'clip')
+    assert refresh({}, poster, 'other') == (poster, '')
 
 
 def test_a_failed_request_keeps_the_streaming_data_already_saved(monkeypatch):

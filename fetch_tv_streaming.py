@@ -3,7 +3,7 @@
 MovieMatch — Streaming, Ratings + Creators Fetcher (TV Shows)
 --------------------------------------------------------------------
 Fetches streaming availability, age ratings (AU/US/GB) and creators for every TV show.
-Also stores each show's TMDB id, and files westerns under Western.
+Also refreshes posters and trailers, and files westerns under Western.
 
 Usage:
     python3 fetch_tv_streaming.py
@@ -13,7 +13,7 @@ import asyncio, aiohttp, json, time, sys, os
 from pathlib import Path
 from datetime import datetime, timezone
 
-from fetch_new_titles import TV_GENRE_MAP, best_match, map_genre
+from fetch_new_titles import TV_GENRE_MAP, map_genre, refresh_images
 
 API_KEY        = os.environ.get('TMDB_API_KEY', '12fcc24f6de2c9f3ddeec1aad8ba2146')
 BASE           = 'https://api.themoviedb.org/3'
@@ -40,31 +40,17 @@ async def fetch(session, url, params, retries=4):
             await asyncio.sleep(1)
     return {}
 
-async def find_tmdb_id(session, show):
-    title, year, poster = show[0], show[1], show[7]
-    results = []
-    for params in ({'query': title, 'first_air_date_year': year}, {'query': title}):
-        results += (await fetch(session, f'{BASE}/search/tv', params)).get('results', [])
-    match = best_match(results, title, year, poster)
-    return match['id'] if match else None
-
 async def process_show(session, show, semaphore):
     async with semaphore:
-        # Index layout: 4 creator, 10 streaming, 13 age ratings, 14 TMDB id
-        tmdb_id = show[14] or await find_tmdb_id(session, show)
-        show[14] = tmdb_id
-        if not tmdb_id:
-            show[10] = {}
-            show[13] = {}
-            return False
-
-        details = await fetch(session, f'{BASE}/tv/{tmdb_id}',
-                              {'append_to_response': 'watch/providers,content_ratings'})
+        # Index layout: 4 creator, 7 poster, 9 trailer, 10 streaming, 13 age ratings, 14 TMDB id
+        details = await fetch(session, f'{BASE}/tv/{show[14]}',
+                              {'append_to_response': 'watch/providers,content_ratings,videos'})
         if not details: return False  # keep last week's data and try again next week
 
         show[4] = next((c['name'] for c in details.get('created_by', [])), '')
         if map_genre([g['id'] for g in details.get('genres', [])], TV_GENRE_MAP) == 'Western':
             show[2] = 'Western'
+        show[7], show[9] = refresh_images(details, show[7], show[9])
 
         # Streaming
         res = details['watch/providers'].get('results', {})
