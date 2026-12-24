@@ -2126,7 +2126,7 @@ function handleSync(data){
     });
     if(newMatches.length){
       recordMatches(newMatches);
-      toast(newMatches.length===1?`🎉 New match: ${newMatches[0]}`:`🎉 ${newMatches.length} new matches`,3000);
+      if(S.screen!=='s-filters') toast(newMatches.length===1?`🎉 New match: ${newMatches[0]}`:`🎉 ${newMatches.length} new matches`,3000);
     }
     updateMatchCount();
     if(S.screen==='s-swipe'){

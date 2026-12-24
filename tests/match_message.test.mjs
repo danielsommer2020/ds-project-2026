@@ -48,6 +48,14 @@ test('couples: the other person gets a short message and the match still saves',
   assert.ok(phone.app.run('saved').includes('Heat'));
 });
 
+test('no match message covers the filters screen, but the match still saves', () => {
+  const phone = joinSession('couples', ['kate']);
+  phone.swipe('right');
+  phone.app.run("S.screen = 's-filters'");
+  phone.sync({ kate: ['Heat'] });
+  assert.deepEqual(phone.seen(), { popups: [], messages: [], matches: ['Heat'] });
+});
+
 test('several matches arriving together share one message', () => {
   const phone = joinSession('couples', ['kate']);
   phone.swipe('right');
