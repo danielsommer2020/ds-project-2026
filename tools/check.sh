@@ -13,7 +13,7 @@ ruff check --config tools/pyproject.toml .
 ruff format --check --config tools/pyproject.toml tests
 mypy --config-file tools/pyproject.toml ./*.py tests
 pytest -c tools/pyproject.toml --rootdir . tests
-node --test tests/html_injection.test.mjs
+node --test tests/*.test.mjs
 tools/node_modules/.bin/eslint -c tools/eslint.config.mjs \
   --suppressions-location tools/eslint-suppressions.json index.html
 pip-audit -r tools/requirements.txt

@@ -1,68 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import vm from 'node:vm';
+
+import { loadApp } from './load_app.mjs';
 
 const TAG = '"><img src=x onerror=attack()>';
 const SCRIPT_BREAKOUT = "');attack();('";
-
-const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const appCode = page.match(/<script>([\s\S]*?)<\/script>/)[1];
-
-function fakeElement() {
-  return {
-    innerHTML: '',
-    textContent: '',
-    value: '',
-    style: {},
-    dataset: {},
-    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
-    addEventListener() {},
-    appendChild() {},
-    setAttribute() {},
-    querySelector: () => null,
-    querySelectorAll: () => [],
-    getContext: () => ({ clearRect() {} }),
-  };
-}
-
-// Runs the app's real script against a stand-in page and records the HTML it writes.
-function loadApp({ database = {}, movies = [] } = {}) {
-  const byId = new Map();
-  const created = [];
-  const app = vm.createContext({
-    addEventListener() {},
-    clearTimeout() {},
-    setTimeout() {},
-    fetch: () => new Promise(() => {}),
-    document: {
-      addEventListener() {},
-      createElement() {
-        created.push(fakeElement());
-        return created.at(-1);
-      },
-      getElementById(id) {
-        if (!byId.has(id)) byId.set(id, fakeElement());
-        return byId.get(id);
-      },
-      querySelector: () => null,
-      querySelectorAll: () => [],
-    },
-    _fbDb: {
-      get: async (path) => structuredClone(database[path] ?? null),
-      set: async () => {},
-      update: async () => {},
-    },
-  });
-  app.window = app;
-  vm.runInContext(appCode, app);
-  app.testMovies = movies;
-  vm.runInContext("MOVIES.push(...testMovies); AUTH = { uid: 'me', email: 'me@example.com' }", app);
-  return {
-    run: (code) => vm.runInContext(code, app),
-    html: () => [...byId.values(), ...created].map((element) => element.innerHTML).join('\n'),
-  };
-}
 
 function movie(fields = {}) {
   const row = ['Heat', 1995, 'Thriller', 8.3, 'Michael Mann', 'Al Pacino', 'A heist.', '', 170, '', {}, {}];

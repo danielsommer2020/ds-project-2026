@@ -1809,6 +1809,8 @@ function genCode(){ return Math.floor(1000+Math.random()*9000).toString(); }
 
 function resetSession(){
   S.filters.parentalControl = false; // reset on new session
+  // Drop genres this content type lacks: they have no chip, so they would hide every title
+  S.filters.genres = S.filters.genres.filter(g=>getGenres().includes(g));
   S.soloMode     = false;            // reset solo mode flag
   S.soloKey      = '';               // reset solo session key
   // Only reset swiping state — preserve session identity (code/role/mode/contentType)
