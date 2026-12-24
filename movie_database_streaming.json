@@ -191563,5 +191563,3248 @@
       "US": "PG-13"
     },
     "streaming_updated": 1798102064.9079514
+  },
+  {
+    "title": "Citizen Kane",
+    "year": 1941,
+    "genre": "Thriller",
+    "rating": 8.0,
+    "cast": "Orson Welles, Joseph Cotten, Dorothy Comingore, Ray Collins, George Coulouris",
+    "plot": "Newspaper magnate Charles Foster Kane is taken from his mother as a boy and made the ward of a rich industrialist. As a result, every well-meaning, tyrannical or self-destructive move he makes for the rest of his life ap",
+    "poster": "https://image.tmdb.org/t/p/w500/sav0jxhqiH0bPr2vZFU0Kjt2nZL.jpg",
+    "trailer": "fAcLNMkzfTE",
+    "tmdb_id": 15,
+    "director": "Orson Welles",
+    "runtime": 119,
+    "streaming": {
+      "GB": [
+        38,
+        224,
+        287,
+        2041
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.5574522
+  },
+  {
+    "title": "Metropolis",
+    "year": 1927,
+    "genre": "Sci-Fi",
+    "rating": 8.1,
+    "cast": "Gustav Fröhlich, Brigitte Helm, Alfred Abel, Rudolf Klein-Rogge, Theodor Loos",
+    "plot": "In a futuristic city sharply divided between the rich and the poor, the son of the city's mastermind meets a prophet who predicts the coming of a savior to mediate their differences.",
+    "poster": "https://image.tmdb.org/t/p/w500/kr9wXRN23zLuWJIelahas1mtnYj.jpg",
+    "trailer": "ZAvzaOxDt2c",
+    "tmdb_id": 19,
+    "director": "Fritz Lang",
+    "runtime": 148,
+    "streaming": {
+      "AU": [
+        448,
+        2623,
+        2736
+      ],
+      "US": [
+        257,
+        2736,
+        202,
+        331,
+        2411,
+        2135,
+        2623
+      ],
+      "GB": [
+        9,
+        287,
+        2041,
+        2100,
+        2623,
+        2736
+      ],
+      "NZ": [
+        448,
+        2623
+      ],
+      "CA": [
+        331,
+        2623,
+        2135,
+        2736,
+        2416
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.5738902
+  },
+  {
+    "title": "All Quiet on the Western Front",
+    "year": 1930,
+    "genre": "Action",
+    "rating": 7.8,
+    "cast": "Louis Wolheim, Lew Ayres, John Wray, Arnold Lucy, Ben Alexander",
+    "plot": "When a group of idealistic young men join the German Army during the Great War, they are assigned to the Western Front, where their patriotism is destroyed by the harsh realities of combat.",
+    "poster": "https://image.tmdb.org/t/p/w500/1wZUB08igw8iLUgF1r4T6aJD65b.jpg",
+    "trailer": "Qeh3DlBEjAc",
+    "tmdb_id": 143,
+    "director": "Lewis Milestone",
+    "runtime": 133,
+    "streaming": {
+      "AU": [
+        119,
+        385,
+        134,
+        2785,
+        2100,
+        2804
+      ],
+      "US": [
+        257,
+        2785
+      ],
+      "GB": [
+        9,
+        2785,
+        2100
+      ],
+      "NZ": [
+        2785
+      ],
+      "CA": [
+        119,
+        2785,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.5724635
+  },
+  {
+    "title": "Rebecca",
+    "year": 1940,
+    "genre": "Thriller",
+    "rating": 7.9,
+    "cast": "Laurence Olivier, Joan Fontaine, George Sanders, Judith Anderson, Gladys Cooper",
+    "plot": "Story of a young woman who marries a fascinating widower only to find out that she must live in the shadow of his former wife, Rebecca, who died mysteriously several years earlier. The young wife must come to grips with ",
+    "poster": "https://image.tmdb.org/t/p/w500/1qz3qUOHnVy7dL7M7G8jSErxE4b.jpg",
+    "trailer": "cJok8CPtHRw",
+    "tmdb_id": 223,
+    "director": "Alfred Hitchcock",
+    "runtime": 130,
+    "streaming": {
+      "AU": [
+        2785,
+        2736
+      ],
+      "US": [
+        2785,
+        2736
+      ],
+      "GB": [
+        2785,
+        2736
+      ],
+      "NZ": [
+        2785
+      ],
+      "CA": [
+        2785,
+        2736
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.5733774
+  },
+  {
+    "title": "King Kong",
+    "year": 1933,
+    "genre": "Adventure",
+    "rating": 7.6,
+    "cast": "Robert Armstrong, Fay Wray, Bruce Cabot, Frank Reicher, Victor Wong",
+    "plot": "Adventurous filmmaker Carl Denham sets out to produce a motion picture unlike anything the world has seen before. Alongside his leading lady Ann Darrow and his first mate Jack Driscoll, they arrive on an island and disco",
+    "poster": "https://image.tmdb.org/t/p/w500/lHlnxKL5GbgRibyRFI7n1Ey850i.jpg",
+    "trailer": "I8P7RzqOU_M",
+    "tmdb_id": 244,
+    "director": "Merian C. Cooper",
+    "runtime": 100,
+    "streaming": {
+      "GB": [
+        9,
+        38,
+        2100
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "PG"
+    },
+    "streaming_updated": 1798104011.5552466
+  },
+  {
+    "title": "Casablanca",
+    "year": 1943,
+    "genre": "Drama",
+    "rating": 8.1,
+    "cast": "Humphrey Bogart, Ingrid Bergman, Paul Henreid, Claude Rains, Conrad Veidt",
+    "plot": "In Casablanca, Morocco in December 1941, a cynical American expatriate meets a former lover, with unforeseen complications.",
+    "poster": "https://image.tmdb.org/t/p/w500/lGCEKlJo2CnWydQj7aamY7s1S7Q.jpg",
+    "trailer": "MF7JH_54d8c",
+    "tmdb_id": 289,
+    "director": "Michael Curtiz",
+    "runtime": 102,
+    "streaming": {
+      "AU": [
+        1899,
+        1825
+      ],
+      "US": [
+        1825,
+        1899
+      ],
+      "GB": [
+        1825,
+        1899
+      ],
+      "NZ": [
+        1825,
+        1899
+      ],
+      "CA": [
+        230,
+        1794,
+        2604
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104011.552777
+  },
+  {
+    "title": "Rome, Open City",
+    "year": 1945,
+    "genre": "Action",
+    "rating": 8.0,
+    "cast": "Aldo Fabrizi, Marcello Pagliero, Harry Feist, Anna Magnani, Maria Michi",
+    "plot": "During the Nazi occupation of 1944 Rome, Resistance leader Giorgio Manfredi is pursued by the Nazis as he seeks refuge and a means of escape.",
+    "poster": "https://image.tmdb.org/t/p/w500/ijGV4v8JxgbNzgEhqKdzHdaZn8a.jpg",
+    "trailer": "5uzXxXnGfVs",
+    "tmdb_id": 307,
+    "director": "Roberto Rossellini",
+    "runtime": 104,
+    "streaming": {
+      "AU": [
+        2170,
+        2623
+      ],
+      "US": [
+        1825,
+        258,
+        2308,
+        1899,
+        2623
+      ],
+      "GB": [
+        224,
+        287,
+        2041,
+        2623
+      ],
+      "NZ": [
+        2170,
+        2623
+      ],
+      "CA": [
+        258,
+        2623
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104011.5547128
+  },
+  {
+    "title": "The Grapes of Wrath",
+    "year": 1940,
+    "genre": "Drama",
+    "rating": 7.8,
+    "cast": "Henry Fonda, Jane Darwell, John Carradine, Charley Grapewin, Dorris Bowdon",
+    "plot": "Tom Joad returns to his home after a jail sentence to find his family kicked out of their farm due to foreclosure. He catches up with them on his Uncle’s farm, and joins them the next day as they head for California and ",
+    "poster": "https://image.tmdb.org/t/p/w500/eUcxMVBIA0Jg8l1RGUqycrc3eIQ.jpg",
+    "trailer": "e8C_eK2ra3s",
+    "tmdb_id": 596,
+    "director": "John Ford",
+    "runtime": 129,
+    "streaming": {},
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.5594513
+  },
+  {
+    "title": "The Wizard of Oz",
+    "year": 1939,
+    "genre": "Family",
+    "rating": 7.6,
+    "cast": "Judy Garland, Frank Morgan, Ray Bolger, Bert Lahr, Jack Haley",
+    "plot": "Young Dorothy finds herself in a magical world where she makes friends with a lion, a scarecrow and a tin man as they make their way along the yellow brick road to talk with the Wizard and ask for the things they miss mo",
+    "poster": "https://image.tmdb.org/t/p/w500/uCC3j4pV9eOZwzDUWp2ilbcTf1f.jpg",
+    "trailer": "b_A2twyZevo",
+    "tmdb_id": 630,
+    "director": "Victor Fleming",
+    "runtime": 102,
+    "streaming": {
+      "AU": [
+        21,
+        1899,
+        1825
+      ],
+      "US": [
+        257,
+        1825,
+        1899
+      ],
+      "GB": [
+        1825,
+        29,
+        591,
+        1899
+      ],
+      "NZ": [
+        1825,
+        1899
+      ],
+      "CA": [
+        230,
+        1794,
+        2604
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104011.5588744
+  },
+  {
+    "title": "Sunrise: A Song of Two Humans",
+    "year": 1927,
+    "genre": "Drama",
+    "rating": 7.8,
+    "cast": "George O'Brien, Janet Gaynor, Margaret Livingston, Bodil Rosing, J. Farrell MacDonald",
+    "plot": "A married farmer falls under the spell of a slatternly woman from the city, who tries to convince him to drown his wife.",
+    "poster": "https://image.tmdb.org/t/p/w500/5V9jDm4u2QemGHbqjUyP5HmFmzf.jpg",
+    "trailer": "PCgbFay53BA",
+    "tmdb_id": 631,
+    "director": "F. W. Murnau",
+    "runtime": 94,
+    "streaming": {
+      "AU": [
+        2785
+      ],
+      "US": [
+        2785
+      ],
+      "GB": [
+        2785,
+        224,
+        287,
+        2041
+      ],
+      "NZ": [
+        2785
+      ],
+      "CA": [
+        2785
+      ]
+    },
+    "ratings": {
+      "GB": "U"
+    },
+    "streaming_updated": 1798104011.5742729
+  },
+  {
+    "title": "Battleship Potemkin",
+    "year": 1925,
+    "genre": "Action",
+    "rating": 7.6,
+    "cast": "Aleksandr Antonov, Vladimir Barsky, Grigori Aleksandrov, Ivan Bobrov, Mikhail Gomorov",
+    "plot": "In the midst of the Russian Revolution of 1905, the crew of the battleship Potemkin revolt against the brutal, tyrannical regime of the vessel's officers. The resulting street demonstration in Odessa brings on a police m",
+    "poster": "https://image.tmdb.org/t/p/w500/hZmsRLsCnE9Zshf1YJONUpCOhds.jpg",
+    "trailer": "VC66LgoOlCs",
+    "tmdb_id": 643,
+    "director": "Sergei Eisenstein",
+    "runtime": 75,
+    "streaming": {
+      "AU": [
+        2785,
+        448,
+        2736
+      ],
+      "US": [
+        1825,
+        2785,
+        2736,
+        2528,
+        258,
+        331,
+        1793,
+        1899,
+        2135
+      ],
+      "GB": [
+        2785,
+        224,
+        287,
+        1793,
+        2041,
+        2736
+      ],
+      "NZ": [
+        2785,
+        448
+      ],
+      "CA": [
+        2785,
+        258,
+        331,
+        2135,
+        2736,
+        2416
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.6321511
+  },
+  {
+    "title": "Grand Illusion",
+    "year": 1937,
+    "genre": "Action",
+    "rating": 7.9,
+    "cast": "Jean Gabin, Dita Parlo, Pierre Fresnay, Erich von Stroheim, Julien Carette",
+    "plot": "A group of French soldiers, including the patrician Captain de Boeldieu and the working-class Lieutenant Maréchal, grapple with their own class differences after being captured and held in a World War I German prison cam",
+    "poster": "https://image.tmdb.org/t/p/w500/lWg41zE0FVixkNsFgxnlRyvDYv9.jpg",
+    "trailer": "vcO8rEjoG0c",
+    "tmdb_id": 777,
+    "director": "Jean Renoir",
+    "runtime": 114,
+    "streaming": {
+      "US": [
+        2308
+      ],
+      "GB": [
+        1747
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.6302404
+  },
+  {
+    "title": "The Passion of Joan of Arc",
+    "year": 1928,
+    "genre": "Drama",
+    "rating": 8.0,
+    "cast": "Maria Falconetti, Eugène Silvain, André Berley, Maurice Schutz, Antonin Artaud",
+    "plot": "A classic of the silent age, this film tells the story of the doomed but ultimately canonized 15th-century teenage warrior. On trial for claiming she'd spoken to God, Jeanne d'Arc is subjected to inhumane treatment and s",
+    "poster": "https://image.tmdb.org/t/p/w500/8OYGtQlO8k9PcOm49apV62eVJQo.jpg",
+    "trailer": "1mbsGj2WS1s",
+    "tmdb_id": 780,
+    "director": "Carl Theodor Dreyer",
+    "runtime": 81,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        1825,
+        258,
+        331,
+        1899,
+        2400
+      ],
+      "GB": [
+        9,
+        224,
+        287,
+        2041,
+        2100
+      ],
+      "CA": [
+        258,
+        331
+      ]
+    },
+    "ratings": {
+      "GB": "PG"
+    },
+    "streaming_updated": 1798104011.632931
+  },
+  {
+    "title": "M",
+    "year": 1931,
+    "genre": "Thriller",
+    "rating": 8.1,
+    "cast": "Peter Lorre, Ellen Widmann, Inge Landgut, Otto Wernicke, Theodor Loos",
+    "plot": "In this classic German thriller, Hans Beckert, a serial killer who preys on children, becomes the focus of a massive Berlin police manhunt. Beckert's heinous crimes are so repellant and disruptive to city life that he is",
+    "poster": "https://image.tmdb.org/t/p/w500/bTdZk3q2DWpBRnLiaaItKFWOVhI.jpg",
+    "trailer": "DdR07aN3uoc",
+    "tmdb_id": 832,
+    "director": "Fritz Lang",
+    "runtime": 110,
+    "streaming": {
+      "AU": [
+        119,
+        2785,
+        448,
+        2100
+      ],
+      "US": [
+        1825,
+        258,
+        1899,
+        2405
+      ],
+      "GB": [
+        287,
+        2041
+      ],
+      "NZ": [
+        119,
+        2785,
+        448
+      ],
+      "CA": [
+        119,
+        2785,
+        258,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG"
+    },
+    "streaming_updated": 1798104011.6356287
+  },
+  {
+    "title": "The Best Years of Our Lives",
+    "year": 1946,
+    "genre": "Action",
+    "rating": 7.7,
+    "cast": "Myrna Loy, Fredric March, Dana Andrews, Teresa Wright, Virginia Mayo",
+    "plot": "It's the hope that sustains the spirit of every GI: the dream of the day when he will finally return home. For three WWII veterans, the day has arrived. But for each man, the dream is about to become a nightmare.",
+    "poster": "https://image.tmdb.org/t/p/w500/gd5EoAU4MM57sW3vlWxJ0NMM8cV.jpg",
+    "trailer": "X9lufYAOxes",
+    "tmdb_id": 887,
+    "director": "William Wyler",
+    "runtime": 171,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        9,
+        2528,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.6364293
+  },
+  {
+    "title": "Meet Me in St. Louis",
+    "year": 1944,
+    "genre": "Drama",
+    "rating": 7.0,
+    "cast": "Judy Garland, Margaret O'Brien, Mary Astor, Lucille Bremer, Leon Ames",
+    "plot": "A year in the life of a turn-of-the-century middle class family, leading up to the opening of the 1904 St. Louis World's Fair.",
+    "poster": "https://image.tmdb.org/t/p/w500/ekVeUvG81pidsv2LMtWf5yYcNbq.jpg",
+    "trailer": "dLNa7mp0wWo",
+    "tmdb_id": 909,
+    "director": "Vincente Minnelli",
+    "runtime": 114,
+    "streaming": {
+      "US": [
+        257,
+        1825,
+        258,
+        1899
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104011.640949
+  },
+  {
+    "title": "The Gold Rush",
+    "year": 1925,
+    "genre": "Drama",
+    "rating": 8.0,
+    "cast": "Charlie Chaplin, Mack Swain, Tom Murray, Henry Bergman, Malcolm Waite",
+    "plot": "A gold prospector in Alaska struggles to survive the elements and win the heart of a dance hall girl.",
+    "poster": "https://image.tmdb.org/t/p/w500/eQRFo1qwRREYwj47Yoe1PisgOle.jpg",
+    "trailer": "DJwOpY84Oq4",
+    "tmdb_id": 962,
+    "director": "Charlie Chaplin",
+    "runtime": 95,
+    "streaming": {
+      "AU": [
+        119,
+        2100,
+        2623
+      ],
+      "US": [
+        9,
+        1825,
+        258,
+        268,
+        2411,
+        1899,
+        2100,
+        602,
+        2623
+      ],
+      "GB": [
+        9,
+        602,
+        2100,
+        2623
+      ],
+      "NZ": [
+        119,
+        2623
+      ],
+      "CA": [
+        119,
+        258,
+        2100,
+        2623
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.677268
+  },
+  {
+    "title": "The Maltese Falcon",
+    "year": 1941,
+    "genre": "Thriller",
+    "rating": 7.7,
+    "cast": "Humphrey Bogart, Mary Astor, Gladys George, Peter Lorre, Barton MacLane",
+    "plot": "A private detective takes on a case that involves him with three eccentric criminals, a beautiful liar, and their quest for a priceless statuette.",
+    "poster": "https://image.tmdb.org/t/p/w500/bf4o6Uzw5wqLjdKwRuiDrN1xyvl.jpg",
+    "trailer": "Yv-BPuqhW9U",
+    "tmdb_id": 963,
+    "director": "John Huston",
+    "runtime": 100,
+    "streaming": {
+      "AU": [
+        1899,
+        1825
+      ],
+      "NZ": [
+        1825,
+        1899
+      ],
+      "CA": [
+        182,
+        705
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104011.655104
+  },
+  {
+    "title": "The Philadelphia Story",
+    "year": 1940,
+    "genre": "Romance",
+    "rating": 7.5,
+    "cast": "Cary Grant, Katharine Hepburn, James Stewart, Ruth Hussey, John Howard",
+    "plot": "When a rich woman's ex-husband and a tabloid-type reporter turn up just before her planned remarriage, she begins to learn the truth about herself.",
+    "poster": "https://image.tmdb.org/t/p/w500/dKUubjvxO78XDts6VP1Ggcp4R9O.jpg",
+    "trailer": "EQ9tK-XHZrg",
+    "tmdb_id": 981,
+    "director": "George Cukor",
+    "runtime": 113,
+    "streaming": {
+      "AU": [
+        1899,
+        1825
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        1825,
+        1899
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.6545918
+  },
+  {
+    "title": "Double Indemnity",
+    "year": 1944,
+    "genre": "Thriller",
+    "rating": 8.1,
+    "cast": "Fred MacMurray, Barbara Stanwyck, Edward G. Robinson, Porter Hall, Jean Heather",
+    "plot": "An insurance representative is seduced by a dissatisfied housewife into a scheme of insurance fraud and murder that arouses the suspicion of his colleague, a claims investigator.",
+    "poster": "https://image.tmdb.org/t/p/w500/rVNYZZgfhwqVMMWlBmxOfWqnwCj.jpg",
+    "trailer": "9oxVkwB05rU",
+    "tmdb_id": 996,
+    "director": "Billy Wilder",
+    "runtime": 107,
+    "streaming": {
+      "AU": [
+        385,
+        134,
+        2804
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.667442
+  },
+  {
+    "title": "The Third Man",
+    "year": 1949,
+    "genre": "Thriller",
+    "rating": 7.9,
+    "cast": "Joseph Cotten, Alida Valli, Trevor Howard, Orson Welles, Paul Hörbiger",
+    "plot": "In postwar Vienna, Austria, Holly Martins, a writer of pulp Westerns, arrives penniless as a guest of his childhood chum Harry Lime, only to learn he has died. Martins develops a conspiracy theory after learning of a \"th",
+    "poster": "https://image.tmdb.org/t/p/w500/vqnFHTx1phgTAsLfxZoejSbMVHA.jpg",
+    "trailer": "Y7nwySBGqCo",
+    "tmdb_id": 1092,
+    "director": "Carol Reed",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        11,
+        201,
+        2623
+      ],
+      "US": [
+        368,
+        1957,
+        2358,
+        287,
+        2405,
+        2623
+      ],
+      "GB": [
+        642,
+        1747,
+        2623
+      ],
+      "NZ": [
+        11,
+        201,
+        2623
+      ],
+      "CA": [
+        119,
+        2100,
+        2623
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.7117136
+  },
+  {
+    "title": "Laura",
+    "year": 1944,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "cast": "Gene Tierney, Dana Andrews, Clifton Webb, Vincent Price, Judith Anderson",
+    "plot": "A police detective falls in love with the woman whose murder he's investigating.",
+    "poster": "https://image.tmdb.org/t/p/w500/utpUn9TdBIx6x2QX91YhYzFZxg1.jpg",
+    "trailer": "KgGtRJY516E",
+    "tmdb_id": 1939,
+    "director": "Otto Preminger",
+    "runtime": 88,
+    "streaming": {
+      "US": [
+        9,
+        2528,
+        258,
+        2100
+      ],
+      "CA": [
+        258,
+        182,
+        705
+      ]
+    },
+    "ratings": {
+      "GB": "U"
+    },
+    "streaming_updated": 1798104011.7073226
+  },
+  {
+    "title": "Children of Paradise",
+    "year": 1945,
+    "genre": "Drama",
+    "rating": 8.1,
+    "cast": "Arletty, Jean-Louis Barrault, Pierre Brasseur, Marcel Herrand, María Casares",
+    "plot": "In a chaotic 19th-century Paris teeming with aristocrats, thieves, psychics, and courtesans, theater mime Baptiste is in love with the mysterious actress Garance. But Garance, in turn, is loved by three other men: preten",
+    "poster": "https://image.tmdb.org/t/p/w500/yiy9stl1jjVhW44ypkWMFDT8Ix3.jpg",
+    "trailer": "GfqRRYDLKS8",
+    "tmdb_id": 2457,
+    "director": "Marcel Carné",
+    "runtime": 190,
+    "streaming": {
+      "US": [
+        258,
+        2405
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.7697434
+  },
+  {
+    "title": "It Happened One Night",
+    "year": 1934,
+    "genre": "Romance",
+    "rating": 7.8,
+    "cast": "Clark Gable, Claudette Colbert, Walter Connolly, Roscoe Karns, Jameson Thomas",
+    "plot": "A runaway heiress makes a deal with the rogue reporter trailing her but the mismatched pair end up stuck with each other when their bus leaves them behind.",
+    "poster": "https://image.tmdb.org/t/p/w500/wx4ptyx3vlPBVl5DzBA8KomcJww.jpg",
+    "trailer": "FUAxNS_31So",
+    "tmdb_id": 3078,
+    "director": "Frank Capra",
+    "runtime": 105,
+    "streaming": {
+      "US": [
+        2754
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.7189817
+  },
+  {
+    "title": "Top Hat",
+    "year": 1935,
+    "genre": "Romance",
+    "rating": 7.2,
+    "cast": "Fred Astaire, Ginger Rogers, Edward Everett Horton, Erik Rhodes, Eric Blore",
+    "plot": "Showman Jerry Travers is working for producer Horace Hardwick in London. Jerry demonstrates his new dance steps late one night in Horace's hotel room, much to the annoyance of sleeping Dale Tremont below. She goes upstai",
+    "poster": "https://image.tmdb.org/t/p/w500/qoPBiN6PBs2NsP7BNOJGCnmwruG.jpg",
+    "trailer": "FZUwE1n5zsE",
+    "tmdb_id": 3080,
+    "director": "Mark Sandrich",
+    "runtime": 99,
+    "streaming": {
+      "US": [
+        257
+      ],
+      "GB": [
+        38
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.711895
+  },
+  {
+    "title": "Mr. Smith Goes to Washington",
+    "year": 1939,
+    "genre": "Drama",
+    "rating": 7.8,
+    "cast": "James Stewart, Jean Arthur, Claude Rains, Edward Arnold, Guy Kibbee",
+    "plot": "After the death of a United States Senator, the idealistic Jefferson Smith is appointed as his replacement in Washington. The naive and earnest new senator soon finds himself battling political corruption.",
+    "poster": "https://image.tmdb.org/t/p/w500/70V8v7VBarYjEGkHBeLYICqtqLk.jpg",
+    "trailer": "bXoF7w6IWAc",
+    "tmdb_id": 3083,
+    "director": "Frank Capra",
+    "runtime": 130,
+    "streaming": {},
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.8439536
+  },
+  {
+    "title": "His Girl Friday",
+    "year": 1940,
+    "genre": "Thriller",
+    "rating": 7.4,
+    "cast": "Cary Grant, Rosalind Russell, Ralph Bellamy, Gene Lockhart, Porter Hall",
+    "plot": "Walter Burns is an irresistibly conniving newspaper publisher desperate to woo back his paper’s star reporter, who also happens to be his estranged wife. She’s threatening to quit and settle down with a new beau, but, as",
+    "poster": "https://image.tmdb.org/t/p/w500/lu86Y9zTPH3neCiUzLzHCEFHf7f.jpg",
+    "trailer": "FKghQCbQOwY",
+    "tmdb_id": 3085,
+    "director": "Howard Hawks",
+    "runtime": 92,
+    "streaming": {
+      "AU": [
+        119,
+        448,
+        2100
+      ],
+      "US": [
+        257,
+        583,
+        2383,
+        2528,
+        34,
+        278,
+        199,
+        2378,
+        2433,
+        2754
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        119,
+        448
+      ],
+      "CA": [
+        119,
+        230,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.9110017
+  },
+  {
+    "title": "The Lady Eve",
+    "year": 1941,
+    "genre": "Romance",
+    "rating": 7.3,
+    "cast": "Barbara Stanwyck, Henry Fonda, Charles Coburn, Eugene Pallette, William Demarest",
+    "plot": "It's no accident when wealthy Charles falls for Jean. Jean is a con artist with her sights set on Charles' fortune. Matters complicate when Jean starts falling for her mark. When Charles suspects Jean is a gold digger, h",
+    "poster": "https://image.tmdb.org/t/p/w500/lJYD3CMgKtv12hazSHc7xt3i2uq.jpg",
+    "trailer": "lj9ilqIyCUk",
+    "tmdb_id": 3086,
+    "director": "Preston Sturges",
+    "runtime": 97,
+    "streaming": {
+      "US": [
+        2528
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104011.7379246
+  },
+  {
+    "title": "The Treasure of the Sierra Madre",
+    "year": 1948,
+    "genre": "Western",
+    "rating": 8.0,
+    "cast": "Humphrey Bogart, Walter Huston, Tim Holt, Bruce Bennett, Barton MacLane",
+    "plot": "Two jobless Americans convince a prospector to travel to the mountains of Mexico with them in search of gold. But the hostile wilderness, local bandits, and greed all get in the way of their journey.",
+    "poster": "https://image.tmdb.org/t/p/w500/pWcst7zVbi8Z8W6GFrdNE7HHRxL.jpg",
+    "trailer": "1DwXNmorsa0",
+    "tmdb_id": 3090,
+    "director": "John Huston",
+    "runtime": 126,
+    "streaming": {},
+    "ratings": {
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.9794703
+  },
+  {
+    "title": "The Thin Man",
+    "year": 1934,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "cast": "William Powell, Myrna Loy, Maureen O'Sullivan, Nat Pendleton, Minna Gombell",
+    "plot": "Former detective Nick Charles has retired from police work, preferring a life of cocktails, parties, and relaxation with his wealthy wife, Nora. Their holiday is interrupted when the daughter of Nick’s former client asks",
+    "poster": "https://image.tmdb.org/t/p/w500/6cL89ok9t8xEKboOjOVga2W66jj.jpg",
+    "trailer": "F2vlPkv0tQU",
+    "tmdb_id": 3529,
+    "director": "W.S. Van Dyke",
+    "runtime": 91,
+    "streaming": {
+      "US": [
+        361
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.761448
+  },
+  {
+    "title": "Bicycle Thieves",
+    "year": 1948,
+    "genre": "Drama",
+    "rating": 8.2,
+    "cast": "Lamberto Maggiorani, Enzo Staiola, Lianella Carell, Gino Saltamerenda, Vittorio Antonucci",
+    "plot": "Unemployed Antonio is elated when he finally finds work hanging posters around war-torn Rome. However on his first day, his bicycle—essential to his work—gets stolen. His job is doomed unless he can find the thief. With ",
+    "poster": "https://image.tmdb.org/t/p/w500/fGvWNHxCaYX4UgnByZXytPjZRzP.jpg",
+    "trailer": "H2P4xo9kmPM",
+    "tmdb_id": 5156,
+    "director": "Vittorio De Sica",
+    "runtime": 89,
+    "streaming": {
+      "AU": [
+        119,
+        11,
+        201,
+        2100
+      ],
+      "US": [
+        9,
+        1825,
+        258,
+        1899,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        11,
+        201
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.7884417
+  },
+  {
+    "title": "The Kid",
+    "year": 1921,
+    "genre": "Drama",
+    "rating": 8.1,
+    "cast": "Charlie Chaplin, Jackie Coogan, Carl Miller, Edna Purviance, Albert Austin",
+    "plot": "A tramp cares for a boy after he's abandoned as a newborn by his mother. Later the mother has a change of heart and aches to be reunited with her son.",
+    "poster": "https://image.tmdb.org/t/p/w500/v4s4GMYljk7d8YYg13rlWJgoAiO.jpg",
+    "trailer": "O5WXokyub-4",
+    "tmdb_id": 10098,
+    "director": "Charlie Chaplin",
+    "runtime": 68,
+    "streaming": {
+      "AU": [
+        2785
+      ],
+      "US": [
+        257,
+        1825,
+        2785,
+        583,
+        2383,
+        636,
+        2528,
+        258,
+        34,
+        278,
+        331,
+        1899,
+        2433,
+        2704
+      ],
+      "GB": [
+        2785
+      ],
+      "NZ": [
+        2785
+      ],
+      "CA": [
+        2785,
+        258,
+        331
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.8028817
+  },
+  {
+    "title": "The Adventures of Robin Hood",
+    "year": 1938,
+    "genre": "Action",
+    "rating": 7.5,
+    "cast": "Errol Flynn, Olivia de Havilland, Basil Rathbone, Claude Rains, Patric Knowles",
+    "plot": "Robin Hood fights nobly for justice against the evil Sir Guy of Gisbourne while striving to win the hand of the beautiful Maid Marian.",
+    "poster": "https://image.tmdb.org/t/p/w500/c7LX3GMf9uXQTgVm3uxpm7E6Woc.jpg",
+    "trailer": "dwzLBwPLB_E",
+    "tmdb_id": 10907,
+    "director": "William Keighley",
+    "runtime": 102,
+    "streaming": {
+      "AU": [
+        1899,
+        1825
+      ],
+      "NZ": [
+        1825,
+        1899
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104011.7937853
+  },
+  {
+    "title": "Kind Hearts and Coronets",
+    "year": 1949,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "cast": "Dennis Price, Alec Guinness, Joan Greenwood, Valerie Hobson, Audrey Fildes",
+    "plot": "When his mother eloped with an Italian opera singer, Louis Mazzini was cut off from her aristocratic family. After the family refuses to let her be buried in the family mausoleum, Louis avenges his mother's death by atte",
+    "poster": "https://image.tmdb.org/t/p/w500/eBvpyRjD3DcCsWgdV6Y9oqPS7dO.jpg",
+    "trailer": "fVli0y9bQoA",
+    "tmdb_id": 11898,
+    "director": "Robert Hamer",
+    "runtime": 104,
+    "streaming": {
+      "US": [
+        2358,
+        287
+      ],
+      "GB": [
+        642,
+        1747,
+        2311
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.8011365
+  },
+  {
+    "title": "Angels with Dirty Faces",
+    "year": 1938,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "cast": "James Cagney, Pat O'Brien, Humphrey Bogart, Ann Sheridan, George Bancroft",
+    "plot": "Childhood chums Rocky Sullivan and Jerry Connelly grow up on opposite sides of the fence: Rocky matures into a prominent gangster, while Jerry becomes a priest, tending to the needs of his old tenement neighborhood.",
+    "poster": "https://image.tmdb.org/t/p/w500/k23E4UAcow8eczLRmVCMdukL4Mx.jpg",
+    "trailer": "z5qzZJ7K_B8",
+    "tmdb_id": 13696,
+    "director": "Michael Curtiz",
+    "runtime": 97,
+    "streaming": {},
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.8460073
+  },
+  {
+    "title": "The Killers",
+    "year": 1946,
+    "genre": "Thriller",
+    "rating": 7.4,
+    "cast": "Edmond O'Brien, Burt Lancaster, Ava Gardner, Albert Dekker, Sam Levene",
+    "plot": "Two hit men walk into a diner asking for a man called \"the Swede\". When the killers find the Swede, he's expecting them and doesn't put up a fight. Since the Swede had a life insurance policy, an investigator, on a hunch",
+    "poster": "https://image.tmdb.org/t/p/w500/uXnuc6pW01s1MDwb6QwBWg2JQeX.jpg",
+    "trailer": "Cq_gxqCaFms",
+    "tmdb_id": 14638,
+    "director": "Robert Siodmak",
+    "runtime": 103,
+    "streaming": {},
+    "ratings": {},
+    "streaming_updated": 1798104011.8423154
+  },
+  {
+    "title": "Holiday",
+    "year": 1938,
+    "genre": "Drama",
+    "rating": 7.3,
+    "cast": "Katharine Hepburn, Cary Grant, Doris Nolan, Lew Ayres, Edward Everett Horton",
+    "plot": "Johnny Case, a freethinking financier, has finally found the girl of his dreams — Julia Seton, the spoiled daughter of a socially prominent millionaire — and she's agreed to marry him. But when Johnny plans a holiday for",
+    "poster": "https://image.tmdb.org/t/p/w500/vTswoixIge9o84NLlWGaWl5lrHO.jpg",
+    "trailer": "nSyrZ3ma8r8",
+    "tmdb_id": 16274,
+    "director": "George Cukor",
+    "runtime": 97,
+    "streaming": {
+      "US": [
+        2754
+      ],
+      "CA": [
+        182,
+        705
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.919038
+  },
+  {
+    "title": "Sullivan's Travels",
+    "year": 1941,
+    "genre": "Romance",
+    "rating": 7.4,
+    "cast": "Joel McCrea, Veronica Lake, Robert Warwick, William Demarest, Franklin Pangborn",
+    "plot": "Successful movie director John L. Sullivan, convinced he won't be able to film his ambitious masterpiece until he has suffered, dons a hobo disguise and sets off on a journey, aiming to \"know trouble\" first-hand. When al",
+    "poster": "https://image.tmdb.org/t/p/w500/z5cqIM0ysVjkCmaDfyTQnlozdIp.jpg",
+    "trailer": "kIrdtdpPQHY",
+    "tmdb_id": 16305,
+    "director": "Preston Sturges",
+    "runtime": 91,
+    "streaming": {
+      "US": [
+        2528
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.9861274
+  },
+  {
+    "title": "Black Narcissus",
+    "year": 1947,
+    "genre": "Drama",
+    "rating": 7.5,
+    "cast": "Deborah Kerr, Sabu, David Farrar, Flora Robson, Esmond Knight",
+    "plot": "A group of Anglican nuns, led by Sister Clodagh, are sent to a mountain in the Himalayas. The climate in the region is hostile and the nuns are housed in an odd old palace. They work to establish a school and a hospital,",
+    "poster": "https://image.tmdb.org/t/p/w500/jSbFWWbkUq5N5ikewJHNATcWnxS.jpg",
+    "trailer": "VUsuxSsoQjA",
+    "tmdb_id": 16391,
+    "director": "Emeric Pressburger",
+    "runtime": 100,
+    "streaming": {
+      "AU": [
+        2623
+      ],
+      "US": [
+        257,
+        1825,
+        258,
+        1899,
+        2623
+      ],
+      "GB": [
+        2300,
+        2623
+      ],
+      "NZ": [
+        2623
+      ],
+      "CA": [
+        258,
+        2623
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.8728125
+  },
+  {
+    "title": "Captain Blood",
+    "year": 1935,
+    "genre": "Adventure",
+    "rating": 7.3,
+    "cast": "Errol Flynn, Olivia de Havilland, Lionel Atwill, Basil Rathbone, Ross Alexander",
+    "plot": "Dr. Peter Blood, unjustly convicted of treason and exiled from England, becomes a notorious pirate.",
+    "poster": "https://image.tmdb.org/t/p/w500/Ae0ltppMl66pAH1odgDU1C4H1iq.jpg",
+    "trailer": "4HmoyQcoBd0",
+    "tmdb_id": 16905,
+    "director": "Michael Curtiz",
+    "runtime": 119,
+    "streaming": {
+      "US": [
+        2528
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104012.121526
+  },
+  {
+    "title": "The Red Shoes",
+    "year": 1948,
+    "genre": "Drama",
+    "rating": 8.0,
+    "cast": "Anton Walbrook, Marius Goring, Moira Shearer, Robert Helpmann, Léonide Massine",
+    "plot": "A fledgling ballerina falls in love with a brilliant composer, but the jealous head of the ballet company plots to drive them apart.",
+    "poster": "https://image.tmdb.org/t/p/w500/vPvpBWFWDvEXuQBkoYgA6A89GVp.jpg",
+    "trailer": "_mHgGU4AbOA",
+    "tmdb_id": 19542,
+    "director": "Emeric Pressburger",
+    "runtime": 133,
+    "streaming": {
+      "AU": [
+        1852
+      ],
+      "US": [
+        1825,
+        258,
+        1899
+      ],
+      "CA": [
+        230,
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104012.1210306
+  },
+  {
+    "title": "The Shop Around the Corner",
+    "year": 1940,
+    "genre": "Drama",
+    "rating": 8.0,
+    "cast": "Margaret Sullavan, James Stewart, Frank Morgan, Joseph Schildkraut, Sara Haden",
+    "plot": "Two employees at a gift shop can barely stand one another, without realising that they are falling in love through the post as each other's anonymous pen pal.",
+    "poster": "https://image.tmdb.org/t/p/w500/dZ1aEzGYRiqJwPfjS6VL7wUkHmF.jpg",
+    "trailer": "1pJLZ6mhKp4",
+    "tmdb_id": 20334,
+    "director": "Ernst Lubitsch",
+    "runtime": 99,
+    "streaming": {
+      "US": [
+        257,
+        1825,
+        258,
+        361,
+        1899
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104011.931024
+  },
+  {
+    "title": "Late Spring",
+    "year": 1949,
+    "genre": "Drama",
+    "rating": 8.0,
+    "cast": "Chishū Ryū, Setsuko Hara, Yumeji Tsukioka, Haruko Sugimura, Hōhi Aoki",
+    "plot": "Noriko is perfectly happy living at home with her widowed father, Shukichi, and has no plans to marry -- that is, until her aunt Masa convinces Shukichi that unless he marries off his 27-year-old daughter soon, she will ",
+    "poster": "https://image.tmdb.org/t/p/w500/iNtRSY2AGjW1VDXDR79bKsNUdus.jpg",
+    "trailer": "",
+    "tmdb_id": 20530,
+    "director": "Yasujirō Ozu",
+    "runtime": 108,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        199,
+        1899
+      ],
+      "GB": [
+        224,
+        287,
+        2041
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "GB": "U"
+    },
+    "streaming_updated": 1798104012.127179
+  },
+  {
+    "title": "The Fallen Idol",
+    "year": 1948,
+    "genre": "Thriller",
+    "rating": 7.2,
+    "cast": "Ralph Richardson, Michèle Morgan, Sonia Dresdel, Bobby Henrey, Denis O'Dea",
+    "plot": "Phillipe, the son of an ambassador in London, hero-worships his father's butler Baines. His perception of the man changes when he accidentally discovers the secret that Baines keeps and witnesses the consequences that ad",
+    "poster": "https://image.tmdb.org/t/p/w500/sCcjmsYVgh0urTbLqQgEeskkmPt.jpg",
+    "trailer": "ZU8nIwPEpus",
+    "tmdb_id": 21631,
+    "director": "Carol Reed",
+    "runtime": 96,
+    "streaming": {
+      "US": [
+        331,
+        368,
+        2358,
+        287,
+        2405
+      ],
+      "GB": [
+        1747
+      ],
+      "CA": [
+        331
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104012.1963162
+  },
+  {
+    "title": "Shadow of a Doubt",
+    "year": 1943,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "cast": "Teresa Wright, Joseph Cotten, Macdonald Carey, Henry Travers, Patricia Collinge",
+    "plot": "In sleepy Santa Rosa, restless young Charlie’s world brightens when her sophisticated Uncle Charlie arrives for a long visit. But as his behavior grows increasingly strange, she begins to suspect that her beloved uncle m",
+    "poster": "https://image.tmdb.org/t/p/w500/ptyWagbWE8jSGyV2tGEzAdVbRCj.jpg",
+    "trailer": "HHEu5vXUusc",
+    "tmdb_id": 21734,
+    "director": "Alfred Hitchcock",
+    "runtime": 108,
+    "streaming": {
+      "US": [
+        2308
+      ]
+    },
+    "ratings": {
+      "GB": "PG"
+    },
+    "streaming_updated": 1798104012.132846
+  },
+  {
+    "title": "Safety Last!",
+    "year": 1923,
+    "genre": "Thriller",
+    "rating": 7.7,
+    "cast": "Harold Lloyd, Mildred Davis, Bill Strother, Noah Young, Westcott Clarke",
+    "plot": "When a store clerk organizes a contest to climb the outside of a tall building, circumstances force him to make the perilous climb himself.",
+    "poster": "https://image.tmdb.org/t/p/w500/fEt5HWJ32ek8ibef7zSZnA00Jp0.jpg",
+    "trailer": "rhNtSU8ubf0",
+    "tmdb_id": 22596,
+    "director": "Fred C. Newmeyer",
+    "runtime": 73,
+    "streaming": {
+      "US": [
+        1825,
+        2383,
+        258,
+        25,
+        199,
+        1899
+      ],
+      "CA": [
+        258,
+        25
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104012.1981738
+  },
+  {
+    "title": "I Was Born, But...",
+    "year": 1932,
+    "genre": "Drama",
+    "rating": 7.5,
+    "cast": "Tatsuo Saitō, Tomio Aoki, Mitsuko Yoshikawa, Hideo Sugawara, Takeshi Sakamoto",
+    "plot": "Brothers Keiji and Ryoichi move to a new neighborhood in the Tokyo suburbs after their father, an office clerk, is promoted. The boys join the local gang as lowly new kids and emerge as natural leaders after defeating a ",
+    "poster": "https://image.tmdb.org/t/p/w500/dD3Do5OQj23RJd4thYyUW2AqsCc.jpg",
+    "trailer": "",
+    "tmdb_id": 28268,
+    "director": "Yasujirō Ozu",
+    "runtime": 91,
+    "streaming": {
+      "US": [
+        191,
+        258
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104012.0007126
+  },
+  {
+    "title": "The Lost Weekend",
+    "year": 1945,
+    "genre": "Drama",
+    "rating": 7.6,
+    "cast": "Ray Milland, Jane Wyman, Phillip Terry, Howard Da Silva, Doris Dowling",
+    "plot": "Longtime alcoholic Don Birnam has been sober for ten days and appears to be over the worst... but his craving has just become more insidious. Evading a country weekend planned by his brother and girlfriend, he begins a f",
+    "poster": "https://image.tmdb.org/t/p/w500/5fZWKQREZ3QVNjBKMLa7NmqufnE.jpg",
+    "trailer": "eVb2LVcDfTQ",
+    "tmdb_id": 28580,
+    "director": "Billy Wilder",
+    "runtime": 101,
+    "streaming": {},
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104012.2671614
+  },
+  {
+    "title": "Stray Dog",
+    "year": 1949,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "cast": "Toshirō Mifune, Takashi Shimura, Keiko Awaji, Eiko Miyoshi, Noriko Sengoku",
+    "plot": "A bad day gets worse for young detective Murakami when a pickpocket steals his gun on a hot, crowded bus. Desperate to right the wrong, he goes undercover, scavenging Tokyo’s sweltering streets for the stray dog whose de",
+    "poster": "https://image.tmdb.org/t/p/w500/riBzUgeYawBDi2q9PjARjHrQM7Z.jpg",
+    "trailer": "afA0M0rO72I",
+    "tmdb_id": 30368,
+    "director": "Akira Kurosawa",
+    "runtime": 122,
+    "streaming": {
+      "US": [
+        257,
+        258
+      ],
+      "GB": [
+        224,
+        287,
+        2041
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "M"
+    },
+    "streaming_updated": 1798104012.0627818
+  },
+  {
+    "title": "The Cameraman",
+    "year": 1928,
+    "genre": "Drama",
+    "rating": 7.8,
+    "cast": "Buster Keaton, Marceline Day, Harold Goodwin, Sidney Bracey, Harry Gribbon",
+    "plot": "A photographer takes up newsreel shooting to impress a secretary.",
+    "poster": "https://image.tmdb.org/t/p/w500/cLVJMJNW3VavnB1CZqbEC9GwSkR.jpg",
+    "trailer": "lWQTXkb5VYQ",
+    "tmdb_id": 31411,
+    "director": "Edward Sedgwick",
+    "runtime": 74,
+    "streaming": {
+      "US": [
+        257,
+        331
+      ],
+      "CA": [
+        331
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.3391862
+  },
+  {
+    "title": "Make Way for Tomorrow",
+    "year": 1937,
+    "genre": "Drama",
+    "rating": 7.5,
+    "cast": "Victor Moore, Beulah Bondi, Fay Bainter, Thomas Mitchell, Porter Hall",
+    "plot": "An elderly couple are forced to separate themselves from each other after their children refuse to take both into one house.",
+    "poster": "https://image.tmdb.org/t/p/w500/zPl6TfnIIJzdPXk9g6QPwFwTIt.jpg",
+    "trailer": "AeKsY3Kg2OU",
+    "tmdb_id": 41059,
+    "director": "Leo McCarey",
+    "runtime": 92,
+    "streaming": {},
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104012.2707138
+  },
+  {
+    "title": "Day of Wrath",
+    "year": 1943,
+    "genre": "Drama",
+    "rating": 8.0,
+    "cast": "Thorkild Roose, Lisbeth Movin, Preben Lerdorff Rye, Sigrid Neiiendam, Anna Svierkier",
+    "plot": "In a Danish village in the early 1600s, a young woman named Anne, whose mother was thought to be a witch, develops sympathy toward an old woman, Marte, who is accused of witchcraft. The intervention of Anne's older but k",
+    "poster": "https://image.tmdb.org/t/p/w500/hC4BQB8afyagjZYCagRwqihERCZ.jpg",
+    "trailer": "6_SATxIRMts",
+    "tmdb_id": 41391,
+    "director": "Carl Theodor Dreyer",
+    "runtime": 97,
+    "streaming": {
+      "US": [
+        258
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104012.3380055
+  },
+  {
+    "title": "L'Atalante",
+    "year": 1934,
+    "genre": "Drama",
+    "rating": 7.5,
+    "cast": "Michel Simon, Dita Parlo, Jean Dasté, Gilles Margaritis, Louis Lefebvre",
+    "plot": "Newly married couple Juliette and ship captain Jean struggle through marriage as they travel on the L'Atalante along with the captain's first mate and a cabin boy.",
+    "poster": "https://image.tmdb.org/t/p/w500/yDTHSZGk1G33Q3nBNqhnpgmkyk7.jpg",
+    "trailer": "hq024oIC25I",
+    "tmdb_id": 43904,
+    "director": "Jean Vigo",
+    "runtime": 88,
+    "streaming": {
+      "US": [
+        258,
+        2308
+      ],
+      "GB": [
+        1745
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104012.4085991
+  },
+  {
+    "title": "Jenny Lamour",
+    "year": 1947,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "cast": "Louis Jouvet, Simone Renant, Bernard Blier, Suzy Delair, Pierre Larquey",
+    "plot": "Paris, France, December 1946. Jenny Lamour, an ambitious cabaret singer, and Maurice, her extremely jealous pianist husband, become involved in the thorough investigation of the murder of a shady businessman, led by Anto",
+    "poster": "https://image.tmdb.org/t/p/w500/1z7v34MT4pXYwiRGHRovlzuL6xp.jpg",
+    "trailer": "",
+    "tmdb_id": 49842,
+    "director": "Henri-Georges Clouzot",
+    "runtime": 108,
+    "streaming": {
+      "GB": [
+        1747
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104012.4135327
+  },
+  {
+    "title": "THX 1138",
+    "year": 1971,
+    "genre": "Sci-Fi",
+    "rating": 6.4,
+    "cast": "Robert Duvall, Donald Pleasence, Don Pedro Colley, Maggie McOmie, Ian Wolfe",
+    "plot": "People in the future live in a totalitarian society. A technician named THX 1138 lives a mundane life between work and taking a controlled consumption of drugs that the government uses to make puppets out of people. As T",
+    "poster": "https://image.tmdb.org/t/p/w500/pPyEXW7h2SJRjTsHZqrIlXxOgW9.jpg",
+    "trailer": "a64IVhSsjdQ",
+    "tmdb_id": 636,
+    "director": "George Lucas",
+    "runtime": 86,
+    "streaming": {
+      "GB": [
+        1825,
+        1899
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.4922614
+  },
+  {
+    "title": "Farewell, My Lovely",
+    "year": 1975,
+    "genre": "Thriller",
+    "rating": 6.7,
+    "cast": "Robert Mitchum, Charlotte Rampling, John Ireland, Sylvia Miles, Anthony Zerbe",
+    "plot": "Private eye Philip Marlowe is hired by ex-con Moose Malloy to find his girlfriend, a former lounge dancer. While also investigating the murder of a client and the theft of a jade necklace, Marlowe becomes entangled with ",
+    "poster": "https://image.tmdb.org/t/p/w500/ygk9oP5BJM7viLut42RidNB5JPV.jpg",
+    "trailer": "x9pK4tjLPgM",
+    "tmdb_id": 1835,
+    "director": "Dick Richards",
+    "runtime": 95,
+    "streaming": {
+      "US": [
+        9,
+        257,
+        258,
+        2100
+      ],
+      "GB": [
+        2300
+      ],
+      "CA": [
+        119,
+        258,
+        2100
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104012.5520415
+  },
+  {
+    "title": "Aliens of the Deep",
+    "year": 2005,
+    "genre": "Documentary",
+    "rating": 6.0,
+    "cast": "Anatoly M. Sagalevitch, Pamela Conrad, James Cameron, Charles Pellegrino, Genya Chernaiev",
+    "plot": "James Cameron teams up with NASA scientists to explore the Mid-Ocean Ridge, a submerged chain of mountains that band the Earth and are home to some of the planet's most unique life forms.",
+    "poster": "https://image.tmdb.org/t/p/w500/fr93LZw0vilOK42vbWCgtekyMpQ.jpg",
+    "trailer": "ax2vq4SwLGE",
+    "tmdb_id": 22559,
+    "director": "James Cameron",
+    "runtime": 95,
+    "streaming": {
+      "AU": [
+        337,
+        2164
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337,
+        2164,
+        608
+      ],
+      "NZ": [
+        337,
+        2164
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.2769172
+  },
+  {
+    "title": "March or Die",
+    "year": 1977,
+    "genre": "Action",
+    "rating": 5.8,
+    "cast": "Gene Hackman, Terence Hill, Catherine Deneuve, Max von Sydow, Ian Holm",
+    "plot": "Just after World War I, Major Foster is incorporating new recruits into his French Foreign Legion platoon when he is sent to his former remote outpost located in the French Morocco to protect an archaeological excavation",
+    "poster": "https://image.tmdb.org/t/p/w500/jW21NrRlcrA4kucmD9hfnPbQEvL.jpg",
+    "trailer": "15X-KYSGU_0",
+    "tmdb_id": 25388,
+    "director": "Dick Richards",
+    "runtime": 107,
+    "streaming": {
+      "US": [
+        9,
+        2100,
+        600
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.4874163
+  },
+  {
+    "title": "Snow White and the Seven Dwarfs",
+    "year": 1938,
+    "genre": "Animation",
+    "rating": 7.1,
+    "cast": "Adriana Caselotti, Lucille La Verne, Harry Stockwell, Roy Atwell, Pinto Colvig",
+    "plot": "A beautiful girl, Snow White, takes refuge in the forest in the house of seven dwarfs to hide from her stepmother, the wicked Queen. The Queen is jealous because she wants to be known as \"the fairest in the land,\" and Sn",
+    "poster": "https://image.tmdb.org/t/p/w500/3VAHfuNb6Z7UiW12iYKANSPBl8m.jpg",
+    "trailer": "ZZ38rMz9U14",
+    "tmdb_id": 408,
+    "director": "David Hand",
+    "runtime": 83,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.621137
+  },
+  {
+    "title": "Fantasia",
+    "year": 1940,
+    "genre": "Animation",
+    "rating": 7.4,
+    "cast": "Deems Taylor, Walt Disney, Julietta Novis, Leopold Stokowski",
+    "plot": "Walt Disney's timeless masterpiece is an extravaganza of sight and sound! See the music come to life, hear the pictures burst into song and experience the excitement that is Fantasia over and over again.",
+    "poster": "https://image.tmdb.org/t/p/w500/5m9njnidjR0syG2gpVPVgcEMB2X.jpg",
+    "trailer": "eD8U083gQmY",
+    "tmdb_id": 756,
+    "director": "Samuel Armstrong",
+    "runtime": 124,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.5514424
+  },
+  {
+    "title": "Bambi",
+    "year": 1942,
+    "genre": "Drama",
+    "rating": 7.0,
+    "cast": "Donnie Dunagan, Peter Behn, Stan Alexander, Cammie King, Will Wright",
+    "plot": "Bambi's tale unfolds from season to season as the young prince of the forest learns about life, love, and friends.",
+    "poster": "https://image.tmdb.org/t/p/w500/wV9e2y4myJ4KMFsyFfWYcUOawyK.jpg",
+    "trailer": "-jXX-EYTAis",
+    "tmdb_id": 3170,
+    "director": "David Hand",
+    "runtime": 70,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.371027
+  },
+  {
+    "title": "Jungle 2 Jungle",
+    "year": 1997,
+    "genre": "Family",
+    "rating": 5.4,
+    "cast": "Tim Allen, Martin Short, JoBeth Williams, Lolita Davidovich, Sam Huntington",
+    "plot": "Uptight New York City executive, Michael Cromwell, pursues his soon-to-be ex-wife to South America and returns home with the son he never knew he had—a boy raised in a tribal village in Brazil. Armed with only his blowgu",
+    "poster": "https://image.tmdb.org/t/p/w500/xRKfvheWRfkirm0kzdBAydUjiK5.jpg",
+    "trailer": "7tpZNBnqZqU",
+    "tmdb_id": 9446,
+    "director": "John Pasquin",
+    "runtime": 105,
+    "streaming": {
+      "US": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.41955
+  },
+  {
+    "title": "Flubber",
+    "year": 1997,
+    "genre": "Sci-Fi",
+    "rating": 5.7,
+    "cast": "Robin Williams, Marcia Gay Harden, Christopher McDonald, Raymond J. Barry, Clancy Brown",
+    "plot": "Professor Phillip Brainard, an absent minded professor, works with his assistant Weebo, trying to create a substance that's a new source of energy and that will save Medfield College where his sweetheart Sara is the pres",
+    "poster": "https://image.tmdb.org/t/p/w500/bnKvk04icAyCO1KjqhsaEXBO9aJ.jpg",
+    "trailer": "dl4r6JK6vgY",
+    "tmdb_id": 9574,
+    "director": "Les Mayfield",
+    "runtime": 94,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.6438296
+  },
+  {
+    "title": "Chicken Little",
+    "year": 2005,
+    "genre": "Animation",
+    "rating": 5.9,
+    "cast": "Zach Braff, Garry Marshall, Joan Cusack, Steve Zahn, Don Knotts",
+    "plot": "When the sky really is falling and sanity has flown the coop, who will rise to save the day? Together with his hysterical band of misfit friends, Chicken Little must hatch a plan to save the planet from alien invasion an",
+    "poster": "https://image.tmdb.org/t/p/w500/87FpA4b90eTaw3U6zmCNikoPLir.jpg",
+    "trailer": "POAACdKjsn0",
+    "tmdb_id": 9982,
+    "director": "Mark Dindal",
+    "runtime": 81,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337,
+        257
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.4646778
+  },
+  {
+    "title": "Sleeping Beauty",
+    "year": 1959,
+    "genre": "Animation",
+    "rating": 6.9,
+    "cast": "Mary Costa, Bill Shirley, Eleanor Audley, Verna Felton, Barbara Luddy",
+    "plot": "Cursed to die by the evil fairy Maleficent when she was a baby, Princess Aurora is sent into hiding under protection from three good fairies. As she grows up far away, Maleficent becomes increasingly determined to seal t",
+    "poster": "https://image.tmdb.org/t/p/w500/pO9YMLSmj3essVSWSGygjGxX6Kw.jpg",
+    "trailer": "EGHtRCKx4w4",
+    "tmdb_id": 10882,
+    "director": "Clyde Geronimi",
+    "runtime": 75,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.491041
+  },
+  {
+    "title": "Pinocchio",
+    "year": 1940,
+    "genre": "Animation",
+    "rating": 7.1,
+    "cast": "Dickie Jones, Cliff Edwards, Christian Rub, Evelyn Venable, Walter Catlett",
+    "plot": "When the gentle woodcarver Geppetto builds a marionette to be his substitute son, a benevolent fairy brings the toy to life. The puppet, named Pinocchio, is not yet a human boy. He must earn the right to be real by provi",
+    "poster": "https://image.tmdb.org/t/p/w500/bnZJrLRnoQHpzEJdka1KYfsAF3N.jpg",
+    "trailer": "_xHYzf_rdGU",
+    "tmdb_id": 10895,
+    "director": "Hamilton Luske",
+    "runtime": 88,
+    "streaming": {
+      "AU": [
+        337,
+        2623
+      ],
+      "US": [
+        337,
+        2623
+      ],
+      "GB": [
+        337,
+        2623
+      ],
+      "NZ": [
+        337,
+        2623
+      ],
+      "CA": [
+        337,
+        2623
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.6937075
+  },
+  {
+    "title": "The Rescuers",
+    "year": 1977,
+    "genre": "Animation",
+    "rating": 6.8,
+    "cast": "Bob Newhart, Eva Gabor, Geraldine Page, Joe Flynn, Jeanette Nolan",
+    "plot": "Two agents of the mouse-run International Rescue Aid Society search for a little orphan girl kidnapped by sinister treasure hunters.",
+    "poster": "https://image.tmdb.org/t/p/w500/9jpDjrRyvv9Nw0piXOpHHQTfxw9.jpg",
+    "trailer": "bz4vILhWO18",
+    "tmdb_id": 11319,
+    "director": "Wolfgang Reitherman",
+    "runtime": 78,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.7654982
+  },
+  {
+    "title": "Dumbo",
+    "year": 1941,
+    "genre": "Animation",
+    "rating": 7.0,
+    "cast": "Edward Brophy, Margaret Wright, Verna Felton, Sarah Selby, Noreen Gammill",
+    "plot": "Dumbo is a baby elephant born with over-sized ears and a supreme lack of confidence. But thanks to his even more diminutive buddy Timothy the Mouse,  the pint-sized pachyderm learns to surmount all obstacles.",
+    "poster": "https://image.tmdb.org/t/p/w500/hKDdllslMtsU9JixAv5HR9biXlp.jpg",
+    "trailer": "GPY-g86tcS4",
+    "tmdb_id": 11360,
+    "director": "Ben Sharpsteen",
+    "runtime": 64,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.8372257
+  },
+  {
+    "title": "Honey, We Shrunk Ourselves",
+    "year": 1997,
+    "genre": "Sci-Fi",
+    "rating": 5.4,
+    "cast": "Rick Moranis, Bug Hall, Allison Mack, Robin Bartlett, Stuart Pankin",
+    "plot": "The joke's on absent-minded scientist Wayne Szalinski when his troublesome invention shrinks him, his brother and their wives so effectively that their children think they've completely disappeared. Of course, this gives",
+    "poster": "https://image.tmdb.org/t/p/w500/nbU3UgIjxNTrSSe2gcOSGQjf55a.jpg",
+    "trailer": "ilSd567cYso",
+    "tmdb_id": 11425,
+    "director": "Dean Cundey",
+    "runtime": 74,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.9105518
+  },
+  {
+    "title": "Herbie Fully Loaded",
+    "year": 2005,
+    "genre": "Family",
+    "rating": 5.9,
+    "cast": "Lindsay Lohan, Michael Keaton, Matt Dillon, Breckin Meyer, Justin Long",
+    "plot": "Maggie Peyton, the new owner of Number 53 - the free-wheelin' Volkswagen bug with a mind of its own - puts the car through its paces on the road to becoming a NASCAR competitor.",
+    "poster": "https://image.tmdb.org/t/p/w500/7lTfTZ8CDfXw09eAv3OOvsbCVgs.jpg",
+    "trailer": "K0aTcuB9IPw",
+    "tmdb_id": 11451,
+    "director": "Angela Robinson",
+    "runtime": 101,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.9836218
+  },
+  {
+    "title": "101 Dalmatians",
+    "year": 1996,
+    "genre": "Family",
+    "rating": 5.9,
+    "cast": "Glenn Close, Jeff Daniels, Joely Richardson, Joan Plowright, Hugh Laurie",
+    "plot": "An evil, high-fashion designer plots to steal Dalmatian puppies in order to make an extravagant fur coat, but instead creates an extravagant mess.",
+    "poster": "https://image.tmdb.org/t/p/w500/8o2ADoAyG796UwTjwBFjPyBz0yG.jpg",
+    "trailer": "mom8X7zk7PE",
+    "tmdb_id": 11674,
+    "director": "Stephen Herek",
+    "runtime": 103,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.6949346
+  },
+  {
+    "title": "Snow Dogs",
+    "year": 2002,
+    "genre": "Family",
+    "rating": 5.6,
+    "cast": "Cuba Gooding Jr., James Coburn, Sisqó, Nichelle Nichols, M. Emmet Walsh",
+    "plot": "When a Miami dentist inherits a team of sled dogs, he's got to learn the trade or lose his pack to a crusty mountain man.",
+    "poster": "https://image.tmdb.org/t/p/w500/8DDC6z1XyLSiNLzKw1pXcYeAOJ3.jpg",
+    "trailer": "g8OgyRrNL1A",
+    "tmdb_id": 11888,
+    "director": "Brian Levant",
+    "runtime": 99,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337,
+        15,
+        2383,
+        1854,
+        528,
+        635,
+        526
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.635752
+  },
+  {
+    "title": "Blank Check",
+    "year": 1994,
+    "genre": "Family",
+    "rating": 6.0,
+    "cast": "Brian Bonsall, Karen Duffy, James Rebhorn, Jayne Atkinson, Michael Faustino",
+    "plot": "Bullied by his siblings and nagged by his parents, 11-year-old Preston Waters is fed up with his family — especially their frugality. But he gets his chance to teach them a lesson when a money-laundering criminal nearly ",
+    "poster": "https://image.tmdb.org/t/p/w500/qhsH1BGqeCDHoogt5ebxOgERJGb.jpg",
+    "trailer": "mf-7OvD6oFQ",
+    "tmdb_id": 13962,
+    "director": "Rupert Wainwright",
+    "runtime": 93,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.7672932
+  },
+  {
+    "title": "Newsies",
+    "year": 1992,
+    "genre": "Drama",
+    "rating": 6.7,
+    "cast": "Christian Bale, Bill Pullman, Ann-Margret, Robert Duvall, David Moscow",
+    "plot": "A week in the life of the exploited, child newspaper sellers in turn-of-the-century New York. When their publisher, Joseph Pulitzer, tries to squeeze a little more profit out of their labours, they organize a strike, onl",
+    "poster": "https://image.tmdb.org/t/p/w500/8ykmCMHzkRSuJucPYeqGA2ampbp.jpg",
+    "trailer": "B6GQso7TAXY",
+    "tmdb_id": 15300,
+    "director": "Kenny Ortega",
+    "runtime": 121,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798104013.12382
+  },
+  {
+    "title": "I'll Be Home for Christmas",
+    "year": 1998,
+    "genre": "Family",
+    "rating": 6.0,
+    "cast": "Jonathan Taylor Thomas, Jessica Biel, Adam LaVorgna, Gary Cole, Eve Gordon",
+    "plot": "Estranged from his father, college student Jake is lured home to New York for Christmas with the promise of receiving a classic Porsche as a gift. When the bullying football team dumps him in the desert in a Santa suit, ",
+    "poster": "https://image.tmdb.org/t/p/w500/4US5gvImk3ohdyRLTvgQwWuTnVW.jpg",
+    "trailer": "_78cM5PZtYE",
+    "tmdb_id": 17037,
+    "director": "Arlene Sanford",
+    "runtime": 86,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337,
+        15,
+        257,
+        211
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104013.0630133
+  },
+  {
+    "title": "Swiss Family Robinson",
+    "year": 1960,
+    "genre": "Family",
+    "rating": 6.8,
+    "cast": "John Mills, Dorothy McGuire, James MacArthur, Janet Munro, Sessue Hayakawa",
+    "plot": "After being shipwrecked, the Robinson family is marooned on an island inhabited only by an impressive array of wildlife. In true pioneer spirit, they quickly make themselves at home but soon face a danger even greater th",
+    "poster": "https://image.tmdb.org/t/p/w500/3ZItm1RcdwNuPnCaaqEFGrbVlcO.jpg",
+    "trailer": "O3qehNT3KjY",
+    "tmdb_id": 18444,
+    "director": "Ken Annakin",
+    "runtime": 126,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.7337
+  },
+  {
+    "title": "The Big Green",
+    "year": 1995,
+    "genre": "Family",
+    "rating": 5.6,
+    "cast": "Olivia D'Abo, Steve Guttenberg, Chauncey Leopardi, Patrick Renna, Billy L. Sullivan",
+    "plot": "In a depressed Texas town, British foreign exchange teacher Anna attempts to inject some life into her hopeless kids by introducing them to soccer. They're terrible at first, but Anna and her football-hero assistant whip",
+    "poster": "https://image.tmdb.org/t/p/w500/nVHqIuBTcTLmAIrML7T704UwfNI.jpg",
+    "trailer": "KzkCfQaYE-E",
+    "tmdb_id": 26441,
+    "director": "Holly Goldberg Sloan",
+    "runtime": 100,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.8449202
+  },
+  {
+    "title": "Pollyanna",
+    "year": 1960,
+    "genre": "Drama",
+    "rating": 6.9,
+    "cast": "Hayley Mills, Jane Wyman, Richard Egan, Karl Malden, Nancy Olson",
+    "plot": "A young girl comes to an embittered town and confronts its attitude with her determination to see the best in life.",
+    "poster": "https://image.tmdb.org/t/p/w500/9lWkRXg35SjUZXLr10ez8DERvRv.jpg",
+    "trailer": "XVtLP5tfpCA",
+    "tmdb_id": 31102,
+    "director": "David Swift",
+    "runtime": 134,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104013.2004473
+  },
+  {
+    "title": "Max Keeble's Big Move",
+    "year": 2001,
+    "genre": "Action",
+    "rating": 5.9,
+    "cast": "Alex D. Linz, Larry Miller, Jamie Kennedy, Zena Grey, Josh Peck",
+    "plot": "Max Keeble, the victim of his 7th grade class, plots revenge when he learns he's moving; it backfires when he doesn't move after all.",
+    "poster": "https://image.tmdb.org/t/p/w500/kjqmIPKLXcu5LpmcejyaSYRVuFI.jpg",
+    "trailer": "",
+    "tmdb_id": 34549,
+    "director": "Tim Hill",
+    "runtime": 86,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.9110417
+  },
+  {
+    "title": "Man of the House",
+    "year": 1995,
+    "genre": "Family",
+    "rating": 5.4,
+    "cast": "Jonathan Taylor Thomas, Chevy Chase, Farrah Fawcett, George Wendt, David Shiner",
+    "plot": "Ben Archer is not happy. His mother, Sandy, has just met a man, and it looks like things are pretty serious. Driven by a fear of abandonment, Ben tries anything and everything to ruin the \"love bubble\" which surrounds hi",
+    "poster": "https://image.tmdb.org/t/p/w500/6bnOhhrrrq6RZhMgz4aGyqbJ9Wf.jpg",
+    "trailer": "JcW2p8nyrng",
+    "tmdb_id": 40490,
+    "director": "James Orr",
+    "runtime": 96,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.8486884
+  },
+  {
+    "title": "Tom and Huck",
+    "year": 1995,
+    "genre": "Action",
+    "rating": 5.3,
+    "cast": "Jonathan Taylor Thomas, Brad Renfro, Eric Schweig, Charles Rocket, Amy Wright",
+    "plot": "A mischievous young boy, Tom Sawyer, witnesses a murder by the deadly Injun Joe. Tom becomes friends with Huckleberry Finn, a boy with no future and no family. Tom has to choose between honoring a friendship or honoring ",
+    "poster": "https://image.tmdb.org/t/p/w500/bMY31ikEOIPOHqQwhPhII8UVBln.jpg",
+    "trailer": "-C-xXZyX2zU",
+    "tmdb_id": 45325,
+    "director": "Peter Hewitt",
+    "runtime": 97,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798104012.8582885
+  },
+  {
+    "title": "The Luck of the Irish",
+    "year": 2001,
+    "genre": "Family",
+    "rating": 6.1,
+    "cast": "Ryan Merriman, Henry Gibson, Marita Geraghty, Glenndon Chatman, Alexis Lopez",
+    "plot": "A teenager must battle for a gold charm to keep his family from being controlled by an evil leprechaun.",
+    "poster": "https://image.tmdb.org/t/p/w500/SHuAb5qIxyKShcDvj13urwdsz.jpg",
+    "trailer": "YL_OAiiWEgo",
+    "tmdb_id": 46004,
+    "director": "Paul Hoen",
+    "runtime": 86,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "US": "G"
+    },
+    "streaming_updated": 1798104013.2697682
+  },
+  {
+    "title": "The Even Stevens Movie",
+    "year": 2003,
+    "genre": "Drama",
+    "rating": 5.9,
+    "cast": "Shia LaBeouf, Christy Carlson Romano, Donna Pescow, Tom Virtue, Nick Spano",
+    "plot": "The Stevens think that they've won an all-expenses-paid trip to an island halfway around the world. When their house is destroyed, their food stolen, and their bacon eaten, the Stevens family crumbles, unaware that their",
+    "poster": "https://image.tmdb.org/t/p/w500/xFDvO48Gq7putBBJmvjZAXARHQW.jpg",
+    "trailer": "s33tlnR-J7M",
+    "tmdb_id": 50794,
+    "director": "Sean McNamara",
+    "runtime": 94,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.984053
+  },
+  {
+    "title": "Stagecoach",
+    "year": 1939,
+    "genre": "Western",
+    "rating": 7.6,
+    "cast": "Claire Trevor, John Wayne, George Bancroft, Andy Devine, Thomas Mitchell",
+    "plot": "A group of people traveling on a stagecoach find their journey complicated by the threat of Geronimo, and learn something about each other in the process.",
+    "poster": "https://image.tmdb.org/t/p/w500/zgMnfnwWZ3nkx4t0bUDEKtW24O8.jpg",
+    "trailer": "OE-VWDsdkwM",
+    "tmdb_id": 995,
+    "director": "John Ford",
+    "runtime": 96,
+    "streaming": {
+      "AU": [
+        119,
+        448,
+        2100
+      ],
+      "US": [
+        9,
+        257,
+        1825,
+        2383,
+        258,
+        199,
+        1899,
+        2100,
+        1855,
+        2378
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        448
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798104012.9336112
+  },
+  {
+    "title": "Red River",
+    "year": 1948,
+    "genre": "Western",
+    "rating": 7.3,
+    "cast": "John Wayne, Montgomery Clift, Joanne Dru, Walter Brennan, Coleen Gray",
+    "plot": "Following the Civil War, headstrong rancher Thomas Dunson decides to lead a perilous cattle drive from Texas to Missouri. During the exhausting journey, his persistence becomes tyrannical in the eyes of Matthew Garth, hi",
+    "poster": "https://image.tmdb.org/t/p/w500/jyNTsAzrIWB441OtvfbgKtx1kFS.jpg",
+    "trailer": "ZxVCrIMPQXI",
+    "tmdb_id": 3089,
+    "director": "Howard Hawks",
+    "runtime": 133,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        9,
+        257,
+        583,
+        2383,
+        636,
+        34,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        119
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "G"
+    },
+    "streaming_updated": 1798104013.0614316
+  },
+  {
+    "title": "The Fighting Seabees",
+    "year": 1944,
+    "genre": "Action",
+    "rating": 6.2,
+    "cast": "John Wayne, Susan Hayward, Dennis O'Keefe, William Frawley, Leonid Kinskey",
+    "plot": "Construction workers in World War II in the Pacific are needed to build military sites, but the work is dangerous and they doubt the ability of the Navy to protect them. After a series of attacks by the Japanese, somethi",
+    "poster": "https://image.tmdb.org/t/p/w500/pfqahIjSJ8XkU1Pta2z9M9PuIJY.jpg",
+    "trailer": "",
+    "tmdb_id": 22994,
+    "director": "Edward Ludwig",
+    "runtime": 100,
+    "streaming": {},
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.3894753
+  },
+  {
+    "title": "Angel and the Badman",
+    "year": 1947,
+    "genre": "Western",
+    "rating": 6.4,
+    "cast": "John Wayne, Gail Russell, Harry Carey, Bruce Cabot, Irene Rich",
+    "plot": "A wounded outlaw finds unexpected mercy in the care of a rancher's daughter. The hope of love pulls him toward a different life until the law, and his violent past, close in on his new home. Now he must choose the kind o",
+    "poster": "https://image.tmdb.org/t/p/w500/tbnte13MT1mke828R0rKmNZ41G6.jpg",
+    "trailer": "kw9Hi8le_Cg",
+    "tmdb_id": 22356,
+    "director": "James Edward Grant",
+    "runtime": 100,
+    "streaming": {
+      "AU": [
+        119,
+        448,
+        2100
+      ],
+      "US": [
+        9,
+        257,
+        583,
+        636,
+        34,
+        278,
+        199,
+        2100,
+        1855,
+        2078,
+        2325,
+        2378,
+        2433
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        448
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.408664
+  },
+  {
+    "title": "Baby Face",
+    "year": 1933,
+    "genre": "Drama",
+    "rating": 7.3,
+    "cast": "Barbara Stanwyck, George Brent, Donald Cook, Alphonse Ethier, Henry Kolker",
+    "plot": "A young woman uses her body and her sexuality to help her climb the social ladder, but soon begins to wonder if her new status will ever bring her happiness.",
+    "poster": "https://image.tmdb.org/t/p/w500/ul4BLZAXepOQRwUtORmvEpZ4KW4.jpg",
+    "trailer": "8uI4eij-K0Q",
+    "tmdb_id": 27449,
+    "director": "Alfred E. Green",
+    "runtime": 76,
+    "streaming": {
+      "US": [
+        361
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104013.483063
+  },
+  {
+    "title": "Dark Command",
+    "year": 1940,
+    "genre": "Western",
+    "rating": 6.4,
+    "cast": "Claire Trevor, John Wayne, Walter Pidgeon, Roy Rogers, George 'Gabby' Hayes",
+    "plot": "When transplanted Texan Bob Seton arrives in Lawrence, Kansas he finds much to like about the place, especially Mary McCloud, daughter of the local banker. Politics is in the air however. It's just prior to the civil war",
+    "poster": "https://image.tmdb.org/t/p/w500/kpnO4PU7Pc9ZUAfs0BM9QizA0bm.jpg",
+    "trailer": "1DUtTBNEaAw",
+    "tmdb_id": 40639,
+    "director": "Raoul Walsh",
+    "runtime": 94,
+    "streaming": {
+      "US": [
+        331
+      ],
+      "CA": [
+        331
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.06399
+  },
+  {
+    "title": "She Wore a Yellow Ribbon",
+    "year": 1949,
+    "genre": "Western",
+    "rating": 6.9,
+    "cast": "John Wayne, Joanne Dru, John Agar, Ben Johnson, Harry Carey Jr.",
+    "plot": "On the eve of retirement, Captain Nathan Brittles takes out a last patrol to stop an impending massive Indian attack. Encumbered by women who must be evacuated, Brittles finds his mission imperiled.",
+    "poster": "https://image.tmdb.org/t/p/w500/2IXtuwkTVcDsaa09AiQnlkfxe7I.jpg",
+    "trailer": "JJikQeKBfnQ",
+    "tmdb_id": 13909,
+    "director": "John Ford",
+    "runtime": 104,
+    "streaming": {
+      "US": [
+        2528,
+        2405
+      ],
+      "GB": [
+        38
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "U"
+    },
+    "streaming_updated": 1798104013.127373
+  },
+  {
+    "title": "3 Godfathers",
+    "year": 1948,
+    "genre": "Western",
+    "rating": 6.8,
+    "cast": "John Wayne, Pedro Armendáriz, Harry Carey Jr., Ward Bond, Mae Marsh",
+    "plot": "Three outlaws on the run discover a dying woman and her baby. They swear to bring the infant to safety across the desert, even at the risk of their own lives.",
+    "poster": "https://image.tmdb.org/t/p/w500/dsVrYIpK2Rcgsr5QrfjBQWee5JE.jpg",
+    "trailer": "QSISyY3oOwE",
+    "tmdb_id": 29244,
+    "director": "John Ford",
+    "runtime": 102,
+    "streaming": {
+      "US": [
+        257,
+        361
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.5517542
+  },
+  {
+    "title": "Flying Tigers",
+    "year": 1942,
+    "genre": "Action",
+    "rating": 6.3,
+    "cast": "John Wayne, John Carroll, Anna Lee, Paul Kelly, Gordon Jones",
+    "plot": "Jim Gordon commands a unit of the famed Flying Tigers, the American Volunteer Group which fought the Japanese in China before America's entry into World War II. Gordon must send his outnumbered band of fighter pilots out",
+    "poster": "https://image.tmdb.org/t/p/w500/1Aee8HBwkq1yjKYMnL9YMPhXJZ.jpg",
+    "trailer": "H9lPTkWYJ6U",
+    "tmdb_id": 29372,
+    "director": "David Miller",
+    "runtime": 102,
+    "streaming": {
+      "US": [
+        268
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.6250553
+  },
+  {
+    "title": "The Big Trail",
+    "year": 1930,
+    "genre": "Western",
+    "rating": 6.8,
+    "cast": "John Wayne, Marguerite Churchill, El Brendel, Tully Marshall, Tyrone Power Sr.",
+    "plot": "Young scout Breck Coleman leads a wagon train along the dangerous trail to Oregon as he tries to get the affection of the beautiful pioneer Ruth Cameron and plans his revenge on the harsh scoundrels who murdered a friend",
+    "poster": "https://image.tmdb.org/t/p/w500/mmKlxMlpvTRwJWs0x2nAhdhWOIv.jpg",
+    "trailer": "",
+    "tmdb_id": 42640,
+    "director": "Raoul Walsh",
+    "runtime": 122,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U"
+    },
+    "streaming_updated": 1798104013.202173
+  },
+  {
+    "title": "The Shepherd of the Hills",
+    "year": 1941,
+    "genre": "Western",
+    "rating": 6.6,
+    "cast": "John Wayne, Betty Field, Harry Carey, Beulah Bondi, James Barton",
+    "plot": "Young Matt Matthews, an Ozark Mountains moonshiner, hates the father he has never seen, who apparently deserted Matt's mother and left her to die. His obsession contributes to the hatred rampant in the mountains. However",
+    "poster": "https://image.tmdb.org/t/p/w500/jAysYrMhIAADzdeFTlICMTv2LGR.jpg",
+    "trailer": "707ntlSwcpI",
+    "tmdb_id": 43308,
+    "director": "Henry Hathaway",
+    "runtime": 98,
+    "streaming": {
+      "AU": [
+        385,
+        134,
+        2804
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.695231
+  },
+  {
+    "title": "Fort Apache",
+    "year": 1948,
+    "genre": "Western",
+    "rating": 7.0,
+    "cast": "John Wayne, Henry Fonda, Shirley Temple, Pedro Armendáriz, Ward Bond",
+    "plot": "Owen Thursday sees his new posting to the desolate Fort Apache as a chance to claim the military honour which he believes is rightfully his. Arrogant, obsessed with military form and ultimately self-destructive, he attem",
+    "poster": "https://image.tmdb.org/t/p/w500/5PqKsWVlyIFuMeV1UkK6Q9Q8y9k.jpg",
+    "trailer": "887kL8RpP-4",
+    "tmdb_id": 37347,
+    "director": "John Ford",
+    "runtime": 128,
+    "streaming": {
+      "GB": [
+        38
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798104013.215565
+  },
+  {
+    "title": "Tall in the Saddle",
+    "year": 1944,
+    "genre": "Western",
+    "rating": 6.6,
+    "cast": "John Wayne, Ella Raines, Ward Bond, George 'Gabby' Hayes, Audrey Long",
+    "plot": "When Rocklin arrives in a western town he finds that the rancher who hired him as a foreman has been murdered. He is out to solve the murder and thwart the scheming to take the ranch from its rightful owner.",
+    "poster": "https://image.tmdb.org/t/p/w500/1y566vrPxOXrTFJ9USp4aSTJ43S.jpg",
+    "trailer": "iqsmY9Kjm8Q",
+    "tmdb_id": 15264,
+    "director": "Edwin L. Marin",
+    "runtime": 87,
+    "streaming": {},
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.7669883
+  },
+  {
+    "title": "The Spoilers",
+    "year": 1942,
+    "genre": "Western",
+    "rating": 6.2,
+    "cast": "Marlene Dietrich, Randolph Scott, John Wayne, Margaret Lindsay, Harry Carey",
+    "plot": "When honest ship captain Roy Glennister gets swindled out of his mine claim, he turns to saloon singer Cherry Malotte for assistance in his battle with no-good town kingpin Alexander McNamara.",
+    "poster": "https://image.tmdb.org/t/p/w500/tNrsmTHpjxtnag30UtFCcuvf49S.jpg",
+    "trailer": "BpsB0ZBPcAQ",
+    "tmdb_id": 43785,
+    "director": "Ray Enright",
+    "runtime": 87,
+    "streaming": {
+      "US": [
+        9,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798104013.836344
+  },
+  {
+    "title": "Reap the Wild Wind",
+    "year": 1942,
+    "genre": "Action",
+    "rating": 6.3,
+    "cast": "Paulette Goddard, Ray Milland, John Wayne, Raymond Massey, Robert Preston",
+    "plot": "The Florida Keys in 1840, where the implacable hurricanes of the Caribbean scream, where the salvagers of Key West, like the intrepid and beautiful Loxi Claiborne and her crew, reap, aboard frail schooners, the harvest o",
+    "poster": "https://image.tmdb.org/t/p/w500/coWMXDjxSFBPT3phsTKcKjVQbwq.jpg",
+    "trailer": "cTQ_n8UT8x0",
+    "tmdb_id": 63617,
+    "director": "Cecil B. DeMille",
+    "runtime": 119,
+    "streaming": {
+      "US": [
+        9,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.300003
+  },
+  {
+    "title": "They Were Expendable",
+    "year": 1945,
+    "genre": "Action",
+    "rating": 6.5,
+    "cast": "Robert Montgomery, John Wayne, Donna Reed, Jack Holt, Ward Bond",
+    "plot": "After a demonstration of new PT boats, Navy brass are still unconvinced of their viability in combat, leaving Lt. \"Rusty\" Ryan frustrated. After the attack on Pearl Harbor, however, Ryan and his buddy Lt. Brickley are to",
+    "poster": "https://image.tmdb.org/t/p/w500/ejzJHdvEtUVbiLrDE55DRQskYyf.jpg",
+    "trailer": "JJqef8133HQ",
+    "tmdb_id": 18771,
+    "director": "John Ford",
+    "runtime": 135,
+    "streaming": {},
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.3767667
+  },
+  {
+    "title": "Back to Bataan",
+    "year": 1945,
+    "genre": "Action",
+    "rating": 6.1,
+    "cast": "John Wayne, Beulah Bondi, Anthony Quinn, Fely Franquelli, Richard Loo",
+    "plot": "A U.S. Army colonel leads local fighters in a guerrilla campaign against the Japanese in the Philippines.",
+    "poster": "https://image.tmdb.org/t/p/w500/3AQRnZbdjiAvabgrDMc3NfXPQkF.jpg",
+    "trailer": "ky2Gk2EHCko",
+    "tmdb_id": 19096,
+    "director": "Edward Dmytryk",
+    "runtime": 95,
+    "streaming": {
+      "US": [
+        2528
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798104013.3863556
+  },
+  {
+    "title": "The Long Voyage Home",
+    "year": 1940,
+    "genre": "Action",
+    "rating": 6.6,
+    "cast": "John Wayne, Thomas Mitchell, Ian Hunter, Barry Fitzgerald, Wilfrid Lawson",
+    "plot": "The crew of the merchant ship Glencairn hope to survive a transatlantic crossing during World War II. Adapted from four Eugene O'Neill one-act plays.",
+    "poster": "https://image.tmdb.org/t/p/w500/vZifqG5wSSAoCGl7r3ESFW46Opl.jpg",
+    "trailer": "",
+    "tmdb_id": 52859,
+    "director": "John Ford",
+    "runtime": 105,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        1899,
+        600
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.4583375
+  },
+  {
+    "title": "My Darling Clementine",
+    "year": 1946,
+    "genre": "Western",
+    "rating": 7.5,
+    "cast": "Henry Fonda, Linda Darnell, Victor Mature, Cathy Downs, Walter Brennan",
+    "plot": "Three brothers stop off for a night in the town of Tombstone. The next morning they find one of their brothers dead and their cattle stolen. They decide to take revenge on the culprits.",
+    "poster": "https://image.tmdb.org/t/p/w500/o7G5klSt9i8LQZdUNvrWUJbbxAO.jpg",
+    "trailer": "2aF5QQoGgCE",
+    "tmdb_id": 3088,
+    "director": "John Ford",
+    "runtime": 97,
+    "streaming": {},
+    "ratings": {
+      "GB": "U"
+    },
+    "streaming_updated": 1798104013.9123435
+  },
+  {
+    "title": "The Ox-Bow Incident",
+    "year": 1943,
+    "genre": "Western",
+    "rating": 7.7,
+    "cast": "Henry Fonda, Dana Andrews, Mary Beth Hughes, Anthony Quinn, William Eythe",
+    "plot": "A posse discovers a trio of men they suspect of murder and cow theft and are split between handing them over to the law or lynching them on the spot.",
+    "poster": "https://image.tmdb.org/t/p/w500/1rzmL32QaewQbpO1zbhZKMDn5Gz.jpg",
+    "trailer": "hKd34tmlqko",
+    "tmdb_id": 980,
+    "director": "William A. Wellman",
+    "runtime": 76,
+    "streaming": {},
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798104013.4691925
   }
 ]
