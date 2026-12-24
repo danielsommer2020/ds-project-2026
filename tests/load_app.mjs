@@ -29,6 +29,7 @@ export function loadApp({ database = {}, movies = [], shows = [] } = {}) {
     addEventListener() {},
     clearTimeout() {},
     setTimeout() {},
+    requestAnimationFrame() {},
     fetch: () => new Promise(() => {}),
     document: {
       addEventListener() {},

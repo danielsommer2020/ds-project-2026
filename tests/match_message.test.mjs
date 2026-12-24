@@ -104,3 +104,34 @@ test('solo mode never checks for matches', () => {
   phone.swipe('right');
   assert.deepEqual(phone.seen(), { popups: [], messages: [], matches: [] });
 });
+
+test('family: one like is not a match while nobody else has joined', () => {
+  const phone = joinSession('family', []);
+  phone.sync({});
+  phone.swipe('right');
+  phone.sync({});
+  assert.deepEqual(phone.seen(), { popups: [], messages: [], matches: [] });
+});
+
+// Four people joined, two have swiped so far, and both like Heat.
+const halfLiked = {
+  mode: 'family',
+  created: Date.now(),
+  users: { me: {}, kate: {}, leo: {}, mia: {} },
+  swipes: { me: { Heat: 'right' }, kate: { Heat: 'right' } },
+};
+
+test('family: history counts everyone who joined, not just who has swiped', async () => {
+  const refresh = (session) =>
+    loadApp({ database: { '/sessions/1234': session } }).run("refreshPairingMatches('1234')");
+  assert.equal(await refresh(halfLiked), 0);
+  const leoLikesIt = { ...halfLiked.swipes, leo: { Heat: 'right' } };
+  assert.equal(await refresh({ ...halfLiked, swipes: leoLikesIt }), 1);
+});
+
+test('family: saving a session does not add a match the group has not made', async () => {
+  const app = loadApp({ database: { '/sessions/1234': halfLiked } });
+  app.run("S.mode = 'family'; S.code = '1234'; S.mySwipes = { Heat: 'right' }");
+  await app.run('savePairingData()');
+  assert.equal(app.run('S.matches.length'), 0);
+});

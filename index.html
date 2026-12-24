@@ -914,7 +914,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 <!-- FILTERS -->
 <div id="s-filters" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="leaveSession()" style="font-size:13px">✕ New Session</button>
+    <button class="back-btn" id="filters-back-btn" style="font-size:13px"></button>
     <span class="text-muted text-sm" id="f-count">—</span>
   </div>
   <div style="padding:0 20px calc(120px + env(safe-area-inset-bottom))">
@@ -1046,6 +1046,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
       <button class="btn btn-primary" style="flex:2" onclick="lockFiltersAndStart()" id="start-btn">🎬 Start Swiping</button>
     </div>
     <p class="text-muted" style="font-size:12px;text-align:center;margin-top:8px" id="f-hint"></p>
+    <button class="btn btn-outline btn-sm" id="filters-end-btn" style="display:none;margin:16px auto 0" onclick="confirmEndSession()">End Session</button>
   </div>
 </div>
 
@@ -1587,7 +1588,7 @@ function initAuth(){
     document.addEventListener('fbAuthReady', initAuth, {once:true});
 
   // Save pairing when user hides/closes the app — catches admin leaving without
-  // tapping "New Session". visibilitychange fires on tab switch/app close.
+  // tapping "End Session". visibilitychange fires on tab switch/app close.
   // pagehide fires on iOS Safari when navigating away.
   const _emergencySave = ()=>{
     if(!AUTH) return;
@@ -1975,6 +1976,13 @@ async function saveSoloHistory(){
   }
 }
 
+function confirmEndSession(){
+  if(!S.code&&!S.queue.length){ leaveSession(); return; } // solo, nothing to lose yet
+  const sub=!S.queue.length?"You'll need a new code to start again."
+    :S.soloMode?'Your likes stay in Match History.':'Your likes and matches stay in Match History.';
+  showDeleteSheet('End this session?',sub,leaveSession,'End Session');
+}
+
 async function leaveSession(){
   // Always save pairing when a session existed — even with 0 swipes.
   // This guarantees the admin gets a pairing folder that refreshPairingMatches
@@ -2114,8 +2122,7 @@ function handleSync(data){
     members.forEach(uid=>{ Object.entries(data.swipes[uid]||{}).forEach(([t,dir])=>{ if(dir==='right') counts[t]=(counts[t]||0)+1; }); });
     const newMatches=[];
     Object.entries(counts).forEach(([title,n])=>{
-      const threshold=data.mode==='family'?n>total/2:n>=2;
-      if(threshold&&!S.seenMatches.has(title)&&S.mySwipes[title]==='right') newMatches.push(title);
+      if(isMatch(n,total,data.mode)&&!S.seenMatches.has(title)&&S.mySwipes[title]==='right') newMatches.push(title);
     });
     if(newMatches.length){
       recordMatches(newMatches);
@@ -2188,6 +2195,12 @@ function syncFilters(){
     c.style.pointerEvents = '';
     c.style.opacity       = '';
   });
+  // Mid-session the top button goes back to the cards, and ending moves to the bottom
+  const swiping=S.queue.length>0;
+  const backBtn=document.getElementById('filters-back-btn');
+  backBtn.textContent=swiping?'← Keep Swiping':'✕ End Session';
+  backBtn.onclick=swiping?()=>go('s-swipe'):confirmEndSession;
+  document.getElementById('filters-end-btn').style.display=swiping?'block':'none';
   updateFilterCount();
   initParentalSlider();
   // Refresh after async load
@@ -2805,8 +2818,7 @@ function doSwipe(dir){
   if(dir==='right'&&S.code&&!S.seenMatches.has(movie[0])){
     const uids=Object.keys(S.allSwipes||{}).filter(u=>u!==(AUTH?.uid||'host'));
     const likes=1+uids.filter(uid=>S.allSwipes[uid]?.[movie[0]]==='right').length;
-    const threshold=S.mode==='family'?likes>Object.keys(S.members).length/2:likes>=2;
-    if(threshold){ recordMatches([movie[0]]); showMatchPopup(movie[0]); }
+    if(isMatch(likes,Object.keys(S.members).length,S.mode)){ recordMatches([movie[0]]); showMatchPopup(movie[0]); }
   }
   const uid=AUTH?.uid||'anon';
   if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[movie[0]]:dir}); fbPatch(`/sessions/${S.code}/progress`,{[uid]:S.myIdx}); }
@@ -2825,6 +2837,8 @@ function undoSwipe(){
 // ═══════════════════════════════════════════════════════════════════════════
 // 12. MATCHING & SAVES
 // ═══════════════════════════════════════════════════════════════════════════
+// Couples: both like it. Family: more than half of everyone who joined, and never one person alone.
+function isMatch(likes,total,mode){ return likes>=2&&(mode!=='family'||likes>total/2); }
 function recordMatches(titles){
   titles.forEach(title=>{ S.seenMatches.add(title); if(!S.matches.includes(title)) S.matches.push(title); });
   saveMatches(); savePairingData();
@@ -2883,7 +2897,7 @@ async function refreshPairingMatches(code){
 
     const allSwipes  = session.swipes;
     const members    = Object.keys(allSwipes);
-    const total      = members.length;
+    const total      = Object.keys(session.users||allSwipes).length;
     if(!total) return 0;
 
     // Get my swipes — try real UID first, then 'host' fallback
@@ -2895,8 +2909,7 @@ async function refreshPairingMatches(code){
     Object.keys(mySwipes).forEach(title=>{
       if(mySwipes[title] !== 'right') return;
       const rightCount = members.filter(u=>allSwipes[u]?.[title]==='right').length;
-      const threshold  = session.mode==='family' ? rightCount > total/2 : rightCount >= 2;
-      if(threshold) freshMatches.push(title);
+      if(isMatch(rightCount,total,session.mode)) freshMatches.push(title);
     });
 
     if(!freshMatches.length) return 0;
@@ -2974,7 +2987,7 @@ async function savePairingData(){
     if(session?.swipes){
       const allSwipes=session.swipes;
       const members=Object.keys(allSwipes);
-      const total=members.length;
+      const total=Object.keys(session.users||allSwipes).length;
       const myAllSwipes={...existingSwipes,...S.mySwipes,
         // Also merge any swipes stored under 'host' key (backward compat)
         ...(allSwipes['host']||{})};
@@ -2982,8 +2995,7 @@ async function savePairingData(){
         Object.keys(myAllSwipes).forEach(title=>{
           if(myAllSwipes[title]!=='right') return;
           const rightCount=members.filter(u=>allSwipes[u]?.[title]==='right').length;
-          const threshold=session.mode==='family'?rightCount>total/2:rightCount>=2;
-          if(threshold) sessionMatches.push(title);
+          if(isMatch(rightCount,total,session.mode)) sessionMatches.push(title);
         });
       }
     }
@@ -3324,9 +3336,10 @@ function addLongPress(el, callback){
 }
 
 // ── Delete sheet ───────────────────────────────────────────────────────────
-function showDeleteSheet(title, sub, onConfirm){
+function showDeleteSheet(title, sub, onConfirm, confirmLabel='🗑 Delete'){
   document.getElementById('delete-sheet-title').textContent   = title;
   document.getElementById('delete-sheet-sub').textContent     = sub;
+  document.getElementById('delete-sheet-confirm').textContent = confirmLabel;
   document.getElementById('delete-sheet-confirm').onclick     = ()=>{ hideDeleteSheet(); onConfirm(); };
   document.getElementById('delete-sheet-overlay').classList.add('visible');
 }
