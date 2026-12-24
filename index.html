@@ -825,6 +825,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
     </div>
     <!-- Action buttons -->
     <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-secondary btn-full" id="resume-btn" style="display:none" onclick="resumeSession()"></button>
       <button class="btn btn-primary btn-full" onclick="go('s-mode')">Create New Session</button>
       <button class="btn btn-outline btn-full" style="font-size:14px" onclick="soloTest()">Solo Mode</button>
       <div style="display:flex;align-items:center;gap:12px;margin:4px 0">
@@ -944,7 +945,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
     <div id="filters-guest-locked" style="display:none;background:var(--surface3);
       border:1px solid var(--border);border-radius:10px;padding:10px 14px;
       font-size:13px;color:var(--muted);margin-top:8px">
-      🔒 Only the host can change filters. Waiting for them to start the session.
+      🔒 Only the host can change filters.
     </div>
 
     <!-- Parental Control Slider -->
@@ -1042,7 +1043,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
       <div class="side"><span id="ready-partner-name">Partner</span><div class="ready-check" id="ready-partner">–</div></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:12px">
-      <button class="btn btn-outline" style="flex:1" onclick="clearFilters()">Clear All</button>
+      <button class="btn btn-outline" style="flex:1" id="filters-clear-btn" onclick="clearFilters()">Clear All</button>
       <button class="btn btn-primary" style="flex:2" onclick="lockFiltersAndStart()" id="start-btn">🎬 Start Swiping</button>
     </div>
     <p class="text-muted" style="font-size:12px;text-align:center;margin-top:8px" id="f-hint"></p>
@@ -1335,7 +1336,7 @@ const S = {
   // Swiping
   filters: {genres:[],yearFrom:1980,yearTo:2026,minRating:0,
             director:'',actor:'',streamers:[],seasons:[],statuses:[]},
-  queue: [], myIdx: 0, mySwipes: {}, partnerSwipes: {},
+  queue: [], seed: 0, deckFilters: '', myIdx: 0, mySwipes: {}, partnerSwipes: {},
   matches: [], seenMatches: new Set(),
   allSwipes: {},
   // UI
@@ -1348,7 +1349,7 @@ const S = {
   // Sync
   sseSource: null, _pollTimer: null, _unsubscribeSync: null,
   // Timers
-  _filterTimer: null, _saveTimer: null, _lastLocalEdit: 0,
+  _filterTimer: null, _saveTimer: null,
   // Cache
   tmdbCache: {}, streamingCache: {},
 };
@@ -1619,6 +1620,7 @@ function updateHomeProfile(user){
       }
     });
   }
+  updateResumeButton();
   loadPairings(user.uid);
 }
 
@@ -1845,6 +1847,7 @@ async function createSession(mode){
   const myName = AUTH?.displayName||'You';
   resetSession();
   S.mode=mode; S.role='host'; S.code=code; S.myName=myName;
+  rememberSession();
   document.getElementById('w-code').textContent=S.code;
   document.getElementById('w-status').textContent=mode==='family'
     ?'Share the code — up to 6 people can join'
@@ -1857,83 +1860,73 @@ async function createSession(mode){
     await fbSet(`/sessions/${S.code}`,{
       mode, contentType:S.contentType, maxMembers:mode==='family'?6:2,
       users:{[uid]:{name:S.myName,role:'host'}},
-      filters:S.filters, filtersLocked:false, created:Date.now(),
+      filters:sessionFilters(), filtersLocked:false, created:Date.now(),
       swipes:{}, progress:{}
     });
     startSync();
   }
 }
 
-async function joinSession(){
+async function joinSession(code=document.getElementById('join-code').value.trim()){
   const name=AUTH?.displayName||'Guest';
-  const code=document.getElementById('join-code').value.trim().toUpperCase();
   if(code.length!==4){ toast('Enter the 4-digit code'); return; }
 
-  // ── Phase 1: Read session — safe to fail, nothing set yet ────────────
-  let data;
-  try{
-    data = await fbGet(`/sessions/${code}`);
-  }catch(e){
-    toast('Could not reach server — check your connection'); return;
-  }
-  if(!data){ toast('Session not found'); return; }
+  // ── Phase 1: Read session — nothing set yet ───────────────────────────
+  const data=await fbGet(`/sessions/${code}`);
+  if(!data){ toast('Session not found'); forgetSession(); return; }
 
-  const currentMembers=Object.keys(data.users||{}).length;
-  if(currentMembers>=(data.maxMembers||2)){
+  const uid   = AUTH?.uid||`guest_${Date.now()}`;
+  const users = data.users||{};
+  const me    = users[uid]; // set when I'm coming back to this session
+  if(!me&&Object.keys(users).length>=(data.maxMembers||2)){
     toast(`Session is full (${data.maxMembers||2} max)`); return;
   }
+  const saved = me ? await fbGet(`/pairings/${uid}/${code}`) : null;
 
-  // ── Phase 2: Set local state ──────────────────────────────────────────
-  const uid = AUTH?.uid||`guest_${Date.now()}`;
-  const joinFilters = normalizeFilters(data.filters);
-  const joinMembers = data.users||{};
+  // ── Phase 2: Set local state, restoring my role, likes and matches ────
   resetSession();
-  S.myName=name; S.role='member'; S.mode=data.mode||'couples';
+  S.myName=name; S.role=me?.role||'member'; S.mode=data.mode||'couples';
   S.code=code; S.contentType=data.contentType||'movies';
-  S.filters=joinFilters; S.members=joinMembers;
+  receiveFilters(data.filters); S.members=users;
+  S.mySwipes=data.swipes?.[uid]||{};
+  S.matches=saved?.matches||[]; S.seenMatches=new Set(S.matches);
+  updateMatchCount();
   if(S.mode==='couples'){
-    const other=Object.keys(data.users||{})[0];
-    S.partnerName=data.users?.[other]?.name||'Host';
+    const other=Object.keys(users).find(u=>u!==uid);
+    S.partnerName=users[other]?.name||(S.role==='host'?'':'Host');
   }
+  rememberSession();
+  await fbPatch(`/sessions/${code}/users`,{[uid]:{name,role:S.role}});
 
-  // ── Phase 3: Write to Firebase — if this fails, clear state and bail ──
-  try{
-    await fbPatch(`/sessions/${code}/users`,{[uid]:{name,role:'member'}});
-  }catch(e){
-    // Roll back — reset so user isn't stuck in a half-joined state
-    S.code=''; S.role=''; S.mode=''; S.contentType='movies';
-    resetSession();
-    toast('Failed to join session — please try again'); return;
-  }
-
-  // ── Phase 4: Navigate and sync ────────────────────────────────────────
-  document.getElementById('w-code').textContent=code;
-  document.getElementById('w-status').textContent =
-    `Joined! Waiting for ${S.partnerName||'the host'} to start the session...`;
-  document.getElementById('w-go-filters-btn').style.display='none';
-  updateMembersList({...data.users,[uid]:{name,role:'member'}});
-  go('s-waiting');
-  startSync();
-
-  // ── Phase 5: Restore prior swipe progress if session already started ──
+  // ── Phase 3: Go to my card if swiping has started, or wait ────────────
   if(data.filtersLocked&&data.seed){
-    try{
-      S.filters=normalizeFilters(data.filters); buildQueue(data.seed);
-      S.mySwipes=data.swipes?.[uid]||{}; S.myIdx=data.progress?.[uid]||0;
-      const saved=await fbGet(`/pairings/${uid}/${code}`);
-      if(saved?.matches){
-        S.matches=saved.matches;
-        saved.matches.forEach(t=>S.seenMatches.add(t));
-        await storeSet('all_matches',S.matches);
-        updateMatchCount();
-      }
-      go('s-swipe');
-    }catch(e){
-      // Non-critical — user lands on waiting screen instead, can still swipe
-      console.warn('joinSession progress restore:', e.message);
-    }
+    buildQueue(data.seed);
+    go('s-swipe');
+  }else{
+    document.getElementById('w-code').textContent=code;
+    document.getElementById('w-status').textContent=S.role==='host'
+      ?'Share the code to invite others'
+      :`Joined! Waiting for ${S.partnerName||'the host'} to start the session...`;
+    document.getElementById('w-go-filters-btn').style.display=S.role==='host'?'block':'none';
+    updateMembersList({...users,[uid]:{name,role:S.role}});
+    go('s-waiting');
   }
+  startSync();
 }
+
+// The home screen offers this session again after a reload, until it is ended
+function rememberSession(){ storeSet('active_session',{uid:AUTH?.uid,code:S.code}); updateResumeButton(); }
+function forgetSession(){ storeSet('active_session',null); updateResumeButton(); }
+function activeSessionCode(){
+  const active=storeGet('active_session');
+  return active?.code&&active.uid===AUTH?.uid ? active.code : '';
+}
+function updateResumeButton(){
+  const btn=document.getElementById('resume-btn'), code=activeSessionCode();
+  btn.style.display=code?'block':'none';
+  btn.textContent=`Resume Session ${code} →`;
+}
+function resumeSession(){ joinSession(activeSessionCode()); }
 
 // Save solo session history — liked titles only, no partner, no matches.
 // Uses same /pairings/{uid}/ path so loadPairings renders it automatically.
@@ -1978,8 +1971,7 @@ async function saveSoloHistory(){
 
 function confirmEndSession(){
   if(!S.code&&!S.queue.length){ leaveSession(); return; } // solo, nothing to lose yet
-  const sub=!S.queue.length?"You'll need a new code to start again."
-    :S.soloMode?'Your likes stay in Match History.':'Your likes and matches stay in Match History.';
+  const sub=S.soloMode?'Your likes stay in Match History.':`You can rejoin with code ${S.code}. Your likes and matches are kept.`;
   showDeleteSheet('End this session?',sub,leaveSession,'End Session');
 }
 
@@ -1998,6 +1990,7 @@ async function leaveSession(){
     }
   }
   stopSync();
+  forgetSession();
   // Full clear including session identity
   S.code=''; S.role=''; S.mode=''; S.contentType='movies';
   resetSession();
@@ -2065,6 +2058,11 @@ function normalizeFilters(f){
   };
 }
 
+function isGuest(){ return !!S.code&&S.role!=='host'; }
+// Region decides which titles are streaming, so everyone has to use the host's
+function sessionFilters(){ return {...normalizeFilters(S.filters),region:S.region}; }
+function receiveFilters(f){ S.filters=normalizeFilters(f); if(f?.region) S.region=f.region; }
+
 function handleSync(data){
   if(!S.code) return;
   const myUid=AUTH?.uid||(S.role==='host'?'host':'guest');
@@ -2096,22 +2094,22 @@ function handleSync(data){
     }
   }
 
-  // Filter sync
-  if(data.filters&&S.screen==='s-filters'){
-    const isHostFilter=data.mode==='family'&&S.role!=='host';
-    if(isHostFilter||(Date.now()-S._lastLocalEdit)>2000){
-      S.filters=normalizeFilters(data.filters); applyFiltersToUI(); updateFilterCount();
-    }
-  }
-
   // Start swiping — only fire when guest is on waiting or filters screen
   const SWIPE_SCREENS = ['s-waiting','s-filters'];
-  if(data.filtersLocked&&data.seed&&S.queue.length===0&&SWIPE_SCREENS.includes(S.screen)){
-    S.filters     = normalizeFilters(data.filters);
+  const started=data.filtersLocked&&data.seed;
+  if(started&&S.queue.length===0&&SWIPE_SCREENS.includes(S.screen)){
+    receiveFilters(data.filters);
     S.contentType = data.contentType || S.contentType || 'movies';
     buildQueue(data.seed);
     go('s-swipe');
+  }else if(started&&S.queue.length&&isGuest()&&data.seed!==S.seed){
+    // The host applied new filters mid-session
+    receiveFilters(data.filters); buildQueue(data.seed);
+    if(S.screen==='s-swipe'){ renderSwipe(); toast('The host changed the filters'); }
   }
+
+  // Filter sync
+  if(data.filters&&S.screen==='s-filters'&&isGuest()){ receiveFilters(data.filters); syncFilters(); }
 
   // Match detection — whoever completes a match celebrates in doSwipe, everyone else gets a message
   if(data.swipes){
@@ -2171,35 +2169,29 @@ function syncFilters(){
     document.querySelectorAll('#status-chips .chip').forEach(c=>c.classList.toggle('active',(S.filters.statuses||[]).includes(c.dataset.val)));
   }
   // Labels
-  const isHost = S.role === 'host';
-  const isGuest = !isHost && !!S.code; // guest in an active session
+  const guest = isGuest();
   const hb=document.getElementById('filters-host-only');
   const gl=document.getElementById('filters-guest-locked');
   const sb=document.getElementById('start-btn');
   // Host sees banner only in family mode; guest always sees locked banner
-  if(hb) hb.style.display=(!isGuest && S.mode==='family') ? 'block' : 'none';
-  if(gl) gl.style.display=isGuest ? 'block' : 'none';
-  if(sb) sb.style.display=isGuest ? 'none' : '';
-  // Lock all inputs for guests
-  ['yr-from','yr-to','min-rating','director-input','actor-input'].forEach(id=>{
-    const el=document.getElementById(id); if(el) el.disabled=isGuest;
+  if(hb) hb.style.display=(!guest && S.mode==='family') ? 'block' : 'none';
+  if(gl) gl.style.display=guest ? 'block' : 'none';
+  if(sb) sb.style.display=guest ? 'none' : '';
+  document.getElementById('filters-clear-btn').style.display=guest ? 'none' : '';
+  // Only the host can change filters
+  ['yr-from','yr-to','min-rating','director-input','actor-input','region-select'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.disabled=guest;
   });
-  // Lock streaming/season/status chips for guests — NOT genre chips
-  // (genre chips use class 'genre-chip chip'; non-genre chips are '.chip' only)
-  document.querySelectorAll('.chip:not(.genre-chip)').forEach(c=>{
-    c.style.pointerEvents = isGuest ? 'none' : '';
-    c.style.opacity       = isGuest ? '0.5'  : '';
-  });
-  // Genre chips are always interactive — host controls via syncFilters state
-  document.querySelectorAll('.genre-chip').forEach(c=>{
-    c.style.pointerEvents = '';
-    c.style.opacity       = '';
+  document.querySelectorAll('#s-filters .chip,#s-filters .streamer-chip').forEach(c=>{
+    c.disabled      = guest;
+    c.style.opacity = guest ? '0.5' : '';
   });
   // Mid-session the top button goes back to the cards, and ending moves to the bottom
   const swiping=S.queue.length>0;
   const backBtn=document.getElementById('filters-back-btn');
   backBtn.textContent=swiping?'← Keep Swiping':'✕ End Session';
-  backBtn.onclick=swiping?()=>go('s-swipe'):confirmEndSession;
+  backBtn.onclick=swiping?keepSwiping:confirmEndSession;
+  sb.textContent=swiping?'Apply Filters':'🎬 Start Swiping';
   document.getElementById('filters-end-btn').style.display=swiping?'block':'none';
   updateFilterCount();
   initParentalSlider();
@@ -2207,18 +2199,10 @@ function syncFilters(){
   setTimeout(()=>{ if(S.screen==='s-filters') updateFilterCount(); },700);
 }
 
-function applyFiltersToUI(){
-  document.querySelectorAll('.genre-chip').forEach(c=>c.classList.toggle('active',S.filters.genres.includes(c.textContent)));
-  document.getElementById('yr-from').value=S.filters.yearFrom;
-  document.getElementById('yr-to').value=S.filters.yearTo;
-  document.getElementById('min-rating').value=S.filters.minRating;
-  document.getElementById('yr-from-val').textContent=S.filters.yearFrom;
-  document.getElementById('yr-to-val').textContent=S.filters.yearTo;
-  document.getElementById('rating-val').textContent=S.filters.minRating;
-}
+// Leave Filters without applying what was changed there
+function keepSwiping(){ receiveFilters(JSON.parse(S.deckFilters)); go('s-swipe'); }
 
 function toggleGenre(g){
-  S._lastLocalEdit=Date.now();
   const i=S.filters.genres.indexOf(g);
   if(i>=0) S.filters.genres.splice(i,1); else S.filters.genres.push(g);
   document.querySelectorAll('.genre-chip').forEach(c=>c.classList.toggle('active',S.filters.genres.includes(c.textContent)));
@@ -2227,7 +2211,6 @@ function toggleGenre(g){
 }
 
 function updateFilter(){
-  S._lastLocalEdit=Date.now();
   let from=parseInt(document.getElementById('yr-from').value);
   let to  =parseInt(document.getElementById('yr-to').value);
   if(from>to){ [from,to]=[to,from]; document.getElementById('yr-from').value=from; document.getElementById('yr-to').value=to; }
@@ -2240,15 +2223,16 @@ function updateFilter(){
   clearTimeout(S._filterTimer); S._filterTimer=setTimeout(pushFilters,500);
 }
 
-function pushFilters(){ if(S.code) fbPatch(`/sessions/${S.code}`,{filters:S.filters}); }
+// Mid-session changes wait for Apply Filters
+function pushFilters(){ if(S.code&&!isGuest()&&!S.queue.length) fbPatch(`/sessions/${S.code}`,{filters:sessionFilters()}); }
 
 function initParentalSlider(){
   const track = document.getElementById('parental-track');
   const thumb = document.getElementById('parental-thumb');
   if(!track || !thumb) return;
 
-  const isGuest = !!(S.code && S.role !== 'host');
-  track.classList.toggle('locked-guest', isGuest);
+  const guest = isGuest();
+  track.classList.toggle('locked-guest', guest);
 
   // Reflect current state without animation
   const on  = !!S.filters.parentalControl;
@@ -2264,7 +2248,7 @@ function initParentalSlider(){
   let dragging=false, startX=0, startLeft=0, moved=false;
 
   thumb.onpointerdown = e => {
-    if(isGuest) return;
+    if(guest) return;
     dragging=true; moved=false;
     startX    = e.clientX;
     startLeft = parseFloat(thumb.style.left)||5;
@@ -2305,7 +2289,7 @@ function initParentalSlider(){
 
   // Tap track (anywhere except thumb) to toggle
   track.onclick = e => {
-    if(isGuest || e.target===thumb || e.target.closest('#parental-thumb')) return;
+    if(guest || e.target===thumb || e.target.closest('#parental-thumb')) return;
     setParentalControl(!S.filters.parentalControl);
   };
 }
@@ -2315,7 +2299,6 @@ function setParentalControl(on){
   const thumb = document.getElementById('parental-thumb');
   if(!track||!thumb) return;
   S.filters.parentalControl = on;
-  S._lastLocalEdit = Date.now();
   const max = track.offsetWidth - thumb.offsetWidth - 10;
   track.classList.toggle('is-on', on);
   thumb.style.left = on ? max + 'px' : '5px';
@@ -2359,10 +2342,10 @@ function clearFilters(){
   document.getElementById('actor-options').innerHTML='';
   document.querySelectorAll('#seasons-chips .chip,#status-chips .chip,.genre-chip').forEach(c=>c.classList.remove('active'));
   syncFilters();
-  if(S.code) fbPatch(`/sessions/${S.code}`,{filters:S.filters});
+  pushFilters();
 }
 
-function setRegion(val){ S.region=val; S.streamingCache={}; document.getElementById('region-select').value=val; buildStreamerChips(); toast(`Region: ${val}`); }
+function setRegion(val){ S.region=val; S.streamingCache={}; document.getElementById('region-select').value=val; buildStreamerChips(); updateFilterCount(); pushFilters(); toast(`Region: ${val}`); }
 
 function updateDirectorFilter(){
   const val=document.getElementById('director-input').value.trim();
@@ -2420,7 +2403,6 @@ function buildStreamerChips(){
 }
 
 function toggleStreamer(id,btn){
-  S._lastLocalEdit=Date.now();
   const numId = parseInt(id,10);
   if(!S.filters.streamers) S.filters.streamers=[];
   const i = S.filters.streamers.indexOf(numId);
@@ -2431,7 +2413,6 @@ function toggleStreamer(id,btn){
 
 function toggleStreamerGroup(ids, btn){
   // Toggle all IDs for a service (e.g. Amazon Prime = [119, 1796])
-  S._lastLocalEdit=Date.now();
   if(!S.filters.streamers) S.filters.streamers=[];
   const anyActive = ids.some(id=>S.filters.streamers.includes(id));
   if(anyActive){
@@ -2447,7 +2428,6 @@ function toggleStreamerGroup(ids, btn){
 }
 
 function toggleSeason(val){
-  S._lastLocalEdit=Date.now();
   const i=(S.filters.seasons||[]).indexOf(val);
   if(i>=0) S.filters.seasons.splice(i,1); else { if(!S.filters.seasons) S.filters.seasons=[]; S.filters.seasons.push(val); }
   document.querySelectorAll('#seasons-chips .chip').forEach(c=>c.classList.toggle('active',(S.filters.seasons||[]).includes(c.dataset.val)));
@@ -2455,7 +2435,6 @@ function toggleSeason(val){
 }
 
 function toggleStatus(val){
-  S._lastLocalEdit=Date.now();
   const i=(S.filters.statuses||[]).indexOf(val);
   if(i>=0) S.filters.statuses.splice(i,1); else { if(!S.filters.statuses) S.filters.statuses=[]; S.filters.statuses.push(val); }
   document.querySelectorAll('#status-chips .chip').forEach(c=>c.classList.toggle('active',(S.filters.statuses||[]).includes(c.dataset.val)));
@@ -2483,32 +2462,31 @@ function seededShuffle(arr,seed){
   for(let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
-function buildQueue(seed,filtered){
-  const f=filtered||getFilteredMovies(), content=getActiveContent();
-  S.queue=seededShuffle(f.map((_,i)=>content.indexOf(f[i])),seed); S.myIdx=0;
+// Everyone with the same seed and filters gets the same order. Titles I've swiped go first, so I carry on after them.
+function buildQueue(seed){
+  const content=getActiveContent();
+  const deck=seededShuffle(getFilteredMovies().map(m=>content.indexOf(m)),seed);
+  const isSwiped=i=>Object.hasOwn(S.mySwipes,content[i][0]);
+  const swiped=deck.filter(isSwiped);
+  S.queue=[...swiped,...deck.filter(i=>!isSwiped(i))]; S.myIdx=swiped.length;
+  S.seed=seed; S.deckFilters=JSON.stringify(sessionFilters()); S.undoStack=[];
 }
 
 async function lockFiltersAndStart(){
   const filtered=getFilteredMovies();
   if(!filtered.length){ toast('No titles match your filters'); return; }
+  if(S.queue.length&&JSON.stringify(sessionFilters())===S.deckFilters){ go('s-swipe'); return; }
   const btn=document.getElementById('start-btn');
   if(btn){ btn.textContent='Starting...'; btn.disabled=true; }
 
-  let seed=Math.floor(Math.random()*99999)+1;
-  if(CFG.fbUrl&&S.code){
-    try{
-      const ex=await fbGet(`/sessions/${S.code}`);
-      if(ex?.filtersLocked&&ex.seed){ seed=ex.seed; S.filters=normalizeFilters(ex.filters); }
-    }catch(e){}
-  }
-
-  buildQueue(seed, getFilteredMovies());
+  const seed=Math.floor(Math.random()*99999)+1;
+  buildQueue(seed);
 
   // AWAIT the Firebase write so guest SSE receives filtersLocked+seed
   // before host navigates away
   if(CFG.fbUrl&&S.code){
     await fbPatch(`/sessions/${S.code}`,{
-      filters:      S.filters,
+      filters:      sessionFilters(),
       filtersLocked:true,
       seed,
       contentType:  S.contentType
@@ -2518,7 +2496,7 @@ async function lockFiltersAndStart(){
     await new Promise(r=>setTimeout(r,800));
   }
 
-  if(btn){ btn.textContent='Start Swiping'; btn.disabled=false; }
+  if(btn) btn.disabled=false;
   go('s-swipe');
 }
 
@@ -3584,6 +3562,7 @@ function openPerson(name,type){
 function closePerson(){ go(S.screen==='s-person'&&document.getElementById('match-popup').classList.contains('hidden')?'s-home':'s-swipe'); }
 
 function swipeWithPerson(){
+  if(isGuest()){ toast('Only the host can change filters'); return; }
   if(!_personTitles.length) return;
   if(_personType==='director'){ S.filters.director=_personName; S.filters.actor=''; }
   else{ S.filters.actor=_personName; S.filters.director=''; }
@@ -3664,6 +3643,8 @@ async function startGenreSession(genre, contentType){
   S.contentType = type;
   S.filters     = filters;
 
+  rememberSession();
+
   // Update waiting screen
   const typeLabel = type === 'tv' ? 'TV Shows' : 'Movies';
   document.getElementById('w-code').textContent  = code;
@@ -3694,7 +3675,7 @@ async function startGenreSession(genre, contentType){
       mode, contentType: type,
       maxMembers:    mode === 'family' ? 6 : 2,
       users:         {[uid]: {name:myName, role:'host'}},
-      filters,
+      filters:       sessionFilters(),
       filtersLocked: false,
       created:       Date.now(),
       swipes:        {},

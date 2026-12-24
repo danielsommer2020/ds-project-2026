@@ -6,13 +6,14 @@ import { loadApp } from './load_app.mjs';
 const text = (app, id) => app.run(`document.getElementById('${id}').textContent`);
 
 function openFilters(state) {
-  const app = loadApp();
+  const movies = ['Heat', 'Alien'].map((title) => [title, 1995, 'Drama', 8, '', '', '', '', 100, '', {}, {}]);
+  const app = loadApp({ movies });
   app.run(`var ended = 0; leaveSession = () => ended++; ${state}; syncFilters()`);
   return app;
 }
 
 test('while swiping, the top button returns to the cards', () => {
-  const app = openFilters("S.code = '1234'; S.role = 'member'; S.queue = [0, 1]; S.myIdx = 1");
+  const app = openFilters("S.code = '1234'; S.role = 'member'; buildQueue(1); S.myIdx = 1");
   assert.equal(text(app, 'filters-back-btn'), '← Keep Swiping');
   app.run("document.getElementById('filters-back-btn').onclick()");
   assert.equal(app.run('S.screen'), 's-swipe');
