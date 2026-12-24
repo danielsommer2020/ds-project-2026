@@ -163723,38 +163723,6 @@
     "tmdb_id": 1311031
   },
   {
-    "title": "Ikiru",
-    "year": 2024,
-    "genre": "Drama",
-    "rating": 8.3,
-    "director": "Akira Kurosawa",
-    "cast": "Takashi Shimura, Haruo Tanaka, Nobuo Kaneko, Bokuzen Hidari, Miki Odagiri",
-    "plot": "Kanji Watanabe is a middle-aged man who has worked in the same monotonous bureaucratic position for decades. Learning he has cancer, he starts to look for the meaning of his life.",
-    "poster": "https://image.tmdb.org/t/p/w500/dgNTS4EQDDVfkzJI5msKuHu2Ei3.jpg",
-    "runtime": 143,
-    "trailer": "geKhyNerWM8",
-    "streaming": {},
-    "streaming_updated": 1798102062.3789089,
-    "ratings": {},
-    "tmdb_id": null
-  },
-  {
-    "title": "High and Low",
-    "year": 2024,
-    "genre": "Thriller",
-    "rating": 8.4,
-    "director": "Akira Kurosawa",
-    "cast": "Toshirō Mifune, Tatsuya Nakadai, Kyōko Kagawa, Tatsuya Mihashi, Isao Kimura",
-    "plot": "A Yokohama shoe executive faces a wrenching choice when kidnappers mistakenly seize his chauffeur’s son but demand the ransom anyway.",
-    "poster": "https://image.tmdb.org/t/p/w500/tgNjemQPG96uIezpiUiXFcer5ga.jpg",
-    "runtime": 142,
-    "trailer": "ELsgPvgDBoY",
-    "streaming": {},
-    "streaming_updated": 1798102062.3882818,
-    "ratings": {},
-    "tmdb_id": null
-  },
-  {
     "title": "Radical",
     "year": 2024,
     "genre": "Drama",
@@ -164104,22 +164072,6 @@
     "streaming_updated": 1798102062.5405529,
     "ratings": {},
     "tmdb_id": 605863
-  },
-  {
-    "title": "Grave of the Fireflies",
-    "year": 1991,
-    "genre": "Action",
-    "rating": 8.4,
-    "director": "Isao Takahata",
-    "cast": "Tsutomu Tatsumi, Ayano Shiraishi, Yoshiko Shinohara, Akemi Yamaguchi, Masayo Sakai",
-    "plot": "In the final months of World War II, 14-year-old Seita and his sister Setsuko are orphaned when their mother is killed during an air raid in Kobe, Japan. After a falling out with their aunt, they move into an abandoned b",
-    "poster": "https://image.tmdb.org/t/p/w500/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg",
-    "runtime": 89,
-    "trailer": "QZbcx0WNrMU",
-    "streaming": {},
-    "streaming_updated": 1798102062.4804106,
-    "ratings": {},
-    "tmdb_id": null
   },
   {
     "title": "One Flew Over the Cuckoo's Nest",
@@ -165055,22 +165007,6 @@
       "US": "G"
     },
     "tmdb_id": 92321
-  },
-  {
-    "title": "Neon Genesis Evangelion: The End of Evangelion",
-    "year": 2004,
-    "genre": "Sci-Fi",
-    "rating": 8.3,
-    "director": "Hideaki Anno",
-    "cast": "Megumi Ogata, Megumi Hayashibara, Kotono Mitsuishi, Yuko Miyamura, Fumihiko Tachiki",
-    "plot": "SEELE orders an all-out attack on NERV, aiming to destroy the Evas before Gendo can advance his own plans for the Human Instrumentality Project. Shinji is pushed to the limits of his sanity as he is forced to decide the ",
-    "poster": "https://image.tmdb.org/t/p/w500/j6G24dqI4WgUtChhWjfnI4lnmiK.jpg",
-    "runtime": 87,
-    "trailer": "",
-    "streaming": {},
-    "streaming_updated": 1798102062.6800935,
-    "ratings": {},
-    "tmdb_id": null
   },
   {
     "title": "Perfect Blue",
