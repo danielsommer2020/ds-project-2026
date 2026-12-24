@@ -11457,57 +11457,6 @@
     "tmdb_id": 1541
   },
   {
-    "title": "Silence of the Lambs",
-    "year": 1991,
-    "genre": "Thriller",
-    "rating": 8.6,
-    "director": "Jonathan Demme",
-    "cast": "Jodie Foster, Anthony Hopkins, Scott Glenn, Ted Levine",
-    "plot": "A young FBI cadet must receive the help of an incarcerated manipulative cannibal killer to catch another serial killer.",
-    "poster": "https://image.tmdb.org/t/p/w500/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
-    "runtime": 119,
-    "trailer": "6iB21hsprAQ",
-    "streaming": {
-      "AU": [
-        8,
-        385,
-        134,
-        21,
-        1796,
-        588,
-        2804
-      ],
-      "US": [
-        257,
-        583,
-        2383,
-        34
-      ],
-      "GB": [
-        2141
-      ],
-      "NZ": [
-        8,
-        2141
-      ],
-      "CA": [
-        8,
-        230,
-        588,
-        1794,
-        1796,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102031.2971845,
-    "tmdb_id": 274
-  },
-  {
     "title": "City Slickers",
     "year": 1991,
     "genre": "Western",
@@ -13791,16 +13740,16 @@
     "tmdb_id": 3580
   },
   {
-    "title": "WALL-E",
+    "title": "WALL·E",
     "year": 2008,
     "genre": "Sci-Fi",
-    "rating": 8.4,
+    "rating": 8.1,
     "director": "Andrew Stanton",
-    "cast": "Ben Burtt, Elissa Knight, Jeff Garlin, Fred Willard",
-    "plot": "In the distant future, a small robot named WALL-E falls in love with another robot named EVE, who comes to earth on a mission.",
-    "poster": "https://m.media-amazon.com/images/M/MV5BMjExMTg5OTU0NF5BMl5BanBnXkFtZTcwMjMxMzMzMw@@._V1_SX300.jpg",
-    "runtime": 34,
-    "trailer": "",
+    "cast": "Ben Burtt, Elissa Knight, Jeff Garlin, Fred Willard, John Ratzenberger",
+    "plot": "After hundreds of years doing what he was built for, WALL•E— a robot designed to clean up the earth—discovers a new purpose in life when he meets a sleek search robot named EVE. EVE comes to realize that WALL•E has inadvertently stumbled upon the key to the planet's future, and races back to space to report to the humans. Meanwhile, WALL•E chases EVE across the galaxy and sets into motion one of the most imaginative adventures ever brought to the big screen.",
+    "poster": "https://image.tmdb.org/t/p/w500/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
+    "runtime": 98,
+    "trailer": "geplBr2fcZc",
     "streaming": {
       "AU": [
         337
@@ -13823,7 +13772,7 @@
       "GB": "U",
       "US": "G"
     },
-    "streaming_updated": 1798102031.6746106,
+    "streaming_updated": 1798102049.0394163,
     "tmdb_id": 10681
   },
   {
@@ -15510,46 +15459,6 @@
     },
     "streaming_updated": 1798102031.8960466,
     "tmdb_id": 502033
-  },
-  {
-    "title": "The Power of the Dog",
-    "year": 2021,
-    "genre": "Western",
-    "rating": 6.9,
-    "director": "Jane Campion",
-    "cast": "Benedict Cumberbatch, Kirsten Dunst, Jesse Plemons, Kodi Smit-McPhee",
-    "plot": "A bullying rancher is forced to reexamine his worldview when his brother marries a widow.",
-    "poster": "https://image.tmdb.org/t/p/w500/kEy48iCzGnp0ao1cZbNeWR6yIhC.jpg",
-    "runtime": 127,
-    "trailer": "LRDPo0CHrko",
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "GB": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "R"
-    },
-    "streaming_updated": 1798102031.921088,
-    "tmdb_id": 600583
   },
   {
     "title": "Pig",
@@ -23602,40 +23511,6 @@
     "tmdb_id": 11450
   },
   {
-    "title": "Twelve Monkeys",
-    "year": 1995,
-    "genre": "Sci-Fi",
-    "rating": 8.0,
-    "director": "Terry Gilliam",
-    "cast": "Bruce Willis, Madeleine Stowe, Brad Pitt, Christopher Plummer",
-    "plot": "In a future world devastated by disease, a convict is sent back in time to gather information about the man-made virus that wiped out most of the human population.",
-    "poster": "https://image.tmdb.org/t/p/w500/gt3iyguaCIw8DpQZI1LIN5TohM2.jpg",
-    "runtime": 129,
-    "trailer": "Xwh1xBzsc1Q",
-    "streaming": {
-      "AU": [
-        385,
-        134,
-        2804
-      ],
-      "US": [
-        350,
-        2243
-      ],
-      "CA": [
-        230,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102033.4412591,
-    "tmdb_id": 63
-  },
-  {
     "title": "Halloween H20: 20 Years Later",
     "year": 1998,
     "genre": "Horror",
@@ -24979,40 +24854,6 @@
     },
     "streaming_updated": 1798102033.8058112,
     "tmdb_id": 1690
-  },
-  {
-    "title": "A History of Violence",
-    "year": 2005,
-    "genre": "Thriller",
-    "rating": 7.5,
-    "director": "David Cronenberg",
-    "cast": "Viggo Mortensen, Maria Bello, Ed Harris, William Hurt",
-    "plot": "A small-town diner owner becomes a hero after defending himself from criminals, but his heroism attracts unwanted attention.",
-    "poster": "https://image.tmdb.org/t/p/w500/3qnO72NHmUgs9JZXAmu4aId9QDl.jpg",
-    "runtime": 96,
-    "trailer": "jsEcDGKh56U",
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        1825,
-        289,
-        1899,
-        2061
-      ],
-      "NZ": [
-        8
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102033.7882013,
-    "tmdb_id": 59
   },
   {
     "title": "Babel",
@@ -27251,62 +27092,6 @@
     "tmdb_id": 744
   },
   {
-    "title": "The Running Man",
-    "year": 1987,
-    "genre": "Action",
-    "rating": 6.7,
-    "director": "Paul Michael Glaser",
-    "cast": "Arnold Schwarzenegger, Maria Conchita Alonso, Yaphet Kotto",
-    "plot": "A wrongly convicted man must survive a public execution gauntlet staged as a game show.",
-    "poster": "https://image.tmdb.org/t/p/w500/GTAUOhO4BN0peJVvxGEQydJvUO.jpg",
-    "runtime": 101,
-    "trailer": "i2FMhBg0h_8",
-    "streaming": {
-      "AU": [
-        531,
-        582,
-        2303,
-        2304
-      ],
-      "US": [
-        257,
-        2303,
-        2616,
-        582,
-        2528,
-        633,
-        1855
-      ],
-      "GB": [
-        9,
-        531,
-        582,
-        2100,
-        2303,
-        2304
-      ],
-      "CA": [
-        8,
-        531,
-        582,
-        2525,
-        469,
-        605,
-        257,
-        1796,
-        2303,
-        2304
-      ]
-    },
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102034.1987925,
-    "tmdb_id": 865
-  },
-  {
     "title": "Bloodsport",
     "year": 1988,
     "genre": "Action",
@@ -27871,70 +27656,6 @@
     "tmdb_id": 23483
   },
   {
-    "title": "Mission: Impossible Ghost Protocol",
-    "year": 2011,
-    "genre": "Action",
-    "rating": 7.4,
-    "director": "Brad Bird",
-    "cast": "Tom Cruise, Jeremy Renner, Simon Pegg, Paula Patton",
-    "plot": "The IMF is shut down and Ethan Hunt must clear its name by stopping a nuclear launch.",
-    "poster": "https://image.tmdb.org/t/p/w500/eRZTGx7GsiKqPch96k27LK005ZL.jpg",
-    "runtime": 133,
-    "trailer": "7wkih9Yvxq0",
-    "streaming": {
-      "AU": [
-        337,
-        531,
-        582,
-        21,
-        2303,
-        2304
-      ],
-      "US": [
-        2303,
-        2616,
-        582,
-        633
-      ],
-      "GB": [
-        8,
-        9,
-        337,
-        531,
-        29,
-        591,
-        582,
-        1796,
-        2100,
-        2300,
-        2303,
-        2304
-      ],
-      "NZ": [
-        8,
-        337
-      ],
-      "CA": [
-        337,
-        8,
-        531,
-        582,
-        606,
-        1796,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102034.2982616,
-    "tmdb_id": 56292
-  },
-  {
     "title": "True Grit",
     "year": 2010,
     "genre": "Western",
@@ -28129,37 +27850,6 @@
     },
     "streaming_updated": 1798102034.3537838,
     "tmdb_id": 9493
-  },
-  {
-    "title": "When Harry Met Sally...",
-    "year": 1989,
-    "genre": "Comedy",
-    "rating": 7.7,
-    "director": "Rob Reiner",
-    "cast": "Billy Crystal, Meg Ryan, Carrie Fisher, Bruno Kirby",
-    "plot": "Harry and Sally debate whether a man and woman can ever just be friends over the course of many years.",
-    "poster": "https://image.tmdb.org/t/p/w500/rFOiFUhTMtDetqCGClC9PIgnC1P.jpg",
-    "runtime": 96,
-    "trailer": "TQpG579MsQ4",
-    "streaming": {
-      "AU": [
-        21,
-        588
-      ],
-      "GB": [
-        2141
-      ],
-      "NZ": [
-        2141
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102034.4420424,
-    "tmdb_id": 639
   },
   {
     "title": "Ghostbusters II",
@@ -30519,48 +30209,6 @@
     "tmdb_id": 560016
   },
   {
-    "title": "Mission: Impossible – Dead Reckoning Part One",
-    "year": 2023,
-    "genre": "Action",
-    "rating": 7.7,
-    "director": "Christopher McQuarrie",
-    "cast": "Tom Cruise, Hayley Atwell, Ving Rhames, Simon Pegg",
-    "plot": "Ethan Hunt and his IMF team must track down a dangerous weapon before it falls into the wrong hands.",
-    "poster": "https://image.tmdb.org/t/p/w500/NNxYkU70HPurnNCSiCjYAmacwm.jpg",
-    "runtime": 164,
-    "trailer": "HurjfO_TDlQ",
-    "streaming": {
-      "AU": [
-        531,
-        582,
-        21,
-        2303,
-        2304
-      ],
-      "US": [
-        2303,
-        2616,
-        582,
-        633
-      ],
-      "CA": [
-        531,
-        582,
-        230,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102034.7931137,
-    "tmdb_id": 575264
-  },
-  {
     "title": "Black Panther",
     "year": 2018,
     "genre": "Action",
@@ -30595,42 +30243,6 @@
     },
     "streaming_updated": 1798102034.88516,
     "tmdb_id": 284054
-  },
-  {
-    "title": "Crouching Tiger Hidden Dragon",
-    "year": 2000,
-    "genre": "Action",
-    "rating": 7.9,
-    "director": "Ang Lee",
-    "cast": "Yun-Fat Chow, Michelle Yeoh, Ziyi Zhang",
-    "plot": "Two warriors in pursuit of a stolen sword and a notorious fugitive are led on an incredible journey across China.",
-    "poster": "https://image.tmdb.org/t/p/w500/iNDVBFNz4XyYzM9Lwip6atSTFqf.jpg",
-    "runtime": 120,
-    "trailer": "q-HrIQLdaNE",
-    "streaming": {
-      "AU": [
-        21
-      ],
-      "GB": [
-        2745
-      ],
-      "NZ": [
-        2745
-      ],
-      "CA": [
-        531,
-        582,
-        2303,
-        2304
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102034.8017485,
-    "tmdb_id": 146
   },
   {
     "title": "GoldenEye",
@@ -31438,37 +31050,6 @@
     },
     "streaming_updated": 1798102035.0973926,
     "tmdb_id": 9316
-  },
-  {
-    "title": "The Raid: Redemption",
-    "year": 2011,
-    "genre": "Action",
-    "rating": 7.6,
-    "director": "Gareth Evans",
-    "cast": "Iko Uwais, Joe Taslim, Donny Alamsyah, Yayan Ruhian",
-    "plot": "A SWAT team becomes trapped in a tenement run by a ruthless mobster and his army of killers.",
-    "poster": "https://image.tmdb.org/t/p/w500/Abnm1Ws3JH0ReCfEhLMPwPcMcGO.jpg",
-    "runtime": 101,
-    "trailer": "GDYwcjhvD-Y",
-    "streaming": {
-      "AU": [
-        134
-      ],
-      "US": [
-        2745
-      ],
-      "CA": [
-        230,
-        2358
-      ]
-    },
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102035.0901601,
-    "tmdb_id": 94329
   },
   {
     "title": "Bullet Train",
@@ -34103,79 +33684,6 @@
     "tmdb_id": 47964
   },
   {
-    "title": "Star Wars: The Empire Strikes Back",
-    "year": 1980,
-    "genre": "Sci-Fi",
-    "rating": 8.7,
-    "director": "Irvin Kershner",
-    "cast": "Mark Hamill, Harrison Ford, Carrie Fisher, Billy Dee Williams",
-    "plot": "After the Rebels are defeated at Hoth, Luke Skywalker begins Jedi training with Yoda, while his friends are pursued across the galaxy by Darth Vader.",
-    "poster": "https://image.tmdb.org/t/p/w500/nNAeTmF4CtdSgMDplXTDPOpYzsX.jpg",
-    "runtime": 124,
-    "trailer": "vU6L3jXt2r8",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337,
-        2528
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "U",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102035.5840466,
-    "tmdb_id": 1891
-  },
-  {
-    "title": "Star Wars: Return of the Jedi",
-    "year": 1983,
-    "genre": "Sci-Fi",
-    "rating": 8.3,
-    "director": "Richard Marquand",
-    "cast": "Mark Hamill, Harrison Ford, Carrie Fisher, Billy Dee Williams",
-    "plot": "After a daring mission to rescue Han Solo from Jabba the Hutt, the Rebels dispatch to Endor to destroy a more powerful Death Star.",
-    "poster": "https://image.tmdb.org/t/p/w500/jQYlydvHm3kUix1f8prMucrplhm.jpg",
-    "runtime": 132,
-    "trailer": "MAW1E3JIQZE",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "U",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102035.5857415,
-    "tmdb_id": 1892
-  },
-  {
     "title": "Star Wars: The Phantom Menace",
     "year": 1999,
     "genre": "Sci-Fi",
@@ -35194,46 +34702,6 @@
     },
     "streaming_updated": 1798102035.7429135,
     "tmdb_id": 605
-  },
-  {
-    "title": "The Matrix Resurrections",
-    "year": 2021,
-    "genre": "Sci-Fi",
-    "rating": 5.7,
-    "director": "Lana Wachowski",
-    "cast": "Keanu Reeves, Carrie-Anne Moss, Yahya Abdul-Mateen II, Jessica Henwick",
-    "plot": "Return to a world of two realities: one, everyday life; the other, what lies behind it. To find out if his reality is a construct, Neo will have to choose to follow the white rabbit once more.",
-    "poster": "https://image.tmdb.org/t/p/w500/8c4a8kE7PizaGQQnditMmI1xbRp.jpg",
-    "runtime": 148,
-    "trailer": "nNpvWBuTfrc",
-    "streaming": {
-      "AU": [
-        8,
-        1796,
-        1899,
-        1825
-      ],
-      "GB": [
-        9,
-        1825,
-        591,
-        2100,
-        1899
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        469
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102035.734462,
-    "tmdb_id": 624860
   },
   {
     "title": "Harry Potter and the Philosopher's Stone",
@@ -37046,46 +36514,6 @@
     },
     "streaming_updated": 1798102036.0240848,
     "tmdb_id": 458423
-  },
-  {
-    "title": "Eurovision Song Contest: The Story of Fire Saga",
-    "year": 2020,
-    "genre": "Comedy",
-    "rating": 6.5,
-    "director": "David Dobkin",
-    "cast": "Will Ferrell, Rachel McAdams, Pierce Brosnan, Dan Stevens",
-    "plot": "When aspiring musicians Lars and Sigrit are given the chance to represent their country Iceland at Eurovision, their dreams might just come true.",
-    "poster": "https://image.tmdb.org/t/p/w500/9zrbgYyFvwH8sy5mv9eT25xsAzL.jpg",
-    "runtime": 121,
-    "trailer": "7q6Co-nd0lM",
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "GB": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102036.0076056,
-    "tmdb_id": 531454
   },
   {
     "title": "The Out-Laws",
@@ -48441,46 +47869,6 @@
     "tmdb_id": 314
   },
   {
-    "title": "John Wick: Chapter 3",
-    "year": 2019,
-    "genre": "Action",
-    "rating": 7.4,
-    "director": "Chad Stahelski",
-    "cast": "Keanu Reeves, Halle Berry, Ian McShane, Laurence Fishburne",
-    "plot": "Super-assassin John Wick returns with a $14 million price tag on his head and an army of bounty-hunting killers on his trail.",
-    "poster": "https://image.tmdb.org/t/p/w500/ziEuG1essDuWuC5lpWUaw1uXY2O.jpg",
-    "runtime": 131,
-    "trailer": "pU8-7BX9uxs",
-    "streaming": {
-      "AU": [
-        385,
-        21,
-        2804
-      ],
-      "US": [
-        386,
-        2528,
-        2358,
-        387
-      ],
-      "GB": [
-        2358
-      ],
-      "CA": [
-        119,
-        469,
-        2100
-      ]
-    },
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102038.3700936,
-    "tmdb_id": 458156
-  },
-  {
     "title": "Bruised",
     "year": 2020,
     "genre": "Drama",
@@ -53368,42 +52756,6 @@
     "tmdb_id": 10122
   },
   {
-    "title": "Honey, I Shrunk the Kids",
-    "year": 1989,
-    "genre": "Comedy",
-    "rating": 6.4,
-    "director": "Joe Johnston",
-    "cast": "Rick Moranis, Matt Frewer, Marcia Strassman, Kristine Sutherland",
-    "plot": "The scientist father of a teenage girl accidentally shrinks his and two other neighborhood kids to the size of insects.",
-    "poster": "https://image.tmdb.org/t/p/w500/omQOzahi2NIeiYznNxHFDvNbvo6.jpg",
-    "runtime": 93,
-    "trailer": "_av5kqcMVm4",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "U",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102039.4144282,
-    "tmdb_id": 9354
-  },
-  {
     "title": "Honey, I Blew Up the Kid",
     "year": 1992,
     "genre": "Comedy",
@@ -57930,134 +57282,6 @@
     "tmdb_id": 335983
   },
   {
-    "title": "Mission: Impossible – Ghost Protocol",
-    "year": 2011,
-    "genre": "Action",
-    "rating": 7.4,
-    "director": "Brad Bird",
-    "cast": "Tom Cruise, Jeremy Renner, Simon Pegg, Paula Patton",
-    "plot": "The IMF is shut down when it's implicated in the bombing of the Kremlin, causing Ethan Hunt and his new team to go rogue.",
-    "poster": "https://image.tmdb.org/t/p/w500/eRZTGx7GsiKqPch96k27LK005ZL.jpg",
-    "runtime": 0,
-    "trailer": "",
-    "streaming": {
-      "AU": [
-        337,
-        531,
-        582,
-        21,
-        2303,
-        2304
-      ],
-      "US": [
-        2303,
-        2616,
-        582,
-        633
-      ],
-      "GB": [
-        8,
-        9,
-        337,
-        531,
-        29,
-        591,
-        582,
-        1796,
-        2100,
-        2300,
-        2303,
-        2304
-      ],
-      "NZ": [
-        8,
-        337
-      ],
-      "CA": [
-        337,
-        8,
-        531,
-        582,
-        606,
-        1796,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.1622107,
-    "tmdb_id": 56292
-  },
-  {
-    "title": "Mission: Impossible – Fallout",
-    "year": 2018,
-    "genre": "Action",
-    "rating": 7.7,
-    "director": "Christopher McQuarrie",
-    "cast": "Tom Cruise, Henry Cavill, Ving Rhames, Simon Pegg",
-    "plot": "Ethan Hunt and his IMF team must stop the use of three plutonium cores that could cause a global catastrophe.",
-    "poster": "https://image.tmdb.org/t/p/w500/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
-    "runtime": 147,
-    "trailer": "MEOOas3JZt0",
-    "streaming": {
-      "AU": [
-        337,
-        531,
-        21,
-        2303,
-        2304
-      ],
-      "US": [
-        2303,
-        2616,
-        582,
-        2528,
-        123,
-        633
-      ],
-      "GB": [
-        8,
-        337,
-        531,
-        29,
-        591,
-        582,
-        1796,
-        2300,
-        2303,
-        2304,
-        2311
-      ],
-      "NZ": [
-        8,
-        337
-      ],
-      "CA": [
-        337,
-        8,
-        531,
-        582,
-        606,
-        1796,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.2287917,
-    "tmdb_id": 353081
-  },
-  {
     "title": "The Mummy Returns",
     "year": 2001,
     "genre": "Adventure",
@@ -59605,58 +58829,6 @@
     "tmdb_id": 270946
   },
   {
-    "title": "Kill Bill: Vol. 1",
-    "year": 2003,
-    "genre": "Thriller",
-    "rating": 8.0,
-    "director": "Quentin Tarantino",
-    "cast": "Uma Thurman, Lucy Liu, Vivica A. Fox, Daryl Hannah, David Carradine",
-    "plot": "An assassin is shot by her ruthless employer, Bill, and other members of their assassination circle – but she lives to plot her vengeance.",
-    "poster": "https://image.tmdb.org/t/p/w500/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg",
-    "runtime": 111,
-    "trailer": "sXwXk3jcrfU",
-    "streaming": {
-      "AU": [
-        119,
-        531,
-        582,
-        21,
-        2303,
-        2304,
-        2100,
-        2358
-      ],
-      "US": [
-        257,
-        2528,
-        2445
-      ],
-      "GB": [
-        2300,
-        2829
-      ],
-      "NZ": [
-        119
-      ],
-      "CA": [
-        119,
-        337,
-        2525,
-        605,
-        257,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102040.4123466,
-    "tmdb_id": 24
-  },
-  {
     "title": "Lucy",
     "year": 2014,
     "genre": "Sci-Fi",
@@ -59746,42 +58918,6 @@
     "tmdb_id": 558
   },
   {
-    "title": "Star Wars: Episode I - The Phantom Menace",
-    "year": 1999,
-    "genre": "Sci-Fi",
-    "rating": 6.6,
-    "director": "George Lucas",
-    "cast": "Liam Neeson, Ewan McGregor, Natalie Portman, Jake Lloyd, Ian McDiarmid",
-    "plot": "Anakin Skywalker, a young slave strong with the Force, is discovered on Tatooine. Meanwhile, the evil Sith have returned, enacting their plot for revenge against the Jedi.",
-    "poster": "https://image.tmdb.org/t/p/w500/6wkfovpn7Eq8dYNKaG5PY3q2oq6.jpg",
-    "runtime": 136,
-    "trailer": "J3kyYFHdRsM",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "U",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102040.4352572,
-    "tmdb_id": 1893
-  },
-  {
     "title": "Spider-Man 3",
     "year": 2007,
     "genre": "Sci-Fi",
@@ -59826,95 +58962,6 @@
     "tmdb_id": 559
   },
   {
-    "title": "Kill Bill: Vol. 2",
-    "year": 2004,
-    "genre": "Thriller",
-    "rating": 7.9,
-    "director": "Quentin Tarantino",
-    "cast": "Uma Thurman, David Carradine, Daryl Hannah, Michael Madsen, Gordon Liu Chia-Hui",
-    "plot": "The Bride unwaveringly continues on her roaring rampage of revenge against the band of assassins who had tried to kill her and her unborn child. She visits each of her former associates one-by-one, checking off the victims on her Death List Five until there's nothing left to do … but kill Bill.",
-    "poster": "https://image.tmdb.org/t/p/w500/2yhg0mZQMhDyvUQ4rG1IZ4oIA8L.jpg",
-    "runtime": 136,
-    "trailer": "q2h6EFk36kI",
-    "streaming": {
-      "AU": [
-        119,
-        531,
-        582,
-        21,
-        2303,
-        2304,
-        2100,
-        2358
-      ],
-      "US": [
-        257,
-        2528,
-        2445
-      ],
-      "GB": [
-        2300,
-        2829
-      ],
-      "NZ": [
-        119
-      ],
-      "CA": [
-        119,
-        337,
-        2525,
-        605,
-        257,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102040.4357684,
-    "tmdb_id": 393
-  },
-  {
-    "title": "Star Wars: Episode III - Revenge of the Sith",
-    "year": 2005,
-    "genre": "Sci-Fi",
-    "rating": 7.5,
-    "director": "George Lucas",
-    "cast": "Hayden Christensen, Ewan McGregor, Natalie Portman, Ian McDiarmid, Samuel L. Jackson",
-    "plot": "When the sinister Sith unveil a thousand-year-old plot to rule the galaxy, the Republic crumbles and from its ashes rises the evil Galactic Empire. Jedi hero Anakin Skywalker must choose a side.",
-    "poster": "https://image.tmdb.org/t/p/w500/xfSAoBEm9MNBjmlNcDYLvLSMlnq.jpg",
-    "runtime": 140,
-    "trailer": "5UnjrG_N8hU",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337,
-        2528
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.4461951,
-    "tmdb_id": 1895
-  },
-  {
     "title": "Men in Black",
     "year": 1997,
     "genre": "Sci-Fi",
@@ -59952,42 +58999,6 @@
     },
     "streaming_updated": 1798102040.4791243,
     "tmdb_id": 607
-  },
-  {
-    "title": "Star Wars: Episode II - Attack of the Clones",
-    "year": 2002,
-    "genre": "Sci-Fi",
-    "rating": 6.6,
-    "director": "George Lucas",
-    "cast": "Hayden Christensen, Ewan McGregor, Natalie Portman, Christopher Lee, Samuel L. Jackson",
-    "plot": "Following an assassination attempt on Senator Padmé Amidala, Jedi Knights Anakin Skywalker and Obi-Wan Kenobi investigate a mysterious plot into the heart of the Separatist movement and the beginning of the Clone Wars.",
-    "poster": "https://image.tmdb.org/t/p/w500/oZNPzxqM2s5DyVWab09NTQScDQt.jpg",
-    "runtime": 142,
-    "trailer": "gYbW1F_c9eM",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102040.449457,
-    "tmdb_id": 1894
   },
   {
     "title": "Justice League",
@@ -60075,67 +59086,6 @@
     },
     "streaming_updated": 1798102040.4738762,
     "tmdb_id": 49538
-  },
-  {
-    "title": "The Hunger Games: Mockingjay - Part 2",
-    "year": 2015,
-    "genre": "Sci-Fi",
-    "rating": 6.9,
-    "director": "Francis Lawrence",
-    "cast": "Jennifer Lawrence, Josh Hutcherson, Liam Hemsworth, Woody Harrelson, Elizabeth Banks",
-    "plot": "As the war between the Capitol and the districts reaches its peak, Katniss Everdeen embarks on a perilous mission to liberate Panem and confront President Snow. Joined by a team of trusted allies, she navigates deadly traps, shifting loyalties, and the heavy cost of rebellion, determined to bring freedom to her people and end the Hunger Games once and for all.",
-    "poster": "https://image.tmdb.org/t/p/w500/lImKHDfExAulp16grYm8zD5eONE.jpg",
-    "runtime": 137,
-    "trailer": "SoKIqLEGhI0",
-    "streaming": {
-      "AU": [
-        119,
-        531,
-        582,
-        21,
-        2303,
-        2304,
-        2100,
-        2358
-      ],
-      "US": [
-        2383,
-        1854,
-        528,
-        635,
-        526,
-        80
-      ],
-      "GB": [
-        9,
-        1825,
-        38,
-        591,
-        2100,
-        2358,
-        1899
-      ],
-      "NZ": [
-        119,
-        273,
-        2358
-      ],
-      "CA": [
-        119,
-        230,
-        469,
-        1794,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.4699786,
-    "tmdb_id": 131634
   },
   {
     "title": "In Time",
@@ -60412,42 +59362,6 @@
     "tmdb_id": 41154
   },
   {
-    "title": "X2",
-    "year": 2003,
-    "genre": "Sci-Fi",
-    "rating": 7.0,
-    "director": "Bryan Singer",
-    "cast": "Hugh Jackman, Patrick Stewart, Ian McKellen, James Marsden, Brian Cox",
-    "plot": "Professor Charles Xavier and his team of genetically gifted superheroes face a rising tide of anti-mutant sentiment led by Col. William Stryker. Storm, Wolverine and Jean Grey must join Magneto and Mystique to unhinge Stryker's scheme to exterminate all mutants.",
-    "poster": "https://image.tmdb.org/t/p/w500/bst4alFUXCxISwdRUKSMhhkrX1M.jpg",
-    "runtime": 17,
-    "trailer": "",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.5094419,
-    "tmdb_id": 36658
-  },
-  {
     "title": "The Fate of the Furious",
     "year": 2017,
     "genre": "Thriller",
@@ -60564,57 +59478,6 @@
     },
     "streaming_updated": 1798102040.5295026,
     "tmdb_id": 9799
-  },
-  {
-    "title": "Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)",
-    "year": 2020,
-    "genre": "Thriller",
-    "rating": 6.9,
-    "director": "Cathy Yan",
-    "cast": "Margot Robbie, Rosie Perez, Mary Elizabeth Winstead, Jurnee Smollett, Ewan McGregor",
-    "plot": "Harley Quinn joins forces with a singer, an assassin and a police detective to help a young girl who had a hit placed on her after she stole a rare diamond from a crime lord.",
-    "poster": "https://image.tmdb.org/t/p/w500/h4VB6m0RwcicVEZvzftYZyKXs6K.jpg",
-    "runtime": 0,
-    "trailer": "",
-    "streaming": {
-      "AU": [
-        8,
-        1796,
-        1899,
-        1825
-      ],
-      "US": [
-        1825,
-        2528,
-        289,
-        363,
-        506,
-        507,
-        1899,
-        2061
-      ],
-      "GB": [
-        8,
-        9,
-        1825,
-        591,
-        1796,
-        2100,
-        1899
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        469
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "US": "R"
-    },
-    "streaming_updated": 1798102040.522226,
-    "tmdb_id": 495764
   },
   {
     "title": "Zack Snyder's Justice League",
@@ -60833,70 +59696,6 @@
     "tmdb_id": 13183
   },
   {
-    "title": "Mission: Impossible - Rogue Nation",
-    "year": 2015,
-    "genre": "Action",
-    "rating": 7.2,
-    "director": "Christopher McQuarrie",
-    "cast": "Tom Cruise, Jeremy Renner, Simon Pegg, Rebecca Ferguson, Ving Rhames",
-    "plot": "Ethan and team take on their most impossible mission yet—eradicating 'The Syndicate', an International and highly-skilled rogue organization committed to destroying the IMF.",
-    "poster": "https://image.tmdb.org/t/p/w500/fRJLXQBHK2wyznK5yZbO7vmsuVK.jpg",
-    "runtime": 131,
-    "trailer": "F-qBD17wwrQ",
-    "streaming": {
-      "AU": [
-        337,
-        531,
-        582,
-        21,
-        2303,
-        2304
-      ],
-      "US": [
-        2303,
-        2616,
-        582,
-        633
-      ],
-      "GB": [
-        8,
-        9,
-        337,
-        531,
-        29,
-        591,
-        582,
-        1796,
-        2100,
-        2300,
-        2303,
-        2304
-      ],
-      "NZ": [
-        8,
-        337
-      ],
-      "CA": [
-        337,
-        8,
-        531,
-        582,
-        606,
-        1796,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.7079709,
-    "tmdb_id": 177677
-  },
-  {
     "title": "xXx: Return of Xander Cage",
     "year": 2017,
     "genre": "Thriller",
@@ -60928,49 +59727,6 @@
     },
     "streaming_updated": 1798102040.7198195,
     "tmdb_id": 47971
-  },
-  {
-    "title": "Ocean's Eight",
-    "year": 2018,
-    "genre": "Thriller",
-    "rating": 7.0,
-    "director": "Gary Ross",
-    "cast": "Sandra Bullock, Cate Blanchett, Anne Hathaway, Mindy Kaling, Sarah Paulson",
-    "plot": "Debbie Ocean, a criminal mastermind, gathers a crew of female thieves to pull off the heist of the century at New York's annual Met Gala.",
-    "poster": "https://image.tmdb.org/t/p/w500/MvYpKlpFukTivnlBhizGbkAe3v.jpg",
-    "runtime": 111,
-    "trailer": "n5LoVcVsiSQ",
-    "streaming": {
-      "AU": [
-        1899,
-        1825
-      ],
-      "US": [
-        1825,
-        1899
-      ],
-      "GB": [
-        8,
-        1825,
-        591,
-        1796,
-        1899
-      ],
-      "CA": [
-        119,
-        230,
-        1794,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.7060156,
-    "tmdb_id": 402900
   },
   {
     "title": "Ghost in the Shell",
@@ -61258,65 +60014,6 @@
     },
     "streaming_updated": 1798102040.7311442,
     "tmdb_id": 584
-  },
-  {
-    "title": "Fast & Furious Presents: Hobbs & Shaw",
-    "year": 2019,
-    "genre": "Action",
-    "rating": 6.8,
-    "director": "David Leitch",
-    "cast": "Dwayne Johnson, Jason Statham, Idris Elba, Vanessa Kirby, Helen Mirren",
-    "plot": "Ever since US Diplomatic Security Service Agent Hobbs and lawless outcast Shaw first faced off, they just have traded smack talk and body blows. But when cyber-genetically enhanced anarchist Brixton's ruthless actions threaten the future of humanity, they join forces to defeat him.",
-    "poster": "https://image.tmdb.org/t/p/w500/qRyy2UmjC5ur9bDi3kpNNRCc5nc.jpg",
-    "runtime": 137,
-    "trailer": "b736ZM_KfEk",
-    "streaming": {
-      "AU": [
-        8,
-        119,
-        385,
-        134,
-        21,
-        1796,
-        2100,
-        2804
-      ],
-      "US": [
-        386,
-        2528,
-        322,
-        387
-      ],
-      "GB": [
-        8,
-        29,
-        591,
-        1796
-      ],
-      "NZ": [
-        8,
-        119,
-        296
-      ],
-      "CA": [
-        119,
-        8,
-        230,
-        182,
-        705,
-        1794,
-        1796,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102040.7088184,
-    "tmdb_id": 384018
   },
   {
     "title": "F9",
@@ -61659,52 +60356,6 @@
     },
     "streaming_updated": 1798102040.778555,
     "tmdb_id": 38055
-  },
-  {
-    "title": "Pokémon Detective Pikachu",
-    "year": 2019,
-    "genre": "Sci-Fi",
-    "rating": 6.9,
-    "director": "Rob Letterman",
-    "cast": "Ryan Reynolds, Justice Smith, Kathryn Newton, Bill Nighy, Ken Watanabe",
-    "plot": "In a world where people collect pocket-size monsters (Pokémon) to do battle, a boy comes across an intelligent monster who seeks to be a detective.",
-    "poster": "https://image.tmdb.org/t/p/w500/uhWvnFgg3BNlcUz0Re1HfQqIcCD.jpg",
-    "runtime": 105,
-    "trailer": "S_uE8kX0CkY",
-    "streaming": {
-      "AU": [
-        8,
-        119,
-        21,
-        1796,
-        2100
-      ],
-      "GB": [
-        8,
-        9,
-        1796,
-        2100
-      ],
-      "NZ": [
-        8,
-        119
-      ],
-      "CA": [
-        8,
-        230,
-        469,
-        1794,
-        1796,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102040.7636697,
-    "tmdb_id": 447404
   },
   {
     "title": "Night at the Museum: Battle of the Smithsonian",
@@ -62391,45 +61042,6 @@
     "tmdb_id": 390043
   },
   {
-    "title": "Die Hard: With a Vengeance",
-    "year": 1995,
-    "genre": "Thriller",
-    "rating": 7.3,
-    "director": "John McTiernan",
-    "cast": "Bruce Willis, Jeremy Irons, Samuel L. Jackson, Larry Bryggman, Graham Greene",
-    "plot": "New York detective John McClane is back and kicking bad-guy butt in the third installment of this action-packed series, which finds him teaming with civilian Zeus Carver to prevent the loss of innocent lives. McClane thought he'd seen it all, until a genius named Simon engages McClane, his new \"partner\" -- and his beloved city -- in a deadly game that demands their concentration.",
-    "poster": "https://image.tmdb.org/t/p/w500/buqmCdFQEWwEpL3agGgg2GVjN2d.jpg",
-    "runtime": 128,
-    "trailer": "aRQetHOPpKA",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        15,
-        257,
-        2528,
-        123
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102040.8765507,
-    "tmdb_id": 1572
-  },
-  {
     "title": "Underworld",
     "year": 2003,
     "genre": "Sci-Fi",
@@ -62570,39 +61182,6 @@
     },
     "streaming_updated": 1798102040.9271147,
     "tmdb_id": 406990
-  },
-  {
-    "title": "Alien³",
-    "year": 1992,
-    "genre": "Horror",
-    "rating": 6.4,
-    "director": "David Fincher",
-    "cast": "Sigourney Weaver, Charles S. Dutton, Charles Dance, Paul McGann, Brian Glover",
-    "plot": "After escaping with Newt and Hicks from the alien planet, Ripley crash lands on Fiorina 161, a prison planet and host to a correctional facility. Unfortunately, although Newt and Hicks do not survive the crash, a more unwelcome visitor does. The prison does not allow weapons of any kind, and with aid being a long time away, the prisoners must simply survive in any way they can.",
-    "poster": "https://image.tmdb.org/t/p/w500/xh5wI0UoW7DfS1IyLy3d2CgrCEP.jpg",
-    "runtime": 114,
-    "trailer": "e45rAwndek8",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102040.9159358,
-    "tmdb_id": 8077
   },
   {
     "title": "Apocalypto",
@@ -63520,46 +62099,6 @@
     "tmdb_id": 138103
   },
   {
-    "title": "Pacific Rim: Uprising",
-    "year": 2018,
-    "genre": "Sci-Fi",
-    "rating": 6.1,
-    "director": "Steven S. DeKnight",
-    "cast": "John Boyega, Scott Eastwood, Cailee Spaeny, Jing Tian, Rinko Kikuchi",
-    "plot": "It has been ten years since The Battle of the Breach and the oceans are still, but restless. Vindicated by the victory at the Breach, the Jaeger program has evolved into the most powerful global defense force in human history. The PPDC now calls upon the best and brightest to rise up and become the next generation of heroes when the Kaiju threat returns.",
-    "poster": "https://image.tmdb.org/t/p/w500/nFWhttU8PM50t25NPdy7PE7rv3G.jpg",
-    "runtime": 111,
-    "trailer": "8BAhwgjMvnM",
-    "streaming": {
-      "AU": [
-        385,
-        134,
-        2804
-      ],
-      "US": [
-        1825,
-        289,
-        1899,
-        2061
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "CA": [
-        230,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102041.0565999,
-    "tmdb_id": 268896
-  },
-  {
     "title": "Jack Reacher: Never Go Back",
     "year": 2016,
     "genre": "Thriller",
@@ -64185,43 +62724,6 @@
     },
     "streaming_updated": 1798102041.161783,
     "tmdb_id": 37834
-  },
-  {
-    "title": "Gone in Sixty Seconds",
-    "year": 2000,
-    "genre": "Thriller",
-    "rating": 6.5,
-    "director": "Dominic Sena",
-    "cast": "Nicolas Cage, Angelina Jolie, Giovanni Ribisi, Robert Duvall, Delroy Lindo",
-    "plot": "Ex-car thief Randall Raines is forced out of retirement to save his brother Kip after a boost gone wrong. With the help of allies old and new, they race to meet the demands of notorious crime boss Raymond Calitri as the police are in hot pursuit.",
-    "poster": "https://image.tmdb.org/t/p/w500/fToQDmkBtiXYGh9xfgAh3gpo6GZ.jpg",
-    "runtime": 118,
-    "trailer": "cxCE9gDm1vo",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        2528
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102041.1564941,
-    "tmdb_id": 9679
   },
   {
     "title": "Pain & Gain",
@@ -65273,41 +63775,6 @@
     },
     "streaming_updated": 1798102041.3598652,
     "tmdb_id": 35791
-  },
-  {
-    "title": "Mad Max 2",
-    "year": 1981,
-    "genre": "Sci-Fi",
-    "rating": 7.4,
-    "director": "George Miller",
-    "cast": "Mel Gibson, Bruce Spence, Michael Preston, Max Phipps, Vernon Wells",
-    "plot": "Max Rockatansky returns as the heroic loner who drives the dusty roads of a postapocalyptic Australian Outback in an unending search for gasoline. Arrayed against him and the other scraggly defendants of a fuel-depot encampment are the bizarre warriors commanded by the charismatic Lord Humungus, a violent leader whose scruples are as barren as the surrounding landscape.",
-    "poster": "https://image.tmdb.org/t/p/w500/l1KVEhkGDpWRzQ0VqIhZqDDuOim.jpg",
-    "runtime": 96,
-    "trailer": "bwcADuJZDNA",
-    "streaming": {
-      "AU": [
-        1899,
-        1825
-      ],
-      "GB": [
-        1825,
-        29,
-        591,
-        1899
-      ],
-      "CA": [
-        230,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102041.4283617,
-    "tmdb_id": 8810
   },
   {
     "title": "Unknown",
@@ -66845,38 +65312,6 @@
     "tmdb_id": 19959
   },
   {
-    "title": "The Last of the Mohicans",
-    "year": 1992,
-    "genre": "Action",
-    "rating": 7.4,
-    "director": "Michael Mann",
-    "cast": "Daniel Day-Lewis, Madeleine Stowe, Jodhi May, Russell Means, Wes Studi",
-    "plot": "In war-torn colonial America, in the midst of a bloody battle between British, the French and Native American allies, the aristocratic daughter of a British Colonel and her party are captured by a group of Huron warriors. Fortunately, a group of three Mohican trappers comes to their rescue.",
-    "poster": "https://image.tmdb.org/t/p/w500/qzJMPWRtZveBkxXOv3ucWhoJuyj.jpg",
-    "runtime": 112,
-    "trailer": "c9TED2yeoRo",
-    "streaming": {
-      "AU": [
-        385,
-        531,
-        582,
-        2303,
-        2304,
-        2804
-      ],
-      "GB": [
-        2745
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102041.6375768,
-    "tmdb_id": 9361
-  },
-  {
     "title": "The Taking of Pelham 1 2 3",
     "year": 2009,
     "genre": "Thriller",
@@ -68294,46 +66729,6 @@
     "tmdb_id": 379149
   },
   {
-    "title": "Extraction 2",
-    "year": 2023,
-    "genre": "Thriller",
-    "rating": 7.4,
-    "director": "Sam Hargrave",
-    "cast": "Chris Hemsworth, Golshifteh Farahani, Adam Bessa, Tornike Gogrichiani, Tornike Bziava",
-    "plot": "Back from the brink of death, highly skilled commando Tyler Rake takes on another dangerous mission: saving the imprisoned family of a ruthless gangster.",
-    "poster": "https://image.tmdb.org/t/p/w500/7gKI9hpEMcZUQpNgKrkDzJpbnNS.jpg",
-    "runtime": 122,
-    "trailer": "Y274jZs5s7s",
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "GB": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102041.870248,
-    "tmdb_id": 697843
-  },
-  {
     "title": "Creed III",
     "year": 2023,
     "genre": "Action",
@@ -69397,68 +67792,6 @@
     "tmdb_id": 862
   },
   {
-    "title": "The Hunger Games: Mockingjay - Part 1",
-    "year": 2014,
-    "genre": "Sci-Fi",
-    "rating": 6.8,
-    "director": "Francis Lawrence",
-    "cast": "Jennifer Lawrence, Josh Hutcherson, Liam Hemsworth, Woody Harrelson, Elizabeth Banks",
-    "plot": "After surviving the Quarter Quell, Katniss finds herself in the hidden stronghold of District 13, where the rebellion against the Capitol is gaining momentum. Struggling with the weight of becoming the symbol of resistance, she must navigate fragile alliances while trying to protect those she loves. As propaganda battles rage and Panem moves closer to full-scale war, Katniss is forced to confront the true cost of revolution.",
-    "poster": "https://image.tmdb.org/t/p/w500/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg",
-    "runtime": 123,
-    "trailer": "IXshQ5mv1K8",
-    "streaming": {
-      "AU": [
-        119,
-        531,
-        582,
-        21,
-        2303,
-        2304,
-        2100,
-        2358
-      ],
-      "US": [
-        2383,
-        1854,
-        528,
-        635,
-        526,
-        80
-      ],
-      "GB": [
-        9,
-        1825,
-        29,
-        38,
-        591,
-        2100,
-        2358,
-        1899
-      ],
-      "NZ": [
-        119,
-        273,
-        2358
-      ],
-      "CA": [
-        119,
-        230,
-        469,
-        1794,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102042.2363482,
-    "tmdb_id": 131631
-  },
-  {
     "title": "Cars",
     "year": 2006,
     "genre": "Adventure",
@@ -70012,42 +68345,6 @@
     },
     "streaming_updated": 1798102042.303574,
     "tmdb_id": 328111
-  },
-  {
-    "title": "The Jungle Book",
-    "year": 2016,
-    "genre": "Sci-Fi",
-    "rating": 6.9,
-    "director": "Jon Favreau",
-    "cast": "Neel Sethi, Bill Murray, Ben Kingsley, Idris Elba, Scarlett Johansson",
-    "plot": "After a threat from the tiger Shere Khan, Mowgli, a man-cub fostered by wolves, is forced to flee the jungle, and he embarks on a journey of self-discovery with the help of the panther, Bagheera, and the free-spirited bear, Baloo.",
-    "poster": "https://image.tmdb.org/t/p/w500/2Epx7F9X7DrFptn4seqn4mzBVks.jpg",
-    "runtime": 106,
-    "trailer": "YW97nCUE3ZA",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102042.2953012,
-    "tmdb_id": 278927
   },
   {
     "title": "Cars 2",
@@ -71053,34 +69350,6 @@
     },
     "streaming_updated": 1798102042.5472817,
     "tmdb_id": 493529
-  },
-  {
-    "title": "O Brother, Where Art Thou?",
-    "year": 2000,
-    "genre": "Thriller",
-    "rating": 7.3,
-    "director": "Joel Coen",
-    "cast": "George Clooney, John Turturro, Tim Blake Nelson, John Goodman, Holly Hunter",
-    "plot": "In the deep south during the 1930s, three escaped convicts search for hidden treasure while a relentless lawman pursues them.",
-    "poster": "https://image.tmdb.org/t/p/w500/s9foMAcLg8GEzzQzer04qOGdD1k.jpg",
-    "runtime": 107,
-    "trailer": "pi-KDvtUaGQ",
-    "streaming": {
-      "US": [
-        9,
-        2100
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102042.4836605,
-    "tmdb_id": 134
   },
   {
     "title": "Ace Ventura: When Nature Calls",
@@ -75672,60 +73941,6 @@
     "tmdb_id": 863
   },
   {
-    "title": "Once Upon a Time... in Hollywood",
-    "year": 2019,
-    "genre": "Thriller",
-    "rating": 7.4,
-    "director": "Quentin Tarantino",
-    "cast": "Leonardo DiCaprio, Brad Pitt, Margot Robbie, Emile Hirsch, Margaret Qualley",
-    "plot": "Los Angeles, 1969. TV star Rick Dalton, a struggling actor specializing in westerns, and stuntman Cliff Booth, his best friend, try to survive in a constantly changing movie industry. Dalton is the neighbor of the young and promising actress and model Sharon Tate, who has just married the prestigious Polish director Roman Polanski…",
-    "poster": "https://image.tmdb.org/t/p/w500/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
-    "runtime": 162,
-    "trailer": "vKgITiP1UMg",
-    "streaming": {
-      "AU": [
-        8,
-        119,
-        21,
-        1796,
-        2100
-      ],
-      "US": [
-        8,
-        257,
-        583,
-        2383,
-        636,
-        34,
-        1796
-      ],
-      "GB": [
-        9,
-        2100,
-        2745
-      ],
-      "NZ": [
-        8,
-        2745
-      ],
-      "CA": [
-        8,
-        230,
-        182,
-        705,
-        1796,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102043.2300737,
-    "tmdb_id": 466272
-  },
-  {
     "title": "Birdman or (The Unexpected Virtue of Ignorance)",
     "year": 2014,
     "genre": "Comedy",
@@ -76000,57 +74215,6 @@
     },
     "streaming_updated": 1798102043.3491218,
     "tmdb_id": 138832
-  },
-  {
-    "title": "Crazy, Stupid, Love.",
-    "year": 2011,
-    "genre": "Comedy",
-    "rating": 7.3,
-    "director": "Glenn Ficarra, John Requa",
-    "cast": "Steve Carell, Ryan Gosling, Julianne Moore, Emma Stone, Lio Tipton",
-    "plot": "Cal Weaver is living the American dream. He has a good job, a beautiful house, great children and a beautiful wife, named Emily. Cal's seemingly perfect life unravels, however, when he learns that Emily has been unfaithful and wants a divorce. Over 40 and suddenly single, Cal is adrift in the fickle world of dating. Enter, Jacob Palmer, a self-styled player who takes Cal under his wing and teaches him how to be a hit with the ladies.",
-    "poster": "https://image.tmdb.org/t/p/w500/p4RafgAPk558muOjnBMHhMArjS2.jpg",
-    "runtime": 118,
-    "trailer": "W7U03cW7k-Y",
-    "streaming": {
-      "AU": [
-        119,
-        2100
-      ],
-      "US": [
-        1825,
-        289,
-        1899,
-        2061
-      ],
-      "GB": [
-        9,
-        1825,
-        591,
-        2100,
-        1899
-      ],
-      "NZ": [
-        119
-      ],
-      "CA": [
-        531,
-        582,
-        230,
-        182,
-        705,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102043.2667024,
-    "tmdb_id": 50646
   },
   {
     "title": "The Hangover Part III",
@@ -77387,62 +75551,6 @@
     "tmdb_id": 389015
   },
   {
-    "title": "The School of Rock",
-    "year": 2003,
-    "genre": "Comedy",
-    "rating": 7.1,
-    "director": "Richard Linklater",
-    "cast": "Jack Black, Joan Cusack, Mike White, Sarah Silverman, Miranda Cosgrove",
-    "plot": "Fired from his band and hard up for cash, guitarist and vocalist Dewey Finn finagles his way into a job as a fifth-grade substitute teacher at a private school, where he secretly begins teaching his straight-A students the finer points of rock 'n' roll and the power of sticking it to the man. But as the school’s stern principal closes in and the Battle of the Bands looms, Dewey risks everything to prove that rock 'n' roll can change lives.",
-    "poster": "https://image.tmdb.org/t/p/w500/zXLXaepIBvFVLU25DH3wv4IPSbe.jpg",
-    "runtime": 110,
-    "trailer": "KdzWQT0wLCY",
-    "streaming": {
-      "AU": [
-        385,
-        134,
-        21,
-        2804
-      ],
-      "US": [
-        257,
-        2303,
-        2616,
-        582,
-        2528,
-        1855
-      ],
-      "GB": [
-        8,
-        9,
-        531,
-        582,
-        1796,
-        2100,
-        2303,
-        2304
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        531,
-        582,
-        230,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102043.6741655,
-    "tmdb_id": 1584
-  },
-  {
     "title": "Who Framed Roger Rabbit",
     "year": 1988,
     "genre": "Sci-Fi",
@@ -77574,44 +75682,6 @@
     },
     "streaming_updated": 1798102043.7036588,
     "tmdb_id": 50546
-  },
-  {
-    "title": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
-    "year": 2006,
-    "genre": "Comedy",
-    "rating": 6.8,
-    "director": "Larry Charles",
-    "cast": "Sacha Baron Cohen, Ken Davitian, Luenell, Pamela Anderson, Bob Barr",
-    "plot": "Kazakh journalist Borat Sagdiyev travels to America to make a documentary. As he zigzags across the nation, Borat meets real people in real situations with hysterical consequences. His backwards behavior generates strong reactions around him exposing prejudices and hypocrisies in American culture.",
-    "poster": "https://image.tmdb.org/t/p/w500/kfkyALfD4G1mlBJI1lOt2QCra4i.jpg",
-    "runtime": 84,
-    "trailer": "vlnUa_dNsRQ",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        9,
-        2100
-      ],
-      "GB": [
-        337,
-        2300
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102043.705014,
-    "tmdb_id": 496
   },
   {
     "title": "Mars Attacks!",
@@ -81406,54 +79476,6 @@
     "tmdb_id": 72113
   },
   {
-    "title": "Tucker and Dale vs. Evil",
-    "year": 2010,
-    "genre": "Horror",
-    "rating": 7.4,
-    "director": "Eli Craig",
-    "cast": "Tyler Labine, Alan Tudyk, Katrina Bowden, Jesse Moss, Philip Granger",
-    "plot": "Two hillbillies are suspected of being killers by a group of paranoid college kids camping near the duo's West Virginian cabin. As the body count climbs, so does the fear and confusion as the college kids try to seek revenge against the pair.",
-    "poster": "https://image.tmdb.org/t/p/w500/8shwLEDzajJGSfLgbpac8x8xn1U.jpg",
-    "runtime": 89,
-    "trailer": "NdNpFoWrBDQ",
-    "streaming": {
-      "AU": [
-        119,
-        134,
-        99,
-        204,
-        526,
-        528,
-        1854,
-        2049,
-        2100
-      ],
-      "US": [
-        386,
-        387,
-        2418,
-        2419,
-        2466
-      ],
-      "GB": [
-        8,
-        1796
-      ],
-      "NZ": [
-        119,
-        99,
-        526
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102044.3511271,
-    "tmdb_id": 46838
-  },
-  {
     "title": "Babe",
     "year": 1995,
     "genre": "Sci-Fi",
@@ -81995,37 +80017,6 @@
     "tmdb_id": 9336
   },
   {
-    "title": "Roald Dahl's The Witches",
-    "year": 2020,
-    "genre": "Horror",
-    "rating": 6.3,
-    "director": "Robert Zemeckis",
-    "cast": "Anne Hathaway, Octavia Spencer, Stanley Tucci, Jahzir Bruno, Chris Rock",
-    "plot": "In late 1967, a young orphaned boy goes to live with his loving grandma in the rural Alabama town of Demopolis. As the boy and his grandmother encounter some deceptively glamorous but thoroughly diabolical witches, she wisely whisks him away to a seaside resort. Regrettably, they arrive at precisely the same time that the world's Grand High Witch has gathered.",
-    "poster": "https://image.tmdb.org/t/p/w500/ht6EfsM5hrsUPSR4ReJQFDVU71F.jpg",
-    "runtime": 104,
-    "trailer": "9nlhmJF5FNI",
-    "streaming": {
-      "AU": [
-        21
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "CA": [
-        469
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102044.4318504,
-    "tmdb_id": 531219
-  },
-  {
     "title": "The Change-Up",
     "year": 2011,
     "genre": "Comedy",
@@ -82097,44 +80088,6 @@
     },
     "streaming_updated": 1798102044.465805,
     "tmdb_id": 10202
-  },
-  {
-    "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
-    "year": 2021,
-    "genre": "Comedy",
-    "rating": 7.0,
-    "director": "Wes Anderson",
-    "cast": "Benicio del Toro, Adrien Brody, Tilda Swinton, Léa Seydoux, Frances McDormand",
-    "plot": "The staff of an American magazine based in France puts out its last issue, with stories featuring an artist sentenced to life imprisonment, student riots, and a kidnapping resolved by a chef.",
-    "poster": "https://image.tmdb.org/t/p/w500/6JXR3KJH5roiBCjWFt09xfgxHZc.jpg",
-    "runtime": 108,
-    "trailer": "3DOp3A_2fIM",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        257,
-        2528,
-        123
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102044.4382305,
-    "tmdb_id": 542178
   },
   {
     "title": "Let's Be Cops",
@@ -82481,47 +80434,6 @@
     "tmdb_id": 8874
   },
   {
-    "title": "Borat Subsequent Moviefilm: Delivery of Prodigious Bribe to American Regime for Make Benefit Once Glorious Nation of Kazakhstan",
-    "year": 2020,
-    "genre": "Comedy",
-    "rating": 6.4,
-    "director": "Jason Woliner",
-    "cast": "Sacha Baron Cohen, Maria Bakalova, Tom Hanks, Dani Popescu, Manuel Vieru",
-    "plot": "14 years after making a film about his journey across the USA, Borat risks life and limb when he returns to the United States with his young daughter, and reveals more about the culture, the COVID-19 pandemic, and the political elections.",
-    "poster": "https://image.tmdb.org/t/p/w500/3L1Ml5RWjFVfVq3rQENvgFymT0U.jpg",
-    "runtime": 96,
-    "trailer": "0Rsa4U8mqkw",
-    "streaming": {
-      "AU": [
-        119,
-        2100
-      ],
-      "US": [
-        9,
-        2100
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "NZ": [
-        119
-      ],
-      "CA": [
-        119,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102044.4992182,
-    "tmdb_id": 740985
-  },
-  {
     "title": "Hustle",
     "year": 2022,
     "genre": "Comedy",
@@ -82679,43 +80591,6 @@
     },
     "streaming_updated": 1798102044.5443358,
     "tmdb_id": 384677
-  },
-  {
-    "title": "Adaptation.",
-    "year": 2002,
-    "genre": "Thriller",
-    "rating": 7.3,
-    "director": "Spike Jonze",
-    "cast": "Nicolas Cage, Meryl Streep, Chris Cooper, Tilda Swinton, Jay Tavare",
-    "plot": "Charlie Kaufman is a confused L.A. screenwriter overwhelmed by feelings of inadequacy, sexual frustration, self-loathing, and by the screenwriting ambitions of his freeloading twin brother Donald. While struggling to adapt \"The Orchid Thief,\" by Susan Orlean, Kaufman's life spins from pathetic to bizarre. The lives of Kaufman and Orlean's book become strangely intertwined as each one's search for passion collides with the other's.",
-    "poster": "https://image.tmdb.org/t/p/w500/ffEmHQAiD0m5dEQ6rlsuA9vlllW.jpg",
-    "runtime": 115,
-    "trailer": "pK5jYt9QNIY",
-    "streaming": {
-      "US": [
-        258,
-        2745
-      ],
-      "GB": [
-        9,
-        11,
-        201,
-        1744,
-        2100
-      ],
-      "CA": [
-        230,
-        258,
-        1794
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102044.5500674,
-    "tmdb_id": 2757
   },
   {
     "title": "KPop Demon Hunters",
@@ -83923,46 +81798,6 @@
     },
     "streaming_updated": 1798102044.779337,
     "tmdb_id": 9494
-  },
-  {
-    "title": "Wake Up Dead Man: A Knives Out Mystery",
-    "year": 2025,
-    "genre": "Thriller",
-    "rating": 7.2,
-    "director": "Rian Johnson",
-    "cast": "Daniel Craig, Josh O'Connor, Glenn Close, Josh Brolin, Mila Kunis",
-    "plot": "When young priest Jud Duplenticy is sent to assist charismatic firebrand Monsignor Jefferson Wicks, it’s clear that all is not well in the pews. After a sudden and seemingly impossible murder rocks the town, the lack of an obvious suspect prompts local police chief Geraldine Scott to join forces with renowned detective Benoit Blanc to unravel a mystery that defies all logic.",
-    "poster": "https://image.tmdb.org/t/p/w500/qCOGGi8JBVEZMc3DVby8rUivyXz.jpg",
-    "runtime": 145,
-    "trailer": "0hc8yz5-d5Y",
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "GB": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102044.7732215,
-    "tmdb_id": 812583
   },
   {
     "title": "We Are Your Friends",
@@ -91270,48 +89105,6 @@
     },
     "streaming_updated": 1798102046.2902255,
     "tmdb_id": 238636
-  },
-  {
-    "title": "The Ring",
-    "year": 2002,
-    "genre": "Horror",
-    "rating": 6.7,
-    "director": "Gore Verbinski",
-    "cast": "Naomi Watts, Martin Henderson, David Dorfman, Brian Cox, Jane Alexander",
-    "plot": "Journalist Rachel Keller investigates a strange videotape that may be behind the untimely deaths of four teenagers. There is an urban legend about this tape: the viewer will die seven days after watching it. Rachel tracks down the video... and watches it. Now she has just seven days to unravel the mystery of the Ring in order to save herself and her son.",
-    "poster": "https://image.tmdb.org/t/p/w500/AeRpUynJKDpJveklBJipOYrVxCS.jpg",
-    "runtime": 115,
-    "trailer": "CG7BAY6_hsw",
-    "streaming": {
-      "AU": [
-        531,
-        582,
-        2303,
-        2304
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "GB": [
-        531,
-        582,
-        2303,
-        2304
-      ],
-      "CA": [
-        531,
-        2303,
-        2304
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102046.2569525,
-    "tmdb_id": 565
   },
   {
     "title": "The Conjuring: The Devil Made Me Do It",
@@ -105120,42 +102913,6 @@
     "tmdb_id": 611605
   },
   {
-    "title": "WALL·E",
-    "year": 2008,
-    "genre": "Sci-Fi",
-    "rating": 8.1,
-    "director": "Andrew Stanton",
-    "cast": "Ben Burtt, Elissa Knight, Jeff Garlin, Fred Willard, John Ratzenberger",
-    "plot": "After hundreds of years doing what he was built for, WALL•E— a robot designed to clean up the earth—discovers a new purpose in life when he meets a sleek search robot named EVE. EVE comes to realize that WALL•E has inadvertently stumbled upon the key to the planet's future, and races back to space to report to the humans. Meanwhile, WALL•E chases EVE across the galaxy and sets into motion one of the most imaginative adventures ever brought to the big screen.",
-    "poster": "https://image.tmdb.org/t/p/w500/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
-    "runtime": 98,
-    "trailer": "geplBr2fcZc",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "G",
-      "GB": "U",
-      "US": "G"
-    },
-    "streaming_updated": 1798102049.0394163,
-    "tmdb_id": 10681
-  },
-  {
     "title": "Limitless",
     "year": 2011,
     "genre": "Sci-Fi",
@@ -108257,30 +106014,6 @@
     "tmdb_id": 12610
   },
   {
-    "title": "2010",
-    "year": 1984,
-    "genre": "Sci-Fi",
-    "rating": 6.7,
-    "director": "Peter Hyams",
-    "cast": "Roy Scheider, John Lithgow, Helen Mirren, Bob Balaban, Keir Dullea",
-    "plot": "While planet Earth poises on the brink of nuclear self-destruction, a team of Russian and American scientists aboard the Leonov hurtles to a rendezvous with the still-orbiting Discovery spacecraft and its sole known survivor, the homicidal computer HAL.",
-    "poster": "https://image.tmdb.org/t/p/w500/mEWKXuCMv7mFMxXVSTI3v8UOQuq.jpg",
-    "runtime": 116,
-    "trailer": "rqvdHik5bog",
-    "streaming": {
-      "US": [
-        2754
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102049.8089087,
-    "tmdb_id": 4437
-  },
-  {
     "title": "Justice League vs. Teen Titans",
     "year": 2016,
     "genre": "Sci-Fi",
@@ -109078,36 +106811,6 @@
     },
     "streaming_updated": 1798102049.9750066,
     "tmdb_id": 13413
-  },
-  {
-    "title": "*batteries not included",
-    "year": 1987,
-    "genre": "Sci-Fi",
-    "rating": 6.7,
-    "director": "Matthew Robbins",
-    "cast": "Hume Cronyn, Jessica Tandy, Frank McRae, Elizabeth Peña, Michael Carmine",
-    "plot": "In a soon to be demolished block of apartments, the residents resist the criminal methods used to force them to leave so a greedy tycoon can build his new skyscraper. When tiny mechanical aliens land for a recharge, they decide to stay and help out.",
-    "poster": "https://image.tmdb.org/t/p/w500/8NkpnpdLd8J6zCR8ZGTeGTur4uO.jpg",
-    "runtime": 107,
-    "trailer": "QgLH6ZUg14Q",
-    "streaming": {
-      "AU": [
-        385,
-        134,
-        2804
-      ],
-      "GB": [
-        29,
-        591
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102049.9656951,
-    "tmdb_id": 11548
   },
   {
     "title": "It's What's Inside",
@@ -110810,51 +108513,6 @@
     },
     "streaming_updated": 1798102050.4005196,
     "tmdb_id": 11460
-  },
-  {
-    "title": "Juror #2",
-    "year": 2024,
-    "genre": "Thriller",
-    "rating": 6.9,
-    "director": "Clint Eastwood",
-    "cast": "Nicholas Hoult, Toni Collette, J.K. Simmons, Chris Messina, Gabriel Basso",
-    "plot": "While serving as a juror in a high profile murder trial, family man Justin Kemp finds himself struggling with a serious moral dilemma…one he could use to sway the jury verdict and potentially convict—or free—the accused killer.",
-    "poster": "https://image.tmdb.org/t/p/w500/ugQkpGajKFQ8eyOEhGheR0HfWQ.jpg",
-    "runtime": 0,
-    "trailer": "",
-    "streaming": {
-      "AU": [
-        8,
-        1796,
-        1899,
-        1825
-      ],
-      "US": [
-        1825,
-        1899
-      ],
-      "GB": [
-        9,
-        1825,
-        2100
-      ],
-      "NZ": [
-        8,
-        1825,
-        1899
-      ],
-      "CA": [
-        230,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12A",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102050.337052,
-    "tmdb_id": 1106739
   },
   {
     "title": "Horns",
@@ -113560,48 +111218,6 @@
     },
     "streaming_updated": 1798102051.019154,
     "tmdb_id": 10778
-  },
-  {
-    "title": "The Accountant²",
-    "year": 2025,
-    "genre": "Thriller",
-    "rating": 7.1,
-    "director": "Gavin O'Connor",
-    "cast": "Ben Affleck, Jon Bernthal, Cynthia Addai-Robinson, J.K. Simmons, Allison Robertson",
-    "plot": "When an old acquaintance is murdered, Wolff is compelled to solve the case. Realizing more extreme measures are necessary, Wolff recruits his estranged and highly lethal brother, Brax, to help. In partnership with Marybeth Medina, they uncover a deadly conspiracy, becoming targets of a ruthless network of killers who will stop at nothing to keep their secrets buried.",
-    "poster": "https://image.tmdb.org/t/p/w500/lUvfTcOZiK0sdcX0WNLPbMyKjGm.jpg",
-    "runtime": 133,
-    "trailer": "RwXDphhQ9Tg",
-    "streaming": {
-      "AU": [
-        119,
-        2100
-      ],
-      "US": [
-        9,
-        2100
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "NZ": [
-        119,
-        273
-      ],
-      "CA": [
-        119,
-        469,
-        2100
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102051.0736427,
-    "tmdb_id": 870028
   },
   {
     "title": "The Ladykillers",
@@ -122840,42 +120456,6 @@
     "tmdb_id": 10019
   },
   {
-    "title": "Roald Dahl's Matilda the Musical",
-    "year": 2022,
-    "genre": "Sci-Fi",
-    "rating": 6.8,
-    "director": "Matthew Warchus",
-    "cast": "Alisha Weir, Emma Thompson, Lashana Lynch, Stephen Graham, Andrea Riseborough",
-    "plot": "An extraordinary young girl discovers her superpower and summons the remarkable courage, against all odds, to help others change their stories, whilst also taking charge of her own destiny. Standing up for what's right, she's met with miraculous results.",
-    "poster": "https://image.tmdb.org/t/p/w500/ga8R3OiOMMgSvZ4cOj8x7prUNYZ.jpg",
-    "runtime": 0,
-    "trailer": "",
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102052.9915771,
-    "tmdb_id": 668482
-  },
-  {
     "title": "A Boy Called Christmas",
     "year": 2021,
     "genre": "Sci-Fi",
@@ -127518,32 +125098,6 @@
     },
     "streaming_updated": 1798102054.026175,
     "tmdb_id": 602147
-  },
-  {
-    "title": "Young Sherlock Holmes",
-    "year": 1985,
-    "genre": "Thriller",
-    "rating": 6.7,
-    "director": "Barry Levinson",
-    "cast": "Nicholas Rowe, Alan Cox, Sophie Ward, Anthony Higgins, Susan Fleetwood",
-    "plot": "Sherlock Holmes and Dr. Watson meet as boys in an English Boarding school. Holmes is known for his deductive ability even as a youth, amazing his classmates with his abilities. When they discover a plot to murder a series of British business men by an Egyptian cult, they move to stop it.",
-    "poster": "https://image.tmdb.org/t/p/w500/aOxVYvQoAfNSns4hW5Ah55GBzgq.jpg",
-    "runtime": 109,
-    "trailer": "PVTHS6vyOZw",
-    "streaming": {
-      "CA": [
-        2525,
-        605,
-        257
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102054.0294938,
-    "tmdb_id": 11904
   },
   {
     "title": "Batman: The Long Halloween, Part One",
@@ -166552,144 +164106,6 @@
     "tmdb_id": 605863
   },
   {
-    "title": "The Green Mile",
-    "year": 2000,
-    "genre": "Thriller",
-    "rating": 8.5,
-    "director": "Frank Darabont",
-    "cast": "Tom Hanks, David Morse, Bonnie Hunt, Michael Clarke Duncan, James Cromwell",
-    "plot": "A supernatural tale set on death row in a Southern prison, where gentle giant John Coffey possesses the mysterious power to heal people's ailments. When the cell block's head guard, Paul Edgecomb, recognizes Coffey's mir",
-    "poster": "https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
-    "runtime": 189,
-    "trailer": "Bg7epsq0OIQ",
-    "streaming": {
-      "AU": [
-        119,
-        2100
-      ],
-      "GB": [
-        9,
-        29,
-        591,
-        2100
-      ]
-    },
-    "streaming_updated": 1798102062.4551952,
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "tmdb_id": 497
-  },
-  {
-    "title": "American History X",
-    "year": 1999,
-    "genre": "Drama",
-    "rating": 8.3,
-    "director": "Tony Kaye",
-    "cast": "Edward Norton, Edward Furlong, Beverly D'Angelo, Jennifer Lien, Ethan Suplee",
-    "plot": "Derek Vineyard is paroled after serving 3 years in prison for killing two African-American men. Through his brother, Danny Vineyard's narration, we learn that before going to prison, Derek was a skinhead and the leader o",
-    "poster": "https://image.tmdb.org/t/p/w500/x2drgoXYZ8484lqyDj7L1CEVR4T.jpg",
-    "runtime": 119,
-    "trailer": "el6JxnW2Tyg",
-    "streaming": {
-      "GB": [
-        1825,
-        591,
-        1899
-      ]
-    },
-    "streaming_updated": 1798102062.455867,
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "tmdb_id": 73
-  },
-  {
-    "title": "The Shawshank Redemption",
-    "year": 1995,
-    "genre": "Thriller",
-    "rating": 8.7,
-    "director": "Frank Darabont",
-    "cast": "Tim Robbins, Morgan Freeman, Bob Gunton, William Sadler, Clancy Brown",
-    "plot": "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During",
-    "poster": "https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
-    "runtime": 142,
-    "trailer": "PLl99DlL6b4",
-    "streaming": {
-      "AU": [
-        119,
-        21,
-        1899,
-        2100,
-        1825
-      ],
-      "GB": [
-        1825,
-        29,
-        591,
-        1899
-      ],
-      "NZ": [
-        119
-      ],
-      "CA": [
-        119,
-        230,
-        182,
-        705,
-        1794,
-        2100,
-        2604
-      ]
-    },
-    "streaming_updated": 1798102062.4734476,
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "tmdb_id": 278
-  },
-  {
-    "title": "Schindler's List",
-    "year": 1994,
-    "genre": "Action",
-    "rating": 8.6,
-    "director": "Steven Spielberg",
-    "cast": "Liam Neeson, Ben Kingsley, Ralph Fiennes, Caroline Goodall, Jonathan Sagall",
-    "plot": "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis while they worked as slaves in his factory during World War II.",
-    "poster": "https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
-    "runtime": 195,
-    "trailer": "v0RB-3sWbBA",
-    "streaming": {
-      "AU": [
-        134
-      ],
-      "US": [
-        386,
-        387
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "CA": [
-        230
-      ]
-    },
-    "streaming_updated": 1798102062.4796963,
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "tmdb_id": 424
-  },
-  {
     "title": "Grave of the Fireflies",
     "year": 1991,
     "genre": "Action",
@@ -167641,40 +165057,6 @@
     "tmdb_id": 92321
   },
   {
-    "title": "Oldboy",
-    "year": 2005,
-    "genre": "Action",
-    "rating": 8.2,
-    "director": "Park Chan-wook",
-    "cast": "Choi Min-sik, Yoo Ji-tae, Kang Hye-jung, Kim Byeong-ok, Ji Dae-han",
-    "plot": "With no clue how he came to be imprisoned, drugged and tortured for 15 years, a desperate man seeks revenge on his captors.",
-    "poster": "https://image.tmdb.org/t/p/w500/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
-    "runtime": 120,
-    "trailer": "tAaBkFChaRg",
-    "streaming": {
-      "GB": [
-        11,
-        224,
-        99,
-        596,
-        287,
-        201,
-        2041,
-        529
-      ],
-      "CA": [
-        230
-      ]
-    },
-    "streaming_updated": 1798102062.67205,
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "18",
-      "US": "R"
-    },
-    "tmdb_id": 670
-  },
-  {
     "title": "Neon Genesis Evangelion: The End of Evangelion",
     "year": 2004,
     "genre": "Sci-Fi",
@@ -167705,47 +165087,6 @@
     "streaming_updated": 1798102062.7699323,
     "ratings": {},
     "tmdb_id": 86976
-  },
-  {
-    "title": "Léon: The Professional",
-    "year": 1995,
-    "genre": "Action",
-    "rating": 8.3,
-    "director": "Luc Besson",
-    "cast": "Jean Reno, Natalie Portman, Gary Oldman, Danny Aiello, Peter Appel",
-    "plot": "Léon, the top hit man in New York, has earned a rep as an effective \"cleaner\". But when his next-door neighbors are wiped out by a loose-cannon DEA agent, he becomes the unwilling custodian of 12-year-old Mathilda. Befor",
-    "poster": "https://image.tmdb.org/t/p/w500/bxB2q91nKYp8JNzqE7t7TWBVupB.jpg",
-    "runtime": 111,
-    "trailer": "DD-6bmOY__g",
-    "streaming": {
-      "AU": [
-        8,
-        21,
-        1796
-      ],
-      "US": [
-        143,
-        2745
-      ],
-      "GB": [
-        642,
-        1747
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        230,
-        2604
-      ]
-    },
-    "streaming_updated": 1798102062.6976745,
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "tmdb_id": 101
   },
   {
     "title": "The Lion King",
@@ -171621,44 +168962,6 @@
     }
   },
   {
-    "title": "The Nightmare Before Christmas",
-    "year": 1994,
-    "tmdb_id": 9479,
-    "genre": "Animation",
-    "rating": 7.8,
-    "director": "Henry Selick",
-    "cast": "Danny Elfman, Chris Sarandon, Catherine O'Hara, William Hickey, Glenn Shadix",
-    "plot": "Tired of scaring humans every October 31 with the same old bag of tricks, Jack Skellington, the spindly king of Halloween Town, kidnaps Santa Claus and plans to deliver shrunken heads and other ghoulish gifts to children",
-    "poster": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
-    "runtime": 76,
-    "trailer": "IoYahD_xNR0",
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        337,
-        257,
-        211
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "streaming_updated": 1797793394.8952599,
-    "ratings": {
-      "AU": "G",
-      "GB": "PG",
-      "US": "PG"
-    }
-  },
-  {
     "title": "Masterplan",
     "year": 2026,
     "tmdb_id": 1561726,
@@ -173101,52 +170404,6 @@
     "streaming_updated": 1797792966.624378
   },
   {
-    "title": "The Wolf of Wall Street",
-    "year": 2014,
-    "tmdb_id": 106646,
-    "genre": "Thriller",
-    "rating": 8.0,
-    "director": "Martin Scorsese",
-    "cast": "Leonardo DiCaprio, Jonah Hill, Margot Robbie, Matthew McConaughey, Kyle Chandler",
-    "plot": "A New York stockbroker refuses to cooperate in a large securities fraud case involving corruption on Wall Street, corporate banking world and mob infiltration. Based on Jordan Belfort's autobiography.",
-    "poster": "https://image.tmdb.org/t/p/w500/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
-    "runtime": 180,
-    "trailer": "Slj4-Sv-YNA",
-    "streaming": {
-      "AU": [
-        8,
-        119,
-        21,
-        1796,
-        2100
-      ],
-      "US": [
-        257,
-        2303,
-        2616,
-        582,
-        633,
-        1855
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "NZ": [
-        8,
-        119
-      ],
-      "CA": [
-        531,
-        582,
-        469,
-        2303,
-        2304
-      ]
-    },
-    "streaming_updated": 1797792966.6994746
-  },
-  {
     "title": "The Endless Summer",
     "year": 1966,
     "genre": "Documentary",
@@ -173270,46 +170527,6 @@
       "US": "R"
     },
     "streaming_updated": 1798102062.7655876
-  },
-  {
-    "title": "Spirited Away",
-    "year": 2001,
-    "genre": "Animation",
-    "rating": 8.5,
-    "cast": "Rumi Hiiragi, Miyu Irino, Mari Natsuki, Takashi Naito, Yasuko Sawaguchi",
-    "plot": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
-    "poster": "https://image.tmdb.org/t/p/w500/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
-    "trailer": "GAp2_0JJskk",
-    "tmdb_id": 129,
-    "director": "Hayao Miyazaki",
-    "runtime": 125,
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        1825,
-        1899
-      ],
-      "GB": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102062.7640786
   },
   {
     "title": "The 400 Blows",
@@ -173454,64 +170671,6 @@
     "streaming_updated": 1798102062.7816823
   },
   {
-    "title": "The Godfather Part II",
-    "year": 1974,
-    "genre": "Thriller",
-    "rating": 8.6,
-    "cast": "Al Pacino, Robert Duvall, Diane Keaton, Robert De Niro, John Cazale",
-    "plot": "In the continuing saga of the Corleone crime family, a young Vito Corleone grows up in Sicily and in 1910s New York. In the 1950s, Michael Corleone attempts to expand the family business into Las Vegas, Hollywood and Cub",
-    "poster": "https://image.tmdb.org/t/p/w500/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
-    "trailer": "7pfqivkYUlE",
-    "tmdb_id": 240,
-    "director": "Francis Ford Coppola",
-    "runtime": 202,
-    "streaming": {
-      "AU": [
-        8,
-        385,
-        531,
-        582,
-        134,
-        21,
-        2303,
-        2304,
-        2804
-      ],
-      "US": [
-        257,
-        2303,
-        2616,
-        582,
-        633
-      ],
-      "GB": [
-        9,
-        531,
-        582,
-        2100,
-        2303,
-        2304
-      ],
-      "NZ": [
-        8,
-        273
-      ],
-      "CA": [
-        531,
-        582,
-        2303,
-        2304,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102062.7738683
-  },
-  {
     "title": "Once Upon a Time in the West",
     "year": 1968,
     "genre": "Western",
@@ -173538,41 +170697,6 @@
       "US": "PG-13"
     },
     "streaming_updated": 1798102062.7837572
-  },
-  {
-    "title": "Seven Samurai",
-    "year": 1954,
-    "genre": "Action",
-    "rating": 8.5,
-    "cast": "Toshirō Mifune, Takashi Shimura, Yoshio Inaba, Seiji Miyaguchi, Minoru Chiaki",
-    "plot": "A samurai answers a village's request for protection after he falls on hard times. The town needs protection from bandits, so the samurai gathers six others to help him teach the people how to defend themselves, and the ",
-    "poster": "https://image.tmdb.org/t/p/w500/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
-    "trailer": "RsRN65PlaIM",
-    "tmdb_id": 346,
-    "director": "Akira Kurosawa",
-    "runtime": 207,
-    "streaming": {
-      "US": [
-        1825,
-        258,
-        1899
-      ],
-      "GB": [
-        224,
-        287,
-        2041
-      ],
-      "CA": [
-        230,
-        258
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "NR"
-    },
-    "streaming_updated": 1798102062.774085
   },
   {
     "title": "Alien",
@@ -173852,31 +170976,6 @@
     "streaming_updated": 1798102062.7994316
   },
   {
-    "title": "One Flew Over the Cuckoo's Nest",
-    "year": 1975,
-    "genre": "Drama",
-    "rating": 8.4,
-    "cast": "Jack Nicholson, Brad Dourif, Louise Fletcher, Danny DeVito, William Redfield",
-    "plot": "A petty criminal fakes insanity to serve his sentence in a mental ward rather than prison. He soon finds himself as a leader to the other patients—and an enemy to the cruel, domineering nurse who runs the ward.",
-    "poster": "https://image.tmdb.org/t/p/w500/am75OoJrAkhtWQDrVYCSXUyHWd5.jpg",
-    "trailer": "F4da9uRIg8c",
-    "tmdb_id": 510,
-    "director": "Miloš Forman",
-    "runtime": 135,
-    "streaming": {
-      "CA": [
-        182,
-        705
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102062.7926106
-  },
-  {
     "title": "Rashomon",
     "year": 1950,
     "genre": "Thriller",
@@ -173910,35 +171009,6 @@
       "US": "NR"
     },
     "streaming_updated": 1798102062.802351
-  },
-  {
-    "title": "Rear Window",
-    "year": 1954,
-    "genre": "Thriller",
-    "rating": 8.3,
-    "cast": "James Stewart, Grace Kelly, Wendell Corey, Thelma Ritter, Raymond Burr",
-    "plot": "A wheelchair-bound photographer spies on his neighbors from his apartment window and becomes convinced one of them has committed murder.",
-    "poster": "https://image.tmdb.org/t/p/w500/ILVF0eJxHMddjxeQhswFtpMtqx.jpg",
-    "trailer": "iZOTTxwzyMU",
-    "tmdb_id": 567,
-    "director": "Alfred Hitchcock",
-    "runtime": 113,
-    "streaming": {
-      "AU": [
-        385,
-        134,
-        2804
-      ],
-      "US": [
-        2528
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102062.7991998
   },
   {
     "title": "Jaws",
@@ -174607,47 +171677,6 @@
       "US": "R"
     },
     "streaming_updated": 1798102062.8441062
-  },
-  {
-    "title": "Paths of Glory",
-    "year": 1957,
-    "genre": "Action",
-    "rating": 8.3,
-    "cast": "Kirk Douglas, Ralph Meeker, Adolphe Menjou, George Macready, Wayne Morris",
-    "plot": "A commanding officer defends three scapegoats on trial for a failed offensive that occurred within the French Army in 1916.",
-    "poster": "https://image.tmdb.org/t/p/w500/hGg1UCQSHlXfv2HI9bDHT2OQBam.jpg",
-    "trailer": "FESvZ0HG2p4",
-    "tmdb_id": 975,
-    "director": "Stanley Kubrick",
-    "runtime": 88,
-    "streaming": {
-      "AU": [
-        119,
-        2100
-      ],
-      "US": [
-        9,
-        2528,
-        2100
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "NZ": [
-        119
-      ],
-      "CA": [
-        119,
-        2100
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "PG",
-      "US": "NR"
-    },
-    "streaming_updated": 1798102062.843607
   },
   {
     "title": "Sweet Smell of Success",
@@ -176731,44 +173760,6 @@
       "US": "NR"
     },
     "streaming_updated": 1798102063.142344
-  },
-  {
-    "title": "Sound of Metal",
-    "year": 2020,
-    "genre": "Drama",
-    "rating": 7.7,
-    "cast": "Riz Ahmed, Olivia Cooke, Paul Raci, Lauren Ridloff, Mathieu Amalric",
-    "plot": "Metal drummer Ruben begins to lose his hearing. When a doctor tells him his condition will worsen, he thinks his career and life is over. His girlfriend Lou checks the former addict into a rehab for the deaf hoping it wi",
-    "poster": "https://image.tmdb.org/t/p/w500/3178oOJKKPDeQ2legWQvMPpllv.jpg",
-    "trailer": "VFOrGkAvjAE",
-    "tmdb_id": 502033,
-    "director": "Darius Marder",
-    "runtime": 121,
-    "streaming": {
-      "AU": [
-        119,
-        2100,
-        2745
-      ],
-      "US": [
-        9,
-        2100
-      ],
-      "GB": [
-        9,
-        38,
-        2100
-      ],
-      "NZ": [
-        119
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102063.1361709
   },
   {
     "title": "Shoplifters",
@@ -180482,45 +177473,6 @@
     "streaming_updated": 1798102063.4539912
   },
   {
-    "title": "The Evil Dead",
-    "year": 1983,
-    "genre": "Horror",
-    "rating": 7.3,
-    "cast": "Bruce Campbell, Ellen Sandweiss, Richard DeManincor, Betsy Baker, Theresa Tilly",
-    "plot": "In 1979, a group of college students find a Sumerian Book of the Dead in an old wilderness cabin they've rented for a weekend getaway.",
-    "poster": "https://image.tmdb.org/t/p/w500/54C1qdaiSijIU5NeNb4WsPJdNkG.jpg",
-    "trailer": "0cQmKgV0cug",
-    "tmdb_id": 764,
-    "director": "Sam Raimi",
-    "runtime": 85,
-    "streaming": {
-      "AU": [
-        2745
-      ],
-      "US": [
-        2745
-      ],
-      "GB": [
-        29,
-        591
-      ],
-      "NZ": [
-        2745
-      ],
-      "CA": [
-        230,
-        1794,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "18",
-      "US": "NR"
-    },
-    "streaming_updated": 1798102063.4469185
-  },
-  {
     "title": "Robin Hood",
     "year": 1973,
     "genre": "Animation",
@@ -182387,40 +179339,6 @@
       "US": "R"
     },
     "streaming_updated": 1798102063.7396684
-  },
-  {
-    "title": "Blood Simple",
-    "year": 1985,
-    "genre": "Thriller",
-    "rating": 7.2,
-    "cast": "John Getz, Frances McDormand, Dan Hedaya, Samm-Art Williams, M. Emmet Walsh",
-    "plot": "The owner of a seedy small-town Texas bar discovers that one of his employees is having an affair with his wife. A chaotic chain of misunderstandings, lies and mischief ensues after he devises a plot to have them murdere",
-    "poster": "https://image.tmdb.org/t/p/w500/n8D1gVXUgmW4kkDzUzzoezAmUUa.jpg",
-    "trailer": "CO54LvO26zs",
-    "tmdb_id": 11368,
-    "director": "Joel Coen",
-    "runtime": 97,
-    "streaming": {
-      "US": [
-        1825,
-        258,
-        289,
-        1899,
-        2061
-      ],
-      "GB": [
-        1747
-      ],
-      "CA": [
-        258
-      ]
-    },
-    "ratings": {
-      "AU": "R 18+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102063.7362473
   },
   {
     "title": "Midnight Cowboy",
@@ -187354,58 +184272,6 @@
     "streaming_updated": 1798102064.250993
   },
   {
-    "title": "Threads",
-    "year": 1984,
-    "genre": "Sci-Fi",
-    "rating": 7.7,
-    "cast": "Karen Meagher, Reece Dinsdale, David Brierly, Rita May, Nicholas Lane",
-    "plot": "Documentary style account of a nuclear holocaust and its effect on the working class city of Sheffield, England; and the eventual long run effects of nuclear war on civilization.",
-    "poster": "https://image.tmdb.org/t/p/w500/qOwJDktKNt6SPZBbp3x42dgikvC.jpg",
-    "trailer": "4v0lMqJlkBQ",
-    "tmdb_id": 17835,
-    "director": "Mick Jackson",
-    "runtime": 117,
-    "streaming": {
-      "AU": [
-        2555
-      ],
-      "US": [
-        2383,
-        528,
-        25,
-        99,
-        455,
-        199,
-        2308,
-        2411,
-        1960,
-        597,
-        2367,
-        2555,
-        2704
-      ],
-      "GB": [
-        2555
-      ],
-      "NZ": [
-        2555
-      ],
-      "CA": [
-        204,
-        25,
-        99,
-        526,
-        2049,
-        2555
-      ]
-    },
-    "ratings": {
-      "GB": "15",
-      "US": "NC-17"
-    },
-    "streaming_updated": 1798102064.314399
-  },
-  {
     "title": "The Parent Trap",
     "year": 1961,
     "genre": "Family",
@@ -190320,42 +187186,6 @@
     "streaming_updated": 1798102064.469233
   },
   {
-    "title": "The Intouchables",
-    "year": 2011,
-    "genre": "Drama",
-    "rating": 8.3,
-    "cast": "François Cluzet, Omar Sy, Anne Le Ny, Audrey Fleurot, Joséphine de Meaux",
-    "plot": "A true story of two men who should never have met – a quadriplegic aristocrat who was injured in a paragliding accident and a young man from the projects.",
-    "poster": "https://image.tmdb.org/t/p/w500/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg",
-    "trailer": "dvdJ--DV0Uo",
-    "tmdb_id": 77338,
-    "director": "Éric Toledano",
-    "runtime": 113,
-    "streaming": {
-      "AU": [
-        21,
-        2358
-      ],
-      "US": [
-        2358,
-        2754
-      ],
-      "NZ": [
-        2358
-      ],
-      "CA": [
-        230,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.4654698
-  },
-  {
     "title": "Split",
     "year": 2017,
     "genre": "Thriller",
@@ -190385,261 +187215,6 @@
       "US": "PG-13"
     },
     "streaming_updated": 1798102064.4759822
-  },
-  {
-    "title": "Kingsman: The Secret Service",
-    "year": 2015,
-    "genre": "Action",
-    "rating": 7.6,
-    "cast": "Taron Egerton, Colin Firth, Samuel L. Jackson, Mark Strong, Sophie Cookson",
-    "plot": "The story of a super-secret spy organization that recruits an unrefined but promising street kid into the agency's ultra-competitive training program just as a global threat emerges from a twisted tech genius.",
-    "poster": "https://image.tmdb.org/t/p/w500/r6q9wZK5a2K51KFj4LWVID6Ja1r.jpg",
-    "trailer": "Th_KrhqmHk8",
-    "tmdb_id": 207703,
-    "director": "Matthew Vaughn",
-    "runtime": 129,
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "US": [
-        15
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.4687538
-  },
-  {
-    "title": "V for Vendetta",
-    "year": 2006,
-    "genre": "Sci-Fi",
-    "rating": 7.9,
-    "cast": "Natalie Portman, Hugo Weaving, Stephen Rea, Stephen Fry, John Hurt",
-    "plot": "In a world in which Great Britain has become a fascist state, a masked vigilante known only as “V” conducts guerrilla warfare against the oppressive British government. When V rescues a young woman from the secret police",
-    "poster": "https://image.tmdb.org/t/p/w500/1avD1JeaRiJX5M4ahPdZPypGoGN.jpg",
-    "trailer": "krWn5ta9RG4",
-    "tmdb_id": 752,
-    "director": "James McTeigue",
-    "runtime": 132,
-    "streaming": {
-      "AU": [
-        1899,
-        1825
-      ],
-      "US": [
-        257,
-        2303,
-        2616,
-        582,
-        633
-      ],
-      "GB": [
-        9,
-        1825,
-        2100,
-        1899
-      ],
-      "NZ": [
-        1825,
-        1899
-      ],
-      "CA": [
-        230,
-        1794,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.4742737
-  },
-  {
-    "title": "Once Upon a Time in... Hollywood",
-    "year": 2019,
-    "genre": "Thriller",
-    "rating": 7.4,
-    "cast": "Leonardo DiCaprio, Brad Pitt, Margot Robbie, Emile Hirsch, Margaret Qualley",
-    "plot": "Los Angeles, 1969. TV star Rick Dalton, a struggling actor specializing in westerns, and stuntman Cliff Booth, his best friend, try to survive in a constantly changing movie industry. Dalton is the neighbor of the young ",
-    "poster": "https://image.tmdb.org/t/p/w500/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
-    "trailer": "vKgITiP1UMg",
-    "tmdb_id": 466272,
-    "director": "Quentin Tarantino",
-    "runtime": 162,
-    "streaming": {
-      "AU": [
-        8,
-        119,
-        21,
-        1796,
-        2100
-      ],
-      "US": [
-        8,
-        257,
-        583,
-        2383,
-        636,
-        34,
-        1796
-      ],
-      "GB": [
-        9,
-        2100,
-        2745
-      ],
-      "NZ": [
-        8,
-        2745
-      ],
-      "CA": [
-        8,
-        230,
-        182,
-        705,
-        1796,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.472741
-  },
-  {
-    "title": "300",
-    "year": 2007,
-    "genre": "Action",
-    "rating": 7.2,
-    "cast": "Gerard Butler, Lena Headey, Dominic West, David Wenham, Vincent Regan",
-    "plot": "A story very loosely based the 480 B.C. Battle of Thermopylae, where the King of Sparta led his army against the advancing Persians.",
-    "poster": "https://image.tmdb.org/t/p/w500/h7Lcio0c9ohxPhSZg42eTlKIVVY.jpg",
-    "trailer": "UrIbxk7idYA",
-    "tmdb_id": 1271,
-    "director": "Zack Snyder",
-    "runtime": 117,
-    "streaming": {
-      "AU": [
-        8,
-        385,
-        134,
-        21,
-        1796,
-        2804
-      ],
-      "US": [
-        1866
-      ],
-      "GB": [
-        8,
-        9,
-        1825,
-        591,
-        1796,
-        2100,
-        1899
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        119,
-        230,
-        1794,
-        2100,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.4737587
-  },
-  {
-    "title": "Ex Machina",
-    "year": 2015,
-    "genre": "Sci-Fi",
-    "rating": 7.6,
-    "cast": "Domhnall Gleeson, Alicia Vikander, Oscar Isaac, Sonoya Mizuno, Corey Johnson",
-    "plot": "Caleb, a coder at the world's largest internet company, wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company. But when Caleb arrives at the remote locatio",
-    "poster": "https://image.tmdb.org/t/p/w500/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
-    "trailer": "sDkEF7Db7Gw",
-    "tmdb_id": 264660,
-    "director": "Alex Garland",
-    "runtime": 108,
-    "streaming": {
-      "CA": [
-        8,
-        230,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.4753182
-  },
-  {
-    "title": "Howl's Moving Castle",
-    "year": 2004,
-    "genre": "Animation",
-    "rating": 8.4,
-    "cast": "Chieko Baisho, Takuya Kimura, Akihiro Miwa, Tatsuya Gashuin, Ryunosuke Kamiki",
-    "plot": "Sophie, a young milliner, is turned into an elderly woman by a witch who enters her shop and curses her. She encounters a wizard named Howl and gets caught up in his resistance to fighting for the king.",
-    "poster": "https://image.tmdb.org/t/p/w500/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg",
-    "trailer": "ARCQf2CEr8k",
-    "tmdb_id": 4935,
-    "director": "Hayao Miyazaki",
-    "runtime": 119,
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        1825,
-        1899
-      ],
-      "GB": [
-        8,
-        175,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "U",
-      "US": "PG"
-    },
-    "streaming_updated": 1798102064.4785953
   },
   {
     "title": "Aladdin",
@@ -190969,44 +187544,6 @@
     "streaming_updated": 1798102064.4995024
   },
   {
-    "title": "The Gentlemen",
-    "year": 2020,
-    "genre": "Thriller",
-    "rating": 7.7,
-    "cast": "Matthew McConaughey, Charlie Hunnam, Michelle Dockery, Jeremy Strong, Lyne Renee",
-    "plot": "American expat Mickey Pearson has built a highly profitable marijuana empire in London. When word gets out that he’s looking to cash out of the business forever it triggers plots, schemes, bribery and blackmail in an att",
-    "poster": "https://image.tmdb.org/t/p/w500/jtrhTYB7xSrJxR1vusu99nvnZ1g.jpg",
-    "trailer": "KlXsguV9g0E",
-    "tmdb_id": 522627,
-    "director": "Guy Ritchie",
-    "runtime": 113,
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        531,
-        582,
-        2303,
-        2304
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.4953105
-  },
-  {
     "title": "Vertigo",
     "year": 1958,
     "genre": "Thriller",
@@ -191072,43 +187609,6 @@
       "US": "G"
     },
     "streaming_updated": 1798102064.5065103
-  },
-  {
-    "title": "The Black Phone",
-    "year": 2022,
-    "genre": "Thriller",
-    "rating": 7.5,
-    "cast": "Mason Thames, Madeleine McGraw, Ethan Hawke, Jeremy Davies, E. Roger Mitchell",
-    "plot": "Finney Blake, a shy but clever 13-year-old boy, is abducted by a sadistic killer and trapped in a soundproof basement where screaming is of little use. When a disconnected phone on the wall begins to ring, Finney discove",
-    "poster": "https://image.tmdb.org/t/p/w500/p9ZUzCyy9wRTDuuQexkQ78R2BgF.jpg",
-    "trailer": "nQWAVkx8O74",
-    "tmdb_id": 756999,
-    "director": "Scott Derrickson",
-    "runtime": 103,
-    "streaming": {
-      "AU": [
-        385,
-        2804
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "GB": [
-        9,
-        2100
-      ],
-      "CA": [
-        230,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "MA15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.4984143
   },
   {
     "title": "Peter Pan",
@@ -191230,32 +187730,6 @@
       "US": "R"
     },
     "streaming_updated": 1798102064.5108685
-  },
-  {
-    "title": "[REC]",
-    "year": 2007,
-    "genre": "Thriller",
-    "rating": 7.2,
-    "cast": "Manuela Velasco, Ferrán Terraza, Jorge-Yamam Serrano, Pablo Rosso, David Vert",
-    "plot": "A television reporter and cameraman follow emergency workers into a dark apartment building and are quickly locked inside with something terrifying.",
-    "poster": "https://image.tmdb.org/t/p/w500/hgyJR4sgMsee6xMFM3xYiG6cDCh.jpg",
-    "trailer": "oPvHTzqY2fM",
-    "tmdb_id": 8329,
-    "director": "Jaume Balagueró",
-    "runtime": 78,
-    "streaming": {
-      "GB": [
-        596,
-        2100,
-        529
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.5070195
   },
   {
     "title": "Ponyo",
@@ -191490,46 +187964,6 @@
     "streaming_updated": 1798102064.52801
   },
   {
-    "title": "A Silent Voice: The Movie",
-    "year": 2016,
-    "genre": "Drama",
-    "rating": 8.4,
-    "cast": "Miyu Irino, Saori Hayami, Aoi Yuki, Kensho Ono, Yuki Kaneko",
-    "plot": "Shouya Ishida starts bullying the new girl in class, Shouko Nishimiya, because she is deaf. But as the teasing continues, the rest of the class starts to turn on Shouya for his lack of compassion. When they leave element",
-    "poster": "https://image.tmdb.org/t/p/w500/tuFaWiqX0TXoWu7DGNcmX3UW7sT.jpg",
-    "trailer": "TQK9By9qQiw",
-    "tmdb_id": 378064,
-    "director": "Naoko Yamada",
-    "runtime": 129,
-    "streaming": {
-      "AU": [
-        283,
-        1968
-      ],
-      "US": [
-        283,
-        1968
-      ],
-      "GB": [
-        337
-      ],
-      "NZ": [
-        283,
-        1968
-      ],
-      "CA": [
-        1968,
-        283
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "NR"
-    },
-    "streaming_updated": 1798102064.5952635
-  },
-  {
     "title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
     "year": 2020,
     "genre": "Action",
@@ -191644,42 +188078,6 @@
       "US": "R"
     },
     "streaming_updated": 1798102064.5327184
-  },
-  {
-    "title": "Begin Again",
-    "year": 2014,
-    "genre": "Drama",
-    "rating": 7.2,
-    "cast": "Mark Ruffalo, Keira Knightley, Adam Levine, Hailee Steinfeld, Catherine Keener",
-    "plot": "Gretta, a budding songwriter, finds herself alone after her boyfriend Dave ditches her. Her life gains purpose when Dan, a record label executive, notices her talent.",
-    "poster": "https://image.tmdb.org/t/p/w500/qx4HXHXt528hS4rwePZbZo20xqZ.jpg",
-    "trailer": "uTRCxOE7Xzc",
-    "tmdb_id": 198277,
-    "director": "John Carney",
-    "runtime": 104,
-    "streaming": {
-      "US": [
-        386,
-        2358,
-        387,
-        2754
-      ],
-      "GB": [
-        8,
-        1796,
-        2358
-      ],
-      "CA": [
-        119,
-        2100
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.5371447
   },
   {
     "title": "Some Like It Hot",
@@ -191867,52 +188265,6 @@
     "streaming_updated": 1798102064.553012
   },
   {
-    "title": "Coherence",
-    "year": 2014,
-    "genre": "Sci-Fi",
-    "rating": 7.2,
-    "cast": "Emily Baldoni, Maury Sterling, Nicholas Brendon, Lauren Maher, Elizabeth Gracen",
-    "plot": "Four couples gather for dinner the night a mysterious and powerful comet passes overhead.",
-    "poster": "https://image.tmdb.org/t/p/w500/ezUtb9m5DeLwL2gxi4gktzNCvQv.jpg",
-    "trailer": "YixSld-6PqM",
-    "tmdb_id": 220289,
-    "director": "James Ward Byrkit",
-    "runtime": 89,
-    "streaming": {
-      "AU": [
-        448
-      ],
-      "US": [
-        9,
-        2785,
-        386,
-        2383,
-        455,
-        199,
-        202,
-        1957,
-        2100,
-        387,
-        2704
-      ],
-      "NZ": [
-        448
-      ],
-      "CA": [
-        119,
-        528,
-        1957,
-        2100
-      ]
-    },
-    "ratings": {
-      "AU": "PG",
-      "GB": "15",
-      "US": "NR"
-    },
-    "streaming_updated": 1798102064.5450034
-  },
-  {
     "title": "Incendies",
     "year": 2010,
     "genre": "Action",
@@ -191985,73 +188337,6 @@
       "US": "PG-13"
     },
     "streaming_updated": 1798102064.5602252
-  },
-  {
-    "title": "Nomadland",
-    "year": 2021,
-    "genre": "Drama",
-    "rating": 7.2,
-    "cast": "Frances McDormand, David Strathairn, Linda May, Swankie, Gay DeForest",
-    "plot": "A woman in her sixties embarks on a journey through the western United States after losing everything in the Great Recession, living as a van-dwelling modern-day nomad.",
-    "poster": "https://image.tmdb.org/t/p/w500/8Vc5EOUEIF1EUXuX9eLFf7BvN3P.jpg",
-    "trailer": "BZ4o4jwSaHk",
-    "tmdb_id": 581734,
-    "director": "Chloé Zhao",
-    "runtime": 108,
-    "streaming": {
-      "AU": [
-        337
-      ],
-      "GB": [
-        337,
-        2311
-      ],
-      "NZ": [
-        337
-      ],
-      "CA": [
-        337,
-        230,
-        182,
-        705,
-        1794,
-        2604
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.6247807
-  },
-  {
-    "title": "Raw",
-    "year": 2017,
-    "genre": "Drama",
-    "rating": 7.0,
-    "cast": "Garance Marillier, Ella Rumpf, Rabah Nait Oufella, Laurent Lucas, Joana Preiss",
-    "plot": "Stringent vegetarian Justine encounters a decadent, merciless, and dangerously seductive world during her first week at veterinary school. Desperate to fit in, she strays from her principles and eats raw meat for the fir",
-    "poster": "https://image.tmdb.org/t/p/w500/kc8jT1MAiKM0iwdjAwC5lQrTNry.jpg",
-    "trailer": "cdDZpQGsM5U",
-    "tmdb_id": 393519,
-    "director": "Julia Ducournau",
-    "runtime": 99,
-    "streaming": {
-      "AU": [
-        119,
-        134,
-        2100
-      ],
-      "NZ": [
-        119
-      ]
-    },
-    "ratings": {
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.5550776
   },
   {
     "title": "Irreversible",
@@ -193034,46 +189319,6 @@
     "streaming_updated": 1798102064.6318986
   },
   {
-    "title": "tick, tick... BOOM!",
-    "year": 2021,
-    "genre": "Drama",
-    "rating": 7.6,
-    "cast": "Andrew Garfield, Alexandra Shipp, Robin de Jesús, Michaela Jaé Rodriguez, Ben Levi Ross",
-    "plot": "On the brink of turning 30, a promising theater composer navigates love, friendship and the pressure to create something great before time runs out.",
-    "poster": "https://image.tmdb.org/t/p/w500/DPmfcuR8fh8ROYXgdjrAjSGA0o.jpg",
-    "trailer": "YJserno8tyU",
-    "tmdb_id": 537116,
-    "director": "Lin-Manuel Miranda",
-    "runtime": 120,
-    "streaming": {
-      "AU": [
-        8,
-        1796
-      ],
-      "US": [
-        8,
-        1796
-      ],
-      "GB": [
-        8,
-        1796
-      ],
-      "NZ": [
-        8
-      ],
-      "CA": [
-        8,
-        1796
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "12",
-      "US": "PG-13"
-    },
-    "streaming_updated": 1798102064.6263452
-  },
-  {
     "title": "Dazed and Confused",
     "year": 1993,
     "genre": "Drama",
@@ -193965,30 +190210,6 @@
       "US": "R"
     },
     "streaming_updated": 1798102064.8100815
-  },
-  {
-    "title": "In the Mouth of Madness",
-    "year": 1995,
-    "genre": "Thriller",
-    "rating": 7.2,
-    "cast": "Sam Neill, Julie Carmen, Jürgen Prochnow, David Warner, John Glover",
-    "plot": "An insurance investigator visits a small town while looking into the strange disappearance of a popular horror novelist. He soon finds that the impact of the author’s books is far more than inspirational.",
-    "poster": "https://image.tmdb.org/t/p/w500/msh4tEUzbnEqlHcFOUH4O0Zti8r.jpg",
-    "trailer": "qs1qo46GfWs",
-    "tmdb_id": 2654,
-    "director": "John Carpenter",
-    "runtime": 95,
-    "streaming": {
-      "US": [
-        2754
-      ]
-    },
-    "ratings": {
-      "AU": "M",
-      "GB": "18",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.801599
   },
   {
     "title": "When Marnie Was There",
@@ -195016,47 +191237,6 @@
       "US": "PG-13"
     },
     "streaming_updated": 1798102064.8897684
-  },
-  {
-    "title": "Precious: Based on the Novel 'Push' by Sapphire",
-    "year": 2009,
-    "genre": "Drama",
-    "rating": 7.3,
-    "cast": "Gabourey Sidibe, Mo'Nique, Paula Patton, Mariah Carey, Sherri Shepherd",
-    "plot": "In Harlem in 1987, Claireece \"Precious\" Jones is a 16-year-old African American girl born into a life no one would want. She's pregnant for the second time by her absent father, and at home she must wait hand and foot on",
-    "poster": "https://image.tmdb.org/t/p/w500/d4ltLIDbvZskSwbzXqi0Hfv5ma4.jpg",
-    "trailer": "urFY3jp759c",
-    "tmdb_id": 25793,
-    "director": "Lee Daniels",
-    "runtime": 110,
-    "streaming": {
-      "AU": [
-        21
-      ],
-      "US": [
-        9,
-        2100,
-        2445,
-        2754
-      ],
-      "GB": [
-        9,
-        1825,
-        2100,
-        2300,
-        1899
-      ],
-      "CA": [
-        119,
-        2100
-      ]
-    },
-    "ratings": {
-      "AU": "MA 15+",
-      "GB": "15",
-      "US": "R"
-    },
-    "streaming_updated": 1798102064.8815145
   },
   {
     "title": "What's in a Name",
