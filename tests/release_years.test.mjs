@@ -13,11 +13,11 @@ test('by default every title from 1920 to 2027 can come up', () => {
 
 test('New Releases deals 2025 onwards, newest year first, for everyone in the session', () => {
   const app = loadApp({ movies });
-  app.run('setNewest(true); buildQueue(7)');
+  app.run('setNewest(true); buildQueue(pickTitles({ me: {} }))');
   const deck = app.run('S.queue.map((i) => MOVIES[i][1]).join()');
   assert.equal(deck, '2027,2027,2026,2026,2025,2025');
   const guest = loadApp({ movies });
-  guest.run(`receiveFilters(${app.run('JSON.stringify(sessionFilters())')}); buildQueue(7)`);
+  guest.run(`buildQueue(${app.run('JSON.stringify(S.picks)')})`);
   assert.equal(guest.run('S.queue.join()'), app.run('S.queue.join()'));
 });
 

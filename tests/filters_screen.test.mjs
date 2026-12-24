@@ -47,7 +47,7 @@ test('Reset clears More filters and keeps services and genres', () => {
   app.run("toggleService('Stan'); toggleGenre('Drama'); setMinRating('8'); toggleKids(); setPerson('x')");
   assert.equal(text(app, 'f-more-summary'), 'Any year, rated 8+, x, Kids Mode on');
   app.run('resetMoreFilters()');
-  assert.equal(text(app, 'f-more-summary'), 'Any year, any rating');
+  assert.equal(text(app, 'f-more-summary'), 'Any year, rated 7+');
   assert.equal(shown(app), 'Alien');
 });
 

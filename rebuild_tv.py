@@ -6,9 +6,9 @@ Reads tvshows.json and writes clean tvshows.json for the app.
 
 Array format:
   [title, year, genre, rating, creator, cast, plot, poster,
-   runtime, trailer, streaming, seasons, status, ratings, tmdb_id]
+   runtime, trailer, streaming, seasons, status, ratings, tmdb_id, votes]
    0      1     2      3        4        5     6     7
-   8       9       10          11       12      13       14
+   8       9       10          11       12      13       14       15
    streaming = {AU:[8,337], US:[8,15]...}
    ratings   = {AU:'MA15+', US:'TV-14', GB:'15'}
 
@@ -36,6 +36,7 @@ for s in shows:
     ratings = s[13] if len(s) > 13 and isinstance(s[13], dict) else {}
     entry.append(ratings)
     entry.append(s[14] if len(s) > 14 else None)  # for spotting duplicates — not used by the app
+    entry.append(s[15] if len(s) > 15 else 0)
     clean.append(entry)
 
 has_streaming = sum(1 for s in clean if s[10])

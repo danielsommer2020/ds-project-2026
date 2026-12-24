@@ -1298,10 +1298,9 @@ const S = {
   myName:      '', partnerName: '', members: {},
   // Swiping
   filters: normalizeFilters(),
-  queue: [], seed: 0, deckFilters: '', myIdx: 0, mySwipes: {}, partnerSwipes: {},
+  picks: [], queue: [], deckFilters: '', myIdx: 0, mySwipes: {}, partnerSwipes: {},
   matches: [], seenMatches: new Set(),
-  allSwipes: {},
-  tonight: null,  // {id, count, at}: swipes in this sitting, and in which session
+  allSwipes: {}, progress: {},  // everyone's, by uid
   // UI
   screen: '', region: 'AU', flipped: false,
   myServices: [], allServices: false,  // services remembered on this phone, and whether to list every service
@@ -1827,6 +1826,7 @@ function resetSession(){
   // Only reset swiping state — preserve session identity (code/role/mode/contentType)
   S.partnerName  = '';
   S.members      = {};
+  S.picks        = [];
   S.queue        = [];
   S.myIdx        = 0;
   S.mySwipes     = {};
@@ -1834,6 +1834,7 @@ function resetSession(){
   S.matches      = [];
   S.seenMatches  = new Set();
   S.allSwipes    = {};
+  S.progress     = {};
   S.undoStack    = [];
   S.flipped      = false;
   useMyServices();
@@ -1911,8 +1912,8 @@ async function joinSession(code=document.getElementById('join-code').value.trim(
   await fbPatch(`/sessions/${code}/users`,{[uid]:{name,role:S.role}});
 
   // ── Phase 3: Go to my card if swiping has started, or wait for it ─────
-  if(data.filtersLocked&&data.seed){
-    buildQueue(data.seed);
+  if(hasPicks(data)){
+    buildQueue(data.picks);
     go('s-swipe');
   }else if(isGuest()) go('s-filters');
   else showWaiting();
@@ -2218,7 +2219,7 @@ function normalizeFilters(f){
   f=f||{};
   return {
     genres:normalizeGenres(f.genres), newest:!!f.newest,
-    yearFrom:f.yearFrom||YEAR_MIN, yearTo:f.yearTo||YEAR_MAX, minRating:f.minRating||0,
+    yearFrom:f.yearFrom||YEAR_MIN, yearTo:f.yearTo||YEAR_MAX, minRating:f.minRating??7,
     person:f.person||'',
     streamers:Array.isArray(f.streamers)?f.streamers.map(Number):[],
     parentalControl:!!f.parentalControl,
@@ -2248,20 +2249,23 @@ function handleSync(data){
 
   // Start swiping — only fire when guest is on waiting or filters screen
   const SWIPE_SCREENS = ['s-waiting','s-filters'];
-  const started=data.filtersLocked&&data.seed;
+  const started=hasPicks(data);
   if(started&&S.queue.length===0&&SWIPE_SCREENS.includes(S.screen)){
     receiveFilters(data.filters);
     S.contentType = data.contentType || S.contentType || 'movies';
-    buildQueue(data.seed);
+    buildQueue(data.picks);
     go('s-swipe');
-  }else if(started&&S.queue.length&&isGuest()&&data.seed!==S.seed){
-    // The host applied new filters mid-session
-    receiveFilters(data.filters); buildQueue(data.seed);
-    if(S.screen==='s-swipe'){ renderSwipe(); toast('The host changed the filters'); }
+  }else if(started&&S.queue.length&&isGuest()&&data.picks.join()!==S.picks.join()){
+    // The host applied new filters or asked for more titles mid-session
+    const longer=S.picks.every((key,i)=>key===data.picks[i]);
+    receiveFilters(data.filters); buildQueue(data.picks);
+    if(S.screen==='s-swipe'){ renderSwipe(); toast(longer?'More titles added':'The host changed the filters'); }
   }
 
   // Filter sync
   if(data.filters&&S.screen==='s-filters'&&isGuest()){ receiveFilters(data.filters); syncFilters(); }
+
+  S.progress=data.progress||{};
 
   // Match detection — whoever completes a match celebrates in doSwipe, everyone else gets a message
   if(data.swipes){
@@ -2286,6 +2290,7 @@ function handleSync(data){
       else if(el&&S.mode==='family') el.textContent=others.map(u=>`${data.users[u]?.name||'?'}: ${data.progress?.[u]||0}`).join(' · ');
     }
   }
+  if(S.screen==='s-swipe'&&S.queue.length&&S.myIdx>=S.queue.length) renderSwipe(); // others may still be adding matches
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -2315,8 +2320,9 @@ function syncFilters(){
   else drawFilters();
 
   const count=getFilteredMovies().length, start=document.getElementById('start-btn');
-  document.getElementById('f-count').textContent=count.toLocaleString();
-  document.getElementById('f-count-label').textContent=isTV?(count===1?'show':'shows'):(count===1?'movie':'movies');
+  const kind=isTV?(count===1?'show':'shows'):(count===1?'movie':'movies');
+  document.getElementById('f-count').textContent=Math.min(count,PICKS);
+  document.getElementById('f-count-label').textContent=count>PICKS?`from ${count.toLocaleString()} ${kind}`:kind;
   start.disabled=!count;
   start.textContent=!count?'Try fewer filters':swiping?'Apply filters':'Start swiping';
 }
@@ -2458,44 +2464,121 @@ function openMoreFilters(){ const sheet=document.getElementById('more-filters');
 function closeMoreFilters(){ const sheet=document.getElementById('more-filters'); sheet.inert=true; sheet.classList.remove('visible'); }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 9. QUEUE / SHUFFLE
+// 9. TONIGHT'S PICKS
 // ═══════════════════════════════════════════════════════════════════════════
-function mulberry32(a){
-  return function(){ a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296; };
+const PICKS         = 50;
+const SURPRISES     = 15;  // highly rated ones from outside the usual genres
+const PER_DIRECTOR  = 3;
+const TRAIT_WEIGHTS = {genre:1, decade:.5, director:1, actor:.5};
+
+function hasPicks(session){ return !!session.filtersLocked&&Array.isArray(session.picks); }
+
+// What everyone here swiped in the last six months, as {uid:{title key:'left' or 'right'}}. I can't read other
+// people's histories, so theirs come only from sessions we were in together.
+async function loadHistory(){
+  const me=AUTH?.uid||'host', others=S.soloMode?[]:Object.keys(S.members).filter(uid=>uid!==me);
+  const history=Object.fromEntries([me,...others].map(uid=>[uid,{}]));
+  const past=Object.entries(await fbGet(`/pairings/${me}`)||{})
+    .filter(([,p])=>(p.contentType||'movies')===S.contentType&&Date.now()-p.lastPlayed<SESSION_EXPIRY_MS)
+    .sort(([,a],[,b])=>a.lastPlayed-b.lastPlayed); // the latest swipe on a title counts
+  const shared=await Promise.all(past.map(([code])=>others.length?fbGet(`/sessions/${code}/swipes`):null));
+  past.forEach(([,p],i)=>{
+    Object.assign(history[me],p.mySwipes);
+    if(shared[i]?.[me]) others.forEach(uid=>Object.assign(history[uid],shared[i][uid]));
+  });
+  Object.assign(history[me],S.mySwipes);
+  others.forEach(uid=>Object.assign(history[uid],S.allSwipes[uid]));
+  return history;
 }
-function seededShuffle(arr,seed){
-  const rng=mulberry32(seed), a=[...arr];
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  return a;
+
+function traits(movie){
+  return [['genre',movie[2]],['decade',Math.floor(movie[1]/10)],['director',movie[4]],
+    ...movie[5].split(',').map(name=>['actor',name.trim()])].filter(([,value])=>value);
 }
-// Everyone with the same seed and filters gets the same order. Titles I've swiped go first, so I carry on after them.
-function buildQueue(seed){
-  const content=getActiveContent();
-  const deck=seededShuffle(getFilteredMovies().map(m=>content.indexOf(m)),seed);
-  const isSwiped=i=>Object.hasOwn(S.mySwipes,titleKey(content[i]));
-  if(S.filters.newest) deck.sort((a,b)=>content[b][1]-content[a][1]); // keeps the shuffle within each year
-  const swiped=deck.filter(isSwiped);
-  S.queue=[...swiped,...deck.filter(i=>!isSwiped(i))]; S.myIdx=swiped.length;
-  S.seed=seed; S.deckFilters=JSON.stringify(sessionFilters()); S.undoStack=[];
+
+// Scores a title for one person. Above zero: they like titles sharing its genre, decade, director or actors
+// more often than they like titles in general. The 5 keeps a trait seen only once or twice from counting for much.
+function tasteOf(swipes){
+  const tally=new Map();
+  let likes=0, total=0;
+  getActiveContent().forEach(movie=>{
+    const swipe=swipes[titleKey(movie)]; if(!swipe) return;
+    const liked=swipe==='right'?1:0;
+    likes+=liked; total++;
+    traits(movie).forEach(trait=>{ const t=trait.join(), [l,n]=tally.get(t)||[0,0]; tally.set(t,[l+liked,n+1]); });
+  });
+  const usual=(likes+1)/(total+2);
+  return movie=>traits(movie).reduce((sum,trait)=>{
+    const [l,n]=tally.get(trait.join())||[0,0];
+    return sum+TRAIT_WEIGHTS[trait[0]]*Math.log2((l+5*usual)/(n+5)/usual);
+  },0);
+}
+
+// A score from few votes is pulled towards 7, so a 10 from three people can't beat an 8.7 from thousands
+function fairScore(movie){
+  const votes=movie[S.contentType==='tv'?15:12]||0;
+  return (movie[3]*votes+7*200)/(votes+200);
+}
+
+function shuffled(list){ return list.map(item=>[Math.random(),item]).sort(([a],[b])=>a-b).map(([,item])=>item); }
+
+// Picks title keys from what fits the filters: mostly what everyone here tends to like, plus some surprises
+function pickTitles(history,skip=[]){
+  const people=Object.values(history), tastes=people.filter(h=>Object.keys(h).length).map(tasteOf);
+  const total=S.soloMode?1:Math.max(2,people.length), skipped=new Set(skip), genreLikes=new Map();
+  getActiveContent().forEach(m=>people.forEach(h=>{ if(h[titleKey(m)]==='right') genreLikes.set(m[2],(genreLikes.get(m[2])||0)+1); }));
+  const usualGenres=[...genreLikes].sort(([,a],[,b])=>b-a).slice(0,3).map(([genre])=>genre);
+
+  const pool=getFilteredMovies().flatMap(movie=>{
+    const key=titleKey(movie), votes=people.map(h=>h[key]).filter(Boolean), nopes=votes.filter(v=>v==='left').length;
+    // Leaves out what everyone has answered, and what can no longer be a match
+    if(skipped.has(key)||votes.length>=total||(!S.soloMode&&!isMatch(total-nopes,total,S.mode))) return [];
+    const quality=fairScore(movie)+Math.random();
+    const taste=tastes.length?Math.min(...tastes.map(score=>score(movie))):0;
+    return [{key,movie,quality,score:quality+taste+(votes.length-nopes)*3}];
+  });
+
+  const picks=[], genres=new Map(), directors=new Map();
+  const perGenre=Math.ceil(PICKS*2.5/new Set(pool.map(p=>p.movie[2])).size);
+  const add=(list,limit,varied)=>list.forEach(p=>{
+    const [,,genre,,director]=p.movie, g=genres.get(genre)||0, d=directors.get(director)||0;
+    if(picks.length>=limit||picks.includes(p.key)||(varied&&(g>=perGenre||(director&&d>=PER_DIRECTOR)))) return;
+    picks.push(p.key); genres.set(genre,g+1); directors.set(director,d+1);
+  });
+  const byScore=[...pool].sort((a,b)=>b.score-a.score), byQuality=[...pool].sort((a,b)=>b.quality-a.quality);
+  add(byScore,PICKS-SURPRISES,true);
+  add(byQuality.filter(p=>!usualGenres.includes(p.movie[2])),PICKS,true);
+  add(byScore,PICKS,true);
+  add(byScore,PICKS,false);
+  if(!S.filters.newest) return shuffled(picks);
+  const year=new Map(pool.map(p=>[p.key,p.movie[1]]));
+  return picks.sort((a,b)=>year.get(b)-year.get(a));
+}
+
+// Everyone swipes the host's picks in the same order. Ones I've swiped go first, so I carry on after them.
+function buildQueue(picks){
+  const places=new Map(getActiveContent().map((m,i)=>[titleKey(m),i]));
+  const deck=picks.filter(key=>places.has(key)), swiped=deck.filter(key=>Object.hasOwn(S.mySwipes,key));
+  S.queue=[...swiped,...deck.filter(key=>!Object.hasOwn(S.mySwipes,key))].map(key=>places.get(key)); S.myIdx=swiped.length;
+  S.picks=picks; S.deckFilters=JSON.stringify(sessionFilters()); S.undoStack=[];
 }
 
 async function lockFiltersAndStart(){
-  const filtered=getFilteredMovies();
-  if(!filtered.length){ toast('No titles match your filters'); return; }
   if(S.queue.length&&JSON.stringify(sessionFilters())===S.deckFilters){ go('s-swipe'); return; }
   const btn=document.getElementById('start-btn');
-  if(btn){ btn.textContent='Starting...'; btn.disabled=true; }
+  btn.textContent='Picking...'; btn.disabled=true;
 
-  const seed=Math.floor(Math.random()*99999)+1;
-  buildQueue(seed);
+  const picks=pickTitles(await loadHistory());
+  if(!picks.length){ syncFilters(); toast('You have swiped everything that fits. Try other filters.',3500); return; }
+  buildQueue(picks);
 
-  // AWAIT the Firebase write so guest SSE receives filtersLocked+seed
+  // AWAIT the Firebase write so guest SSE receives filtersLocked+picks
   // before host navigates away
   if(CFG.fbUrl&&S.code){
     await fbPatch(`/sessions/${S.code}`,{
       filters:      sessionFilters(),
       filtersLocked:true,
-      seed,
+      picks,
       contentType:  S.contentType
     });
     // Wait for Firebase to confirm write, then give SSE time to propagate
@@ -2503,8 +2586,18 @@ async function lockFiltersAndStart(){
     await new Promise(r=>setTimeout(r,800));
   }
 
-  if(btn) btn.disabled=false;
+  btn.disabled=false;
   go('s-swipe');
+}
+
+// Another round on top of this one, for everyone in the session
+async function morePicks(btn){
+  btn.textContent='Picking...'; btn.disabled=true;
+  const more=pickTitles(await loadHistory(),S.picks);
+  if(!more.length){ renderSwipe(); toast('Nothing else fits. Try other filters.',3500); return; }
+  buildQueue([...S.picks,...more]);
+  if(S.code) fbPatch(`/sessions/${S.code}`,{picks:S.picks});
+  renderSwipe();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -2666,22 +2759,24 @@ function renderStreamingHTML(region,section){
 // ═══════════════════════════════════════════════════════════════════════════
 // 11. SWIPE
 // ═══════════════════════════════════════════════════════════════════════════
-// A sitting starts over in another session, or after a break of six hours
-const TONIGHT_GOAL = 50;
-const TONIGHT_GAP  = 6 * 60 * 60 * 1000;
-function tonightCount(){
-  S.tonight=S.tonight||storeGet('tonight');
-  return S.tonight?.id===(S.code||S.soloKey)&&Date.now()-S.tonight.at<TONIGHT_GAP ? S.tonight.count : 0;
-}
-function countTonight(step){
-  S.tonight={id:S.code||S.soloKey, count:Math.max(0,tonightCount()+step), at:Date.now()};
-  storeSet('tonight',S.tonight);
-}
-// A short deck has a smaller goal, so it can always be reached
-function showProgress(remaining){
-  const count=tonightCount(), goal=Math.min(TONIGHT_GOAL,count+remaining);
-  document.getElementById('sw-progress').textContent=count>goal?`${count} swiped tonight`:`${count} of ${goal} tonight`;
-  document.getElementById('sw-bar').style.width=`${goal?Math.min(100,count/goal*100):100}%`;
+// The end of the picks: choose from the matches, or get another round
+function endCard(){
+  const n=S.soloMode?Object.values(S.mySwipes).filter(dir=>dir==='right').length:S.matches.length, me=AUTH?.uid||'host';
+  const behind=S.soloMode?[]:Object.entries(S.members).filter(([uid])=>uid!==me&&(S.progress[uid]||0)<S.queue.length);
+  const found=S.soloMode?`You liked ${n}.`:n?`${n} match${n>1?'es':''} to choose from.`:'No matches yet.';
+  const waiting=behind.map(([uid,u])=>`${esc(u.name)} has ${S.queue.length-(S.progress[uid]||0)} to go.`).join(' ');
+  const host=Object.values(S.members).find(u=>u.role==='host')?.name||'The host';
+  const see=S.soloMode
+    ?'<button class="btn btn-primary btn-full" onclick="viewSoloLiked()">See what you liked</button>'
+    :'<button class="btn btn-primary btn-full" onclick="go(\'s-matches\')">See your matches</button>';
+  return `<div class="card done-card">
+    <img src="MovieMatch-Logo-Only.png" alt="" style="width:96px;height:auto">
+    <h2>That's all ${S.queue.length}!</h2>
+    <p>${found} ${waiting}</p>
+    ${n?see:''}
+    ${isGuest()?`<p>${esc(host)} can add ${PICKS} more.</p>`
+      :`<button class="btn ${n||behind.length?'btn-secondary':'btn-primary'} btn-full" onclick="morePicks(this)">${PICKS} more titles</button>`}
+  </div>`;
 }
 
 function renderSwipe(){
@@ -2689,10 +2784,11 @@ function renderSwipe(){
   const stack=document.getElementById('card-stack');
   stack.innerHTML='';
   const remaining=S.queue.length-S.myIdx;
-  showProgress(remaining);
+  document.getElementById('sw-progress').textContent=`${S.myIdx} of ${S.queue.length} tonight`;
+  document.getElementById('sw-bar').style.width=`${S.myIdx/S.queue.length*100}%`;
   updateMatchCount();
   if(remaining<=0){
-    stack.innerHTML=`<div class="card done-card"><img src="MovieMatch-Logo-Only.png" alt="MovieMatch" style="width:120px;height:auto;display:block;margin:0 auto 12px"><h2>All done!</h2><p class="text-muted">You\'ve seen everything.</p>${S.soloMode?`<button class="btn btn-primary mt-16" onclick="viewSoloLiked()">View Liked Movies</button>`:`<button class="btn btn-primary mt-16" onclick="go(\'s-matches\')">View Matches</button>`}</div>`;
+    stack.innerHTML=endCard();
     return;
   }
   const content=getActiveContent();
@@ -2815,7 +2911,7 @@ function doSwipe(dir){
   if(S.flipped){ const tc=document.getElementById('card-stack')?.querySelector('.card:not(.card-behind)'); if(tc) tc.classList.remove('flipped'); S.flipped=false; }
   const key=titleKey(movie);
   S.undoStack.push({idx:S.myIdx,title:key,dir,swipesCopy:{...S.mySwipes}});
-  S.mySwipes[key]=dir; S.myIdx++; countTonight(1);
+  S.mySwipes[key]=dir; S.myIdx++;
   // Immediate match check — my like plus everyone else's
   if(dir==='right'&&S.code&&!S.seenMatches.has(key)){
     const uids=Object.keys(S.allSwipes||{}).filter(u=>u!==(AUTH?.uid||'host'));
@@ -2825,7 +2921,6 @@ function doSwipe(dir){
   const uid=AUTH?.uid||'anon';
   if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[key]:dir}); fbPatch(`/sessions/${S.code}/progress`,{[uid]:S.myIdx}); }
   updateMatchCount();
-  if(tonightCount()===TONIGHT_GOAL) toast(S.matches.length?`${TONIGHT_GOAL} done! Time to pick from your matches`:`${TONIGHT_GOAL} done! Keep going or call it a night`,3500);
   if(S.code) autoSavePairing();      // coupled/family session
   else if(S.soloMode) autoSaveSolo(); // solo session
   setTimeout(renderSwipe,10);
@@ -2833,7 +2928,7 @@ function doSwipe(dir){
 
 function undoSwipe(){
   if(!S.undoStack.length){ toast('Nothing to undo'); return; }
-  const prev=S.undoStack.pop(); S.myIdx=prev.idx; S.mySwipes=prev.swipesCopy; countTonight(-1);
+  const prev=S.undoStack.pop(); S.myIdx=prev.idx; S.mySwipes=prev.swipesCopy;
   renderSwipe(); toast('Undone');
 }
 
@@ -3588,7 +3683,7 @@ function closePerson(){ go(S.screen==='s-person'&&document.getElementById('match
 function swipeWithPerson(){
   if(isGuest()){ toast('Only the host can change filters'); return; }
   if(!_personTitles.length) return;
-  S.filters.person=_personName;
+  Object.assign(S.filters,{person:_personName,minRating:0}); // the button promised all of them
   hideMatch(); go('s-filters'); toast(`Filtered to ${_personName}'s titles`);
 }
 

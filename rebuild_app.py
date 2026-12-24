@@ -6,9 +6,9 @@ Reads movie database JSON and writes movies.json for the app.
 
 Array format:
   [title, year, genre, rating, director, cast, plot, poster,
-   runtime, trailer, streaming, ratings]
+   runtime, trailer, streaming, ratings, votes]
    0      1     2      3        4         5     6     7
-   8       9       10          11
+   8       9       10          11       12
    streaming = {AU:[8,337], US:[8,15]...}
    ratings   = {AU:'MA15+', US:'R', GB:'15'}
 
@@ -74,6 +74,7 @@ for m in movies:
             m.get('trailer','').strip(),    # index 9
             m.get('streaming', {}),         # index 10
             m.get('ratings', {}),           # index 11 — {AU:'MA15+', US:'R', GB:'15'}
+            m.get('votes', 0),              # index 12
         ])
     except Exception:
         pass

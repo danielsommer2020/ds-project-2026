@@ -3,7 +3,7 @@
 MovieMatch — Fast Incremental Streaming + Ratings Fetcher (Movies)
 ------------------------------------------------------------------
 Fetches streaming availability AND age ratings (AU/US/GB) per movie.
-Also refreshes posters, trailers and summaries, and files westerns under Western.
+Also refreshes posters, trailers, summaries and vote counts, and files westerns under Western.
 Uses async/parallel requests — 10x faster than sequential.
 
 First run:  ~5-8 minutes
@@ -68,6 +68,7 @@ async def process_movie(session, movie, semaphore):
         movie['poster'], movie['trailer'] = refresh_images(
             details, movie.get('poster', ''), movie.get('trailer', ''))
         movie['plot'] = refresh_plot(details, movie.get('plot', ''))
+        movie['votes'] = details.get('vote_count', 0)
 
         # Streaming
         res = details['watch/providers'].get('results', {})

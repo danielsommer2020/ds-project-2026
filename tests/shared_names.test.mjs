@@ -37,7 +37,7 @@ test('liking the same one of them is a match and shows that film', () => {
 
 test('a swipe saved before the split still belongs to the first film, and the other one comes up', () => {
   const app = loadApp({ movies });
-  app.run("S.mySwipes = { 'True Grit': 'right' }; buildQueue(1)");
+  app.run("S.mySwipes = { 'True Grit': 'right' }; buildQueue(MOVIES.map(titleKey))");
   assert.equal(app.run("findTitle('True Grit')[1]"), 2010);
   assert.equal(app.run('S.queue[0]'), 0);
   assert.equal(app.run('S.myIdx'), 1);

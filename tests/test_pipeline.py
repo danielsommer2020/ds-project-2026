@@ -156,6 +156,7 @@ def test_streaming_refresh_updates_the_film_and_files_westerns(monkeypatch):
     assert film['plot'] == 'A girl hires a marshal.'
     assert film['poster'].endswith('/p.jpg')
     assert (film['streaming'], film['ratings']) == ({'AU': [8]}, {'AU': 'PG'})
+    assert film['votes'] == 900
 
 
 def test_refresh_images_drops_a_poster_and_trailer_from_another_film():
@@ -196,6 +197,7 @@ def test_a_failed_request_keeps_the_streaming_data_already_saved(monkeypatch):
 def test_tv_refresh_fills_in_the_creator_and_keeps_the_known_id(monkeypatch):
     details = {
         'overview': 'A chemistry teacher.',
+        'vote_count': 17000,
         'created_by': [{'name': 'Vince Gilligan'}, {'name': 'Someone Else'}],
         'genres': [{'id': 18}],
         'watch/providers': {'results': {'AU': {'flatrate': [{'provider_id': 21}]}}},
@@ -210,6 +212,7 @@ def test_tv_refresh_fills_in_the_creator_and_keeps_the_known_id(monkeypatch):
         {'AU': [21]},
         {'AU': 'MA15+'},
     )
+    assert series[15:] == [17000]
     assert [path for path, _ in asked] == ['/tv/1396']
 
 
@@ -289,6 +292,7 @@ def test_a_new_show_has_every_field_the_app_reads():
         'name': 'The Jeffersons',
         'first_air_date': '1975-01-18',
         'vote_average': 7.328,
+        'vote_count': 310,
         'poster_path': '/j.jpg',
         'genres': [{'id': 35}],
         'created_by': [{'name': 'Don Nicholl'}],
@@ -298,11 +302,11 @@ def test_a_new_show_has_every_field_the_app_reads():
     }
     assert fetch_new_titles.show_entry(details) == [
         'The Jeffersons', 1975, 'Comedy', 7.3, 'Don Nicholl', 'Sherman Hemsley', '',
-        'https://image.tmdb.org/t/p/w500/j.jpg', 0, '', {}, 11, 'Ended', {}, 1964,
+        'https://image.tmdb.org/t/p/w500/j.jpg', 0, '', {}, 11, 'Ended', {}, 1964, 310,
     ]  # fmt: skip
 
 
-def test_rebuild_app_writes_the_twelve_field_movie_format(tmp_path):
+def test_rebuild_app_writes_the_thirteen_field_movie_format(tmp_path):
     source = movie(
         'Heat ',
         1995,
@@ -316,6 +320,7 @@ def test_rebuild_app_writes_the_twelve_field_movie_format(tmp_path):
         trailer='abc',
         streaming={'AU': [8]},
         ratings={'AU': 'MA15+'},
+        votes=7400,
     )
     (tmp_path / 'db.json').write_text(json.dumps([source]), encoding='utf-8')
     (tmp_path / 'index.html').write_text('/*LOADED_ASYNC*/', encoding='utf-8')
@@ -334,16 +339,17 @@ def test_rebuild_app_writes_the_twelve_field_movie_format(tmp_path):
             'abc',
             {'AU': [8]},
             {'AU': 'MA15+'},
+            7400,
         ]
     ]
 
 
-def test_rebuild_tv_pads_short_rows_to_fifteen_fields(tmp_path):
+def test_rebuild_tv_pads_short_rows_to_sixteen_fields(tmp_path):
     complete = show('Lost', 2004, tmdb_id=4607)
     tv_file = tmp_path / 'tvshows.json'
     tv_file.write_text(json.dumps([complete, complete[:12]]), encoding='utf-8')
     run_script('rebuild_tv.py', tmp_path)
     assert json.loads(tv_file.read_text(encoding='utf-8')) == [
-        complete,
-        [*complete[:12], None, {}, None],
+        [*complete, 0],
+        [*complete[:12], None, {}, None, 0],
     ]

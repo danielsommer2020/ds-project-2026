@@ -3,7 +3,7 @@
 MovieMatch — Streaming, Ratings + Creators Fetcher (TV Shows)
 --------------------------------------------------------------------
 Fetches streaming availability, age ratings (AU/US/GB) and creators for every TV show.
-Also refreshes posters, trailers and summaries, and files westerns under Western.
+Also refreshes posters, trailers, summaries and vote counts, and files westerns under Western.
 
 Usage:
     python3 fetch_tv_streaming.py
@@ -42,7 +42,7 @@ async def fetch(session, url, params, retries=4):
 
 async def process_show(session, show, semaphore):
     async with semaphore:
-        # Index layout: 4 creator, 6 plot, 7 poster, 9 trailer, 10 streaming, 13 age ratings, 14 TMDB id
+        # Index layout: 4 creator, 6 plot, 7 poster, 9 trailer, 10 streaming, 13 age ratings, 14 TMDB id, 15 votes
         details = await fetch(session, f'{BASE}/tv/{show[14]}',
                               {'append_to_response': 'watch/providers,content_ratings,videos'})
         if not details: return False  # keep last week's data and try again next week
@@ -72,6 +72,7 @@ async def process_show(session, show, semaphore):
 
         show[10] = streaming
         show[13] = ratings
+        show[15:] = [details.get('vote_count', 0)]
         return True
 
 async def main():

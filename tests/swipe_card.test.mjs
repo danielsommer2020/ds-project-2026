@@ -3,7 +3,6 @@ import test from 'node:test';
 
 import { loadApp } from './load_app.mjs';
 
-const HOUR = 60 * 60 * 1000;
 const film = (n, streaming = {}) => [`Film ${n}`, 2000, 'Drama', 8, '', '', '', '', 100, '', streaming, {}];
 
 function openDeck(size) {
@@ -14,34 +13,14 @@ function openDeck(size) {
 const label = (app) => app.run("document.getElementById('sw-progress').textContent");
 const swipe = (app, times) => app.run(`for (let n = 0; n < ${times}; n++) doSwipe('left'); renderSwipe()`);
 
-test('progress counts to fifty, then keeps counting without a goal', () => {
-  const app = openDeck(80);
+test('progress counts through tonight\'s picks, and undo steps back', () => {
+  const app = openDeck(50);
   assert.equal(label(app), '0 of 50 tonight');
   swipe(app, 8);
   assert.equal(label(app), '8 of 50 tonight');
   assert.equal(app.run("document.getElementById('sw-bar').style.width"), '16%');
   app.run('undoSwipe()');
   assert.equal(label(app), '7 of 50 tonight');
-  swipe(app, 46);
-  assert.equal(label(app), '53 swiped tonight');
-});
-
-test('a short deck has a goal that can be reached', () => {
-  const app = openDeck(13);
-  swipe(app, 13);
-  assert.equal(label(app), '13 of 13 tonight');
-});
-
-test('the count starts over in another session and after a long break', () => {
-  const app = openDeck(80);
-  swipe(app, 5);
-  app.run(`S.tonight.at -= ${5 * HOUR}; renderSwipe()`);
-  assert.equal(label(app), '5 of 50 tonight');
-  app.run(`S.tonight.at -= ${2 * HOUR}; renderSwipe()`);
-  assert.equal(label(app), '0 of 50 tonight');
-  swipe(app, 5);
-  app.run("S.soloKey = 'solo_2'; renderSwipe()");
-  assert.equal(label(app), '0 of 50 tonight');
 });
 
 test('the card lists each service once, with mine first', () => {

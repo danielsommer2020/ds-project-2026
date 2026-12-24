@@ -206,6 +206,7 @@ def shared_fields(details, genre_map):
         'year':   int(released(details)[:4]),
         'genre':  map_genre([g['id'] for g in details.get('genres', [])], genre_map),
         'rating': round(float(details.get('vote_average', 0)), 1),
+        'votes':  details.get('vote_count', 0),
         'cast':   ', '.join(c['name'] for c in people.get('cast', [])[:5]),
         'plot':   refresh_plot(details, ''),
         'poster': poster,
@@ -228,7 +229,7 @@ def show_entry(details):
     return [
         m['title'], m['year'], m['genre'], m['rating'], creator, m['cast'], m['plot'],
         m['poster'], runtimes[0], m['trailer'], {}, details.get('number_of_seasons') or 0,
-        details.get('status') or '', {}, details['id'],
+        details.get('status') or '', {}, details['id'], m['votes'],
     ]
 
 async def load_entries(session, media, ids, make_entry):

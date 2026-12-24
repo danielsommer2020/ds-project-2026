@@ -31,7 +31,7 @@ function liveSession(overrides) {
     created: 1,
     filters: noFilters,
     filtersLocked: true,
-    seed: 77,
+    picks: titles,
     users: { me: { name: 'Me', role: 'member' }, dan: { name: 'Dan', role: 'host' } },
     ...overrides,
   };
@@ -91,7 +91,7 @@ test('the guest uses the region the host picked', async () => {
 
 function hostMidSession() {
   const app = openApp();
-  app.run("S.code = '1234'; S.role = 'host'; S.mode = 'couples'; buildQueue(77); S.screen = 's-swipe'");
+  app.run("S.code = '1234'; S.role = 'host'; S.mode = 'couples'; buildQueue(MOVIES.map(titleKey)); S.screen = 's-swipe'");
   app.run("doSwipe('left'); doSwipe('left'); syncFilters(); writes.length = 0");
   return app;
 }
@@ -104,13 +104,14 @@ test('Start Swiping with the same filters returns to the same card', async () =>
   assert.deepEqual(app.json('writes'), []);
 });
 
-test('changed filters deal a new deck without titles already swiped', () => {
+test('changed filters deal a new deck without titles already swiped', async () => {
   const app = hostMidSession();
   const swiped = app.json('Object.keys(S.mySwipes)');
-  app.run("S.filters.genres = ['Drama']; lockFiltersAndStart()");
+  app.run("setTimeout = (run) => run(); S.filters.genres = ['Drama']");
+  await app.run('lockFiltersAndStart()');
   const [{ data }] = app.json('writes');
   assert.deepEqual(data.filters.genres, ['Drama']);
-  assert.notEqual(data.seed, 77);
+  assert.deepEqual(data.picks.filter((title) => swiped.includes(title)), []);
   const left = app.json('S.queue.slice(S.myIdx).map((i) => MOVIES[i][0])');
   assert.deepEqual(left.toSorted(), ['Alien', 'Cars', 'Jaws'].filter((t) => !swiped.includes(t)));
 });
@@ -127,10 +128,8 @@ test('the guest gets the same new deck when the host changes filters', async () 
   const session = liveSession();
   const app = openApp(session);
   await app.run("joinSession('1234')");
-  const next = { ...session, seed: 88, filters: { ...noFilters, genres: ['Drama'] } };
+  const next = { ...session, picks: ['Jaws', 'Alien', 'Cars'], filters: { ...noFilters, genres: ['Drama'] } };
   app.run(`handleSync(${JSON.stringify(next)})`);
-  const host = openApp();
-  host.run("S.filters.genres = ['Drama']; buildQueue(88)");
-  assert.deepEqual(app.json('S.queue'), host.json('S.queue'));
+  assert.deepEqual(app.json('S.queue.map((i) => MOVIES[i][0])'), ['Jaws', 'Alien', 'Cars']);
   assert.deepEqual(app.json('messages'), ['The host changed the filters']);
 });
