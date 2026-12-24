@@ -524,11 +524,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 .empty-state p{font-size:16px}
 
 /* ── TOAST ── */
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);
   background:var(--surface2);border:1px solid var(--border);color:var(--text);
   padding:10px 20px;border-radius:100px;font-size:14px;font-weight:600;
   z-index:300;opacity:0;pointer-events:none;transition:opacity .2s;
-  white-space:nowrap}
+  white-space:nowrap;max-width:calc(100vw - 40px);overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1}
 
 /* ── MISC ── */
@@ -2062,8 +2062,8 @@ function handleSync(data){
   const myUid=AUTH?.uid||(S.role==='host'?'host':'guest');
 
   // Member updates
+  if(data.users) S.members=data.users;
   if(data.users&&S.screen==='s-waiting'){
-    S.members=data.users;
     updateMembersList(data.users);
     const count=Object.keys(data.users).length;
     const max=data.maxMembers||2;
@@ -2105,21 +2105,22 @@ function handleSync(data){
     go('s-swipe');
   }
 
-  // Match detection
+  // Match detection — whoever completes a match celebrates in doSwipe, everyone else gets a message
   if(data.swipes){
     S.allSwipes=data.swipes;
     const members=Object.keys(data.users||{});
     const total=members.length;
     const counts={};
     members.forEach(uid=>{ Object.entries(data.swipes[uid]||{}).forEach(([t,dir])=>{ if(dir==='right') counts[t]=(counts[t]||0)+1; }); });
+    const newMatches=[];
     Object.entries(counts).forEach(([title,n])=>{
       const threshold=data.mode==='family'?n>total/2:n>=2;
-      if(threshold&&!S.seenMatches.has(title)&&S.mySwipes[title]==='right'){
-        S.seenMatches.add(title); if(!S.matches.includes(title)) S.matches.push(title);
-        showMatchPopup(title); saveMatches(); savePairingData();
-        if(S.code) fbPatch(`/sessions/${S.code}`,{matches:S.matches});
-      }
+      if(threshold&&!S.seenMatches.has(title)&&S.mySwipes[title]==='right') newMatches.push(title);
     });
+    if(newMatches.length){
+      recordMatches(newMatches);
+      toast(newMatches.length===1?`🎉 New match: ${newMatches[0]}`:`🎉 ${newMatches.length} new matches`,3000);
+    }
     updateMatchCount();
     if(S.screen==='s-swipe'){
       const others=Object.keys(data.users||{}).filter(u=>u!==myUid);
@@ -2800,14 +2801,12 @@ function doSwipe(dir){
   if(S.flipped){ const tc=document.getElementById('card-stack')?.querySelector('.card:not(.card-behind)'); if(tc) tc.classList.remove('flipped'); S.flipped=false; }
   S.undoStack.push({idx:S.myIdx,title:movie[0],dir,swipesCopy:{...S.mySwipes}});
   S.mySwipes[movie[0]]=dir; S.myIdx++;
-  // Couples mode immediate match check (only when partner exists)
-  if(dir==='right'&&S.mode!=='family'&&S.code){
+  // Immediate match check — my like plus everyone else's
+  if(dir==='right'&&S.code&&!S.seenMatches.has(movie[0])){
     const uids=Object.keys(S.allSwipes||{}).filter(u=>u!==(AUTH?.uid||'host'));
-    if(uids.some(uid=>S.allSwipes[uid]?.[movie[0]]==='right')&&!S.seenMatches.has(movie[0])){
-      S.seenMatches.add(movie[0]); if(!S.matches.includes(movie[0])) S.matches.push(movie[0]);
-      showMatchPopup(movie[0]); saveMatches(); savePairingData();
-      if(S.code) fbPatch(`/sessions/${S.code}`,{matches:S.matches});
-    }
+    const likes=1+uids.filter(uid=>S.allSwipes[uid]?.[movie[0]]==='right').length;
+    const threshold=S.mode==='family'?likes>Object.keys(S.members).length/2:likes>=2;
+    if(threshold){ recordMatches([movie[0]]); showMatchPopup(movie[0]); }
   }
   const uid=AUTH?.uid||'anon';
   if(S.code){ fbPatch(`/sessions/${S.code}/swipes/${uid}`,{[movie[0]]:dir}); fbPatch(`/sessions/${S.code}/progress`,{[uid]:S.myIdx}); }
@@ -2826,6 +2825,11 @@ function undoSwipe(){
 // ═══════════════════════════════════════════════════════════════════════════
 // 12. MATCHING & SAVES
 // ═══════════════════════════════════════════════════════════════════════════
+function recordMatches(titles){
+  titles.forEach(title=>{ S.seenMatches.add(title); if(!S.matches.includes(title)) S.matches.push(title); });
+  saveMatches(); savePairingData();
+  fbPatch(`/sessions/${S.code}`,{matches:S.matches});
+}
 async function saveMatches(){ await storeSet('all_matches',S.matches); }
 function updateMatchCount(){ document.getElementById('match-count').textContent=S.matches.length; }
 

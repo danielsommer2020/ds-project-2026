@@ -1,0 +1,106 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { loadApp } from './load_app.mjs';
+
+const movie = (title) => [title, 1995, 'Drama', 8, '', '', '', '', 100, '', {}, {}];
+
+// My phone in a live session. "me" is the uid that loadApp signs in with.
+function joinSession(mode, others) {
+  const app = loadApp({ movies: ['Heat', 'Alien', 'Up'].map(movie) });
+  const users = Object.fromEntries(['me', ...others].map((uid) => [uid, { name: uid }]));
+  app.run(`
+    var popups = [], messages = [], saved = [];
+    showMatchPopup = (title) => popups.push(title);
+    toast = (message) => messages.push(message);
+    fbPatch = async (path, data) => { if (data.matches) saved.push([...data.matches].join()); };
+    S.mode = '${mode}'; S.code = '1234'; S.queue = [0, 1, 2]; S.screen = 's-swipe';
+  `);
+  const sync = (likes) => {
+    const swipes = { me: app.run('({ ...S.mySwipes })') };
+    for (const [uid, titles] of Object.entries(likes)) {
+      swipes[uid] = Object.fromEntries(titles.map((title) => [title, 'right']));
+    }
+    app.run(`handleSync(${JSON.stringify({ mode, users, swipes })})`);
+  };
+  const seen = () => JSON.parse(app.run('JSON.stringify({ popups, messages, matches: S.matches })'));
+  return { swipe: (direction) => app.run(`doSwipe('${direction}')`), sync, seen, app };
+}
+
+test('couples: the person who completes the match gets the celebration once', () => {
+  const phone = joinSession('couples', ['kate']);
+  phone.sync({ kate: ['Heat'] });
+  phone.swipe('right');
+  phone.sync({ kate: ['Heat'] });
+  assert.deepEqual(phone.seen(), { popups: ['Heat'], messages: [], matches: ['Heat'] });
+});
+
+test('couples: the other person gets a short message and the match still saves', () => {
+  const phone = joinSession('couples', ['kate']);
+  phone.swipe('right');
+  phone.sync({ kate: ['Heat'] });
+  phone.sync({ kate: ['Heat'] });
+  assert.deepEqual(phone.seen(), {
+    popups: [],
+    messages: ['🎉 New match: Heat'],
+    matches: ['Heat'],
+  });
+  assert.ok(phone.app.run('saved').includes('Heat'));
+});
+
+test('several matches arriving together share one message', () => {
+  const phone = joinSession('couples', ['kate']);
+  phone.swipe('right');
+  phone.swipe('right');
+  phone.sync({ kate: ['Heat', 'Alien'] });
+  assert.deepEqual(phone.seen(), {
+    popups: [],
+    messages: ['🎉 2 new matches'],
+    matches: ['Heat', 'Alien'],
+  });
+});
+
+test('family: the person who completes the majority gets the celebration once', () => {
+  const phone = joinSession('family', ['kate', 'leo']);
+  phone.sync({ kate: ['Heat'] });
+  phone.swipe('right');
+  phone.sync({ kate: ['Heat'] });
+  assert.deepEqual(phone.seen(), { popups: ['Heat'], messages: [], matches: ['Heat'] });
+});
+
+test('family: everyone else gets the short message', () => {
+  const phone = joinSession('family', ['kate', 'leo']);
+  phone.sync({});
+  phone.swipe('right');
+  assert.deepEqual(phone.seen().matches, []);
+  phone.sync({ kate: ['Heat'] });
+  assert.deepEqual(phone.seen(), {
+    popups: [],
+    messages: ['🎉 New match: Heat'],
+    matches: ['Heat'],
+  });
+});
+
+test('family: half the group is not a match', () => {
+  const phone = joinSession('family', ['kate', 'leo', 'mia']);
+  phone.sync({ kate: ['Heat'] });
+  phone.swipe('right');
+  phone.sync({ kate: ['Heat'] });
+  assert.deepEqual(phone.seen(), { popups: [], messages: [], matches: [] });
+});
+
+test('passing on a title never makes a match', () => {
+  const phone = joinSession('couples', ['kate']);
+  phone.sync({ kate: ['Heat'] });
+  phone.swipe('left');
+  phone.sync({ kate: ['Heat'] });
+  assert.deepEqual(phone.seen(), { popups: [], messages: [], matches: [] });
+});
+
+test('solo mode never checks for matches', () => {
+  const phone = joinSession('couples', ['kate']);
+  phone.sync({ kate: ['Heat'] });
+  phone.app.run("S.code = ''; S.soloMode = true");
+  phone.swipe('right');
+  assert.deepEqual(phone.seen(), { popups: [], messages: [], matches: [] });
+});
