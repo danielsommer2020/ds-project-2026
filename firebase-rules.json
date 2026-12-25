@@ -3,8 +3,8 @@
     "sessions": {
       "$code": {
         ".read": "auth != null && data.child('users').child(auth.uid).exists()",
-        ".write": "auth != null && $code.matches(/^[0-9]{4}$/) && (!data.exists() || data.child('created').val() < now - 15984000000) && newData.child('users').child(auth.uid).child('role').val() === 'host'",
-        ".validate": "newData.hasChildren(['mode', 'contentType', 'maxMembers', 'users', 'created'])",
+        ".write": "auth != null && $code.matches(/^[0-9]{6}$/) && (!data.exists() || data.child('created').val() < now - 15984000000) && newData.child('users').child(auth.uid).child('role').val() === 'host'",
+        ".validate": "newData.hasChildren(['mode', 'contentType', 'maxMembers', 'created'])",
         "mode": {
           ".validate": "newData.val() === 'couples' || newData.val() === 'family'"
         },
@@ -16,12 +16,12 @@
         },
         "open": {
           ".read": "auth != null",
-          ".write": "auth != null && newData.val() === false && newData.parent().child('users').child(auth.uid).exists()",
+          ".write": "auth != null && newData.val() === false && (data.parent().child('users').child(auth.uid).exists() || newData.parent().child('users').child(auth.uid).exists())",
           ".validate": "newData.val() === false || newData.val() === newData.parent().child('mode').val()"
         },
         "users": {
           "$uid": {
-            ".write": "auth != null && auth.uid === $uid && newData.exists() && (data.exists() || (data.parent().parent().child('created').val() > now - 604800000 && (data.parent().parent().child('open').val() === 'family' || (data.parent().parent().child('open').val() === 'couples' && newData.parent().parent().child('open').val() === false))))",
+            ".write": "auth != null && auth.uid === $uid && (!newData.exists() || data.exists() || (data.parent().parent().child('created').val() > now - 604800000 && (data.parent().parent().child('open').val() === 'family' || (data.parent().parent().child('open').val() === 'couples' && newData.parent().parent().child('open').val() === false))))",
             ".validate": "$uid === auth.uid && newData.hasChildren(['name', 'role'])",
             "name": {
               ".validate": "newData.isString() && newData.val().length <= 60 && newData.val().length > 0"
@@ -156,8 +156,8 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         "$mate": {
-          ".write": "auth != null && auth.uid === $uid",
-          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/) && root.child('sessions').child(newData.val()).child('users').child(auth.uid).exists() && root.child('sessions').child(newData.val()).child('users').child($mate).exists()"
+          ".write": "auth != null && (auth.uid === $uid || (auth.uid === $mate && !newData.exists()))",
+          ".validate": "newData.isString() && (newData.val().matches(/^[0-9]{6}$/) || newData.val().matches(/^[0-9]{4}$/)) && root.child('sessions').child(newData.val()).child('users').child(auth.uid).exists() && root.child('sessions').child(newData.val()).child('users').child($mate).exists()"
         }
       }
     },
@@ -165,7 +165,7 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         "$code": {
-          ".write": "auth != null && (auth.uid === $uid ? !newData.exists() : (newData.child('by').val() === auth.uid && root.child('mates').child($uid).child(auth.uid).exists() && (!data.exists() || data.child('by').val() === auth.uid || data.child('at').val() < now - 86400000) && root.child('sessions').child($code).child('users').child(auth.uid).exists()))",
+          ".write": "auth != null && (auth.uid === $uid ? !newData.exists() : ((!newData.exists() && data.child('by').val() === auth.uid) || newData.child('by').val() === auth.uid && root.child('mates').child($uid).child(auth.uid).exists() && (!data.exists() || data.child('by').val() === auth.uid || data.child('at').val() < now - 86400000) && root.child('sessions').child($code).child('users').child(auth.uid).exists()))",
           ".validate": "newData.hasChildren(['by', 'from', 'contentType', 'at'])",
           "by": {
             ".validate": "newData.val() === auth.uid"

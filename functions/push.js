@@ -154,7 +154,7 @@ export async function onRequestPost({ request, env }) {
   const token = request.headers.get('authorization')?.match(/^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/)?.[1];
   if (!token) return reply(401, { error: 'Sign in first' });
   const { event, code, to } = (await request.json().catch(() => null)) ?? {};
-  if (!/^\d{4}$/.test(code) || !['invite', 'list', 'done', 'tonight'].includes(event) || !/^[\w-]{0,128}$/.test(to ?? ''))
+  if (!/^(\d{6}|\d{4})$/.test(code) || !['invite', 'list', 'done', 'tonight'].includes(event) || !/^[\w-]{0,128}$/.test(to ?? ''))
     return reply(400, { error: 'Bad request' });
 
   try {

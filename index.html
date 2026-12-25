@@ -27,7 +27,8 @@ import { initializeApp }
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword,
          createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider,
          signOut, updateProfile, sendPasswordResetEmail,
-         updatePassword, reauthenticateWithCredential, EmailAuthProvider }
+         updatePassword, reauthenticateWithCredential, reauthenticateWithPopup,
+         EmailAuthProvider, deleteUser }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getDatabase, ref, get, set, update, onValue, off }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
@@ -61,7 +62,9 @@ window._fbAuth = {
   updatePassword: (newPass)   => updatePassword(auth.currentUser, newPass),
   reauth: (email, pass) => reauthenticateWithCredential(
     auth.currentUser, EmailAuthProvider.credential(email, pass)
-  )
+  ),
+  reauthGoogle: () => reauthenticateWithPopup(auth.currentUser, gProvider),
+  deleteUser:   () => deleteUser(auth.currentUser)
 };
 
 // ── Database API — auth handled automatically, no tokens needed ───────────
@@ -729,7 +732,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 
     <!-- Danger zone -->
     <div style="text-align:center;margin-top:8px">
-      <button class="btn btn-outline btn-sm" onclick="signOutUser()" style="color:var(--muted)">Sign Out</button>
+      <button class="btn btn-outline btn-sm" onclick="signOutUser()" style="color:var(--muted)">Sign Out</button><br>
+      <button class="f-link" style="margin-top:16px;color:#ff6b6b" onclick="confirmDeleteAccount()">Delete my account</button>
     </div>
 
   </div>
@@ -800,7 +804,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <div class="stack" id="home-people"></div>
     <button class="btn btn-secondary btn-sm btn-full" id="join-open-btn" onclick="showJoinCode()">Join with a code</button>
     <div class="join-row hidden" id="join-row">
-      <input id="join-code" type="text" inputmode="numeric" aria-label="4-digit code" placeholder="ENTER CODE" maxlength="4">
+      <input id="join-code" type="text" inputmode="numeric" aria-label="6-digit code" placeholder="ENTER CODE" maxlength="6">
       <button class="btn btn-primary btn-full" onclick="joinSession()">Join</button>
     </div>
     <div>
@@ -1093,6 +1097,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   <div class="delete-sheet" onclick="event.stopPropagation()">
     <div class="delete-sheet-title" id="delete-sheet-title">Delete Session?</div>
     <div class="delete-sheet-sub"  id="delete-sheet-sub">This removes the session from your history only. Your partner's history is not affected.</div>
+    <div class="field hidden" id="delete-sheet-password-field">
+      <label for="delete-sheet-password">Your password</label>
+      <input id="delete-sheet-password" type="password" autocomplete="current-password">
+    </div>
     <button class="delete-sheet-btn danger" id="delete-sheet-confirm">🗑 Delete</button>
     <button class="delete-sheet-btn cancel" onclick="hideDeleteSheet()">Cancel</button>
   </div>
@@ -1712,7 +1720,7 @@ async function authEmail(){
       _signingUp=true;
       const cred=await window._fbAuth.createUser(email,pass);
       await window._fbAuth.updateProfile(cred.user,{displayName:name});
-      await fbSet(`/users/${cred.user.uid}`,{name,email,created:Date.now()});
+      await fbPatch(`/users/${cred.user.uid}`,{name,email,created:Date.now()});
     } else {
       await window._fbAuth.signInWithEmailAndPassword(email,pass);
     }
@@ -1734,8 +1742,8 @@ async function authGoogle(){
   try{
     const cred=await window._fbAuth.signInGoogle();
     const user=cred.user;
-    const existing=await fbGet(`/users/${user.uid}`);
-    if(!existing) await fbSet(`/users/${user.uid}`,{name:user.displayName||'User',email:user.email,created:Date.now()});
+    const existing=await fbGet(`/users/${user.uid}/created`);
+    if(!existing) await fbPatch(`/users/${user.uid}`,{name:user.displayName||'User',email:user.email,created:Date.now()});
   }catch(e){
     if(e.code==='auth/popup-closed-by-user') return;
     if(S.screen==='s-invite') go('s-auth');
@@ -1782,7 +1790,7 @@ function openProfileScreen(){
       }
     });
   }
-  const isGoogle=AUTH.providerData?.some(p=>p.providerId==='google.com');
+  const isGoogle=usesGoogle();
   const pw=document.getElementById('profile-password-section');
   const pn=document.getElementById('profile-provider-note');
   if(pw) pw.style.display=isGoogle?'none':'';
@@ -1860,6 +1868,63 @@ async function changePassword(){
     showPwError(msgs[e.code]||e.message);
   }
 }
+function usesGoogle(){ return !!AUTH.providerData?.some(p=>p.providerId==='google.com'); }
+
+// ── Delete my account ──
+function confirmDeleteAccount(){
+  const google=usesGoogle();
+  showDeleteSheet('Delete your account?',`Your profile, photo, history, ratings and notifications are removed for good. People you matched with keep their own list of matches, with your name on it. You can't undo this.${
+    google?' Google will ask you to confirm.':''}`,deleteAccount,'Delete my account',!google);
+}
+
+async function deleteAccount(password){
+  // Asked first, because Firebase only deletes an account right after signing in, and so nobody else holding this phone can do it
+  try{ await (usesGoogle()?window._fbAuth.reauthGoogle():window._fbAuth.reauth(AUTH.email,password)); }
+  catch(e){
+    console.warn('deleteAccount:',e.code);
+    toast(['auth/wrong-password','auth/invalid-credential','auth/missing-password'].includes(e.code)?'That password is not right. Nothing was deleted.':'Could not confirm it is you. Nothing was deleted.',4000);
+    return;
+  }
+  toast('Deleting your account...',60000);
+  stopSync(); stopInvites(); clearTimeout(S._saveTimer);
+  S.code=''; S.soloMode=false; // so nothing is saved again on the way out
+  try{
+    if(!await eraseMyData()) throw new Error('some data is left');
+    await window._fbAuth.deleteUser(); // signs out, which clears this phone
+  }catch(e){
+    console.warn('deleteAccount:',e.code||e.message);
+    toast('Could not delete everything. Check your connection and try again.',5000);
+  }
+}
+
+// Takes me out of a session everyone shares. The others keep their own swipes and matches.
+function removeMe(code,session){
+  const uid=AUTH.uid, mine=['users','swipes','stars','notified'].map(part=>[`${part}/${uid}`,null]);
+  if(session.tonight?.by===uid) mine.push(['tonight',null]);
+  return fbTry(db=>db.update(`/sessions/${code}`,{...Object.fromEntries(mine),open:false}));
+}
+
+// True once everything stored about me is gone. My own lists go last, so a second try still finds the rest.
+async function eraseMyData(){
+  const uid=AUTH.uid, own=place=>fbGet(`/${place}/${uid}`), erase=path=>fbTry(db=>db.set(path,null));
+  const [pairings,profile,mates,invites,devices]=(await Promise.all(['pairings','users','mates','invites','push'].map(own))).map(data=>data||{});
+  const codes=new Set([...Object.keys(pairings),...Object.keys(profile.sessions||{}),...openSessions().map(s=>s.code)].filter(code=>INVITE_CODE.test(code)));
+  const people=Object.keys(mates);
+  const left=await Promise.all([...codes].map(async code=>{
+    const session=await fbGet(`/sessions/${code}`);
+    if(!session?.users?.[uid]) return true;
+    await Promise.all(people.filter(mate=>!session.users[mate]).map(mate=>erase(`/invites/${mate}/${code}`))); // refused when there is none
+    return removeMe(code,session);
+  }));
+  const gone=await Promise.all([
+    ...people.flatMap(mate=>[erase(`/mates/${mate}/${uid}`),erase(`/mates/${uid}/${mate}`)]),
+    ...Object.keys(invites).map(code=>erase(`/invites/${uid}/${code}`)),
+    ...Object.keys(devices).map(id=>erase(`/push/${uid}/${id}`)),
+  ]);
+  if(![...left,...gone].every(Boolean)) return false;
+  return (await Promise.all(['ratings','pairings','users'].map(place=>erase(`/${place}/${uid}`)))).every(Boolean);
+}
+
 function showPwError(msg){
   const el=document.getElementById('password-save-indicator');
   if(el){ el.textContent='⚠️ '+msg; el.style.color='#ff6b6b'; el.style.display='block'; }
@@ -1868,7 +1933,7 @@ function showPwError(msg){
 // ═══════════════════════════════════════════════════════════════════════════
 // 6. SESSION
 // ═══════════════════════════════════════════════════════════════════════════
-function genCode(){ return Math.floor(1000+Math.random()*9000).toString(); }
+function genCode(){ return String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000); }
 
 function resetSession(){
   S.filters.parentalControl = false; // reset on new session
@@ -1931,7 +1996,7 @@ async function hostSession(){
 
 async function joinSession(code=document.getElementById('join-code').value.trim()){
   const name=myName();
-  if(code.length!==4){ toast('Enter the 4-digit code'); return; }
+  if(!INVITE_CODE.test(code)){ toast('Enter the 6-digit code'); return; }
 
   // ── Phase 1: Join, unless I'm in it already. Only members can read a session. ──
   const uid=AUTH.uid;
@@ -1984,6 +2049,7 @@ function rememberSession(invited){
   const open=openSessions(), known=open.find(s=>s.code===S.code);
   storeSet('open_sessions',[{uid:AUTH?.uid,code:S.code,type:S.contentType,invited:invited||known?.invited},
     ...open.filter(s=>s!==known)].slice(0,8));
+  if(!known) fbSet(`/users/${AUTH.uid}/sessions/${S.code}`,true); // so deleting my account finds them all
 }
 function forgetSession(code){ storeSet('open_sessions',openSessions().filter(s=>s.code!==code)); }
 
@@ -2091,7 +2157,7 @@ function myName(){ return (AUTH?.displayName||AUTH?.email?.split('@')[0]||'Guest
 
 // ── Inviting people ────────────────────────────────────────────────────────
 const INVITE_LIFE_MS = 24 * 60 * 60 * 1000;
-const INVITE_CODE    = /^\d{4}$/;
+const INVITE_CODE    = /^(\d{6}|\d{4})$/; // sessions from before Christmas 2026 have 4 digits
 
 // A name from a link is text a stranger could write, so only a plain first name gets through
 function firstName(name){ return (name||'').trim().split(/\s+/)[0].match(/^[\p{L}\p{M}'-]{1,20}$/u)?.[0]||''; }
@@ -2277,7 +2343,7 @@ async function tellOthers(event,to,code=S.code){
   }catch(e){ console.warn('push:',e.message); }
 }
 
-// ── Opening an invite link: /?join=1234&from=Daniel ────────────────────────
+// ── Opening an invite link: /?join=123456&from=Daniel ────────────────────────
 function readInviteLink(){
   const params=new URLSearchParams(location.search), code=params.get('join')||'';
   if(!INVITE_CODE.test(code)) return;
@@ -3511,6 +3577,7 @@ async function loadTogether(){
     if(JSON.stringify(kept(live))===JSON.stringify(kept(mine))) return;
     Object.assign(mine,kept(live)); fbPatch(`/pairings/${uid}/${code}`,kept(live));
   });
+  S.together.filter(r=>r.live&&Date.now()-r.live.created>SESSION_EXPIRY_MS).forEach(r=>removeMe(r.code,r.live)); // my own copy stays
 }
 
 function refreshTogether(){
@@ -3534,6 +3601,8 @@ function othersIn({mine,live}){
   if(live) return Object.entries(live.users).filter(([uid])=>uid!==AUTH.uid).map(([uid,u])=>({uid,name:u.name}));
   return (mine.partnerName||'').split(', ').filter(name=>name&&name!=='Group'&&!name.startsWith('Session ')).map(name=>({name}));
 }
+// Someone who deleted their account is gone from the session, but stays in my own copy by name
+function peopleIn(record){ const others=othersIn(record); return others.length||!record.mine?others:othersIn({mine:record.mine}); }
 // What I liked and enough of the others did too
 function matchesIn({users,swipes={},mode}){
   const uids=Object.keys(users), likes=(uid,key)=>swipes[uid]?.[key]==='right';
@@ -3546,10 +3615,10 @@ function sharedState(record){ return JSON.stringify([matchesOf(record),record.li
 function matchGroups(){
   const groups=[];
   S.together.forEach(record=>{
-    const people=othersIn(record), names=people.map(p=>p.name).sort().join(), type=typeOf(record), kept=record.live||record.mine;
+    const people=peopleIn(record), names=people.map(p=>p.name).sort().join(), type=typeOf(record), kept=record.live||record.mine;
     if(!people.length) return;
-    const key=record.live?people.map(p=>p.uid).sort().join():names;
-    let group=groups.find(g=>record.live?g.key===key:g.names===names);
+    const known=!!people[0].uid, key=known?people.map(p=>p.uid).sort().join():names;
+    let group=groups.find(g=>known?g.key===key:g.names===names);
     if(!group) groups.push(group={key,names,people,codes:[],movies:[],tv:[]});
     group.codes.push(record.code);
     matchesOf(record).reverse().forEach(title=>{
@@ -3696,6 +3765,7 @@ function initial(name,colour){ return `<span class="avatar" style="background:${
 function openList(who){
   return openSessions().map(({code,invited})=>({invited,record:S.together.find(r=>r.code===code)})).find(({invited,record})=>{
     if(!record?.live||typeOf(record)!==S.contentType||isFinished(record.live)) return false;
+    if(record.live.open===false&&!othersIn(record).length) return false; // the others deleted their account
     return who===(record.live.mode==='family'?'family':othersIn(record)[0]?.uid||invited||'new');
   })?.record;
 }
@@ -3990,16 +4060,21 @@ function addLongPress(el, callback){
 }
 
 // ── Delete sheet ───────────────────────────────────────────────────────────
-function showDeleteSheet(title, sub, onConfirm, confirmLabel='🗑 Delete'){
+function showDeleteSheet(title, sub, onConfirm, confirmLabel='🗑 Delete', askPassword=false){
+  document.getElementById('delete-sheet-password-field').classList.toggle('hidden',!askPassword);
   document.getElementById('delete-sheet-title').textContent   = title;
   document.getElementById('delete-sheet-sub').textContent     = sub;
   document.getElementById('delete-sheet-confirm').textContent = confirmLabel;
-  document.getElementById('delete-sheet-confirm').onclick     = ()=>{ hideDeleteSheet(); onConfirm(); };
+  document.getElementById('delete-sheet-confirm').onclick     = ()=>{
+    const password=document.getElementById('delete-sheet-password').value;
+    hideDeleteSheet(); onConfirm(password);
+  };
   document.getElementById('delete-sheet-overlay').classList.add('visible');
 }
 
 function hideDeleteSheet(){
   document.getElementById('delete-sheet-overlay').classList.remove('visible');
+  document.getElementById('delete-sheet-password').value='';
 }
 
 // ── Delete a single session ────────────────────────────────────────────────

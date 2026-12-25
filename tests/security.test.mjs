@@ -133,3 +133,79 @@ test('the security headers allow every place the app uses', () => {
   }
   assert.match(policy, /default-src 'none'.*frame-ancestors 'none'/);
 });
+
+test('new codes have 6 digits, and older 4-digit sessions still open', async () => {
+  const app = openApp(open('couples'));
+  app.run('var said = []; toast = (message) => said.push(message); crypto = { getRandomValues: (list) => list.fill(4294967295) }');
+  assert.match(app.run('genCode()'), /^[1-9]\d{5}$/);
+  for (const code of ['12345', '1234567', 'abcdef', '']) await app.run(`joinSession('${code}')`);
+  assert.deepEqual(plain(app.run('said')), Array(4).fill('Enter the 6-digit code'));
+  await app.run("joinSession('1234')");
+  assert.equal(app.run('S.code'), '1234');
+});
+
+function openAccount({ google = false } = {}) {
+  const shared = session({ users: { me: { name: 'Me', role: 'member' }, ...host }, tonight: { title: 'Heat', by: 'me', at: 1 } });
+  const app = openApp({
+    '/pairings/me': { 1234: {}, solo_1: {} },
+    '/users/me': { name: 'Me', sessions: { 567890: true } },
+    '/mates/me': { dan: '1234' },
+    '/push/me': { phone: {} },
+    '/invites/me': { 222222: {} },
+    '/sessions/1234': shared,
+    '/sessions/567890': session({ users: { me: { name: 'Me', role: 'host' } } }),
+  });
+  app.run(`
+    var said = [], steps = [];
+    toast = (message) => said.push(message);
+    clearTimeout = () => {};
+    AUTH.providerData = [{ providerId: '${google ? 'google.com' : 'password'}' }];
+    _fbAuth = {
+      reauth: async (email, password) => { if (password !== 'right') throw Object.assign(new Error(), { code: 'auth/wrong-password' }); },
+      reauthGoogle: async () => { steps.push('google'); },
+      deleteUser: async () => { steps.push('deleted'); },
+    };
+  `);
+  return app;
+}
+
+test('deleting my account removes everything about me and leaves the others their part', async () => {
+  const app = openAccount();
+  await app.run("deleteAccount('right')");
+  assert.deepEqual(plain(app.run('steps')), ['deleted']);
+  assert.deepEqual(plain(app.run("updates.find(([path]) => path === '/sessions/1234')[1]")), {
+    'users/me': null, 'swipes/me': null, 'stars/me': null, 'notified/me': null, tonight: null, open: false,
+  }); // fmt: skip
+  const erased = plain(app.run('writes.filter(([, data]) => data === null).map(([path]) => path)'));
+  assert.deepEqual(erased.slice(-3), ['/ratings/me', '/pairings/me', '/users/me']);
+  for (const path of ['/mates/me/dan', '/mates/dan/me', '/push/me/phone', '/invites/me/222222', '/invites/dan/567890']) assert.ok(erased.includes(path), path);
+  assert.ok(app.run("updates.some(([path]) => path === '/sessions/567890')"));
+});
+
+test('a wrong password deletes nothing, and Google accounts confirm with Google', async () => {
+  const app = openAccount();
+  await app.run("deleteAccount('wrong')");
+  assert.deepEqual(plain(app.run('[steps, writes, updates, said]')), [[], [], [], ['That password is not right. Nothing was deleted.']]);
+  const google = openAccount({ google: true });
+  await google.run("deleteAccount('')");
+  assert.deepEqual(plain(google.run('steps')), ['google', 'deleted']);
+});
+
+test('the account stays when some data could not be removed, so it can be tried again', async () => {
+  const app = openAccount();
+  app.run("_fbDb.set = async (path) => path !== '/push/me/phone'");
+  await app.run("deleteAccount('right')");
+  assert.deepEqual(plain(app.run('steps')), []);
+  assert.match(app.run('said.at(-1)'), /try again/);
+});
+
+test('my matches with someone who deleted their account stay, under their name', async () => {
+  const alone = session({ users: { me: { name: 'Me', role: 'host' } }, open: false, filtersLocked: true, picks: ['Heat'] });
+  const movies = [['Heat', 1995, 'Drama', 8, '', '', '', '', 100, '', {}, {}]];
+  const database = { '/pairings/me': { 1234: { partnerName: 'Dan Smith', matches: ['Heat'], lastPlayed: 1 } }, '/sessions/1234': alone };
+  const app = loadApp({ movies, database });
+  app.run("var stored = { open_sessions: JSON.stringify([{ uid: 'me', code: '1234' }]) }; localStorage = { getItem: (key) => stored[key] ?? null, setItem() {} }");
+  await app.run('loadTogether()');
+  assert.deepEqual(plain(app.run('matchGroups().map((g) => [namesOf(g.people), g.movies.length])')), [['Dan', 1]]);
+  assert.equal(app.run("openList('new')"), undefined);
+});

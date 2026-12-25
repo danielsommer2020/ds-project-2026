@@ -37,6 +37,7 @@ export function loadApp({ database = {}, movies = [], shows = [], globals = {} }
     addEventListener() {},
     URL,
     URLSearchParams,
+    crypto,
     location: { href: 'https://moviematch.example/', search: '', pathname: '/' },
     history: { state: null, pushState() {}, replaceState() {}, go() {} },
     navigator: { userAgent: '' },
