@@ -26,8 +26,9 @@ function openApp({ session, database = {} } = {}) {
     localStorage = { getItem: (key) => stored[key] ?? null, setItem: (key, value) => { stored[key] = value; } };
   `);
   const home = async () => {
-    await app.run('showOpenSession()');
-    return app.run("document.getElementById('open-session').innerHTML");
+    await app.run('loadTogether()');
+    app.run('drawHome()');
+    return app.run("document.getElementById('home-people').innerHTML");
   };
   return { ...app, home };
 }
@@ -35,35 +36,57 @@ function openApp({ session, database = {} } = {}) {
 test('home says who still has to swipe and what has matched so far', async () => {
   const swipes = { me: yes(...titles), kate: { Heat: 'right', Alien: 'left' } };
   const html = await openApp({ session: live({ swipes }) }).home();
-  assert.match(html, /Your session with Kate/);
-  assert.match(html, /You are done\. Kate has 2 left\./);
-  assert.match(html, /1 match so far/);
-  assert.match(html, /resumeSession\(true\)">See your matches/);
+  assert.match(html, /who-row open" data-who="kate".*Kate<\/strong><small>You are done, 1 match\. Kate has 2 left\./s);
 });
 
-test('home says when everyone is done', async () => {
+test('home offers a new list with the same person once everyone is done', async () => {
   const kate = { Heat: 'right', Alien: 'left', Up: 'left', Jaws: 'right' };
   const html = await openApp({ session: live({ swipes: { me: yes(...titles), kate } }) }).home();
-  assert.match(html, /Everyone is done\..*2 matches<\/b>/s);
+  assert.match(html, /who-row" data-who="kate".*2 matches last time\. Start a new list/s);
 });
 
-test('home offers to keep swiping while I have titles left', async () => {
+test('home offers to carry on while I have titles left', async () => {
   const html = await openApp({ session: live({ swipes: { me: yes('Heat') } }) }).home();
-  assert.match(html, /You have 3 left\. Kate has 4 left\./);
-  assert.match(html, /resumeSession\(false\)">Keep swiping/);
-  assert.doesNotMatch(html, /match/i);
+  assert.match(html, /Carry on: 3 left\. Kate has 4 left\./);
 });
 
 test('home shows a session nobody else has joined, and one without a list yet', async () => {
   const users = { me: { name: 'Dan', role: 'host' } };
-  assert.match(await openApp({ session: live({ users }) }).home(), /Your session 1234.*Nobody else has joined yet/s);
+  assert.match(await openApp({ session: live({ users }) }).home(), /data-who="new".*Carry on: 4 left\. Nobody else has joined yet/s);
   const waiting = live({ picks: null, filtersLocked: false });
-  assert.match(await openApp({ session: waiting }).home(), /Choose your filters to start.*Open session/s);
+  assert.match(await openApp({ session: waiting }).home(), /data-who="kate".*Carry on: choose your filters/s);
 });
 
-test('a name on the home card cannot inject HTML', async () => {
-  const users = { me: { name: 'Dan', role: 'host' }, eve: { name: '<img src=x onerror=attack()>', role: 'member' } };
-  assert.doesNotMatch(await openApp({ session: live({ users }) }).home(), /<img/);
+test('an open movie list and an open TV list with the same person stay apart', async () => {
+  const app = openApp({ session: live(), database: { '/sessions/5678': live({ contentType: 'tv', swipes: { me: yes('Heat') } }) } });
+  app.run("stored.open_sessions = JSON.stringify([{ uid: 'me', code: '1234' }, { uid: 'me', code: '5678' }, { uid: 'eve', code: '9999' }])");
+  assert.match(await app.home(), /Carry on: 4 left/);
+  app.run("setType('tv')");
+  assert.equal(app.run("openList('kate').code"), '5678');
+  app.run("forgetSession('5678')");
+  assert.equal(app.run("openList('kate')"), undefined);
+});
+
+test('a name on the home screen cannot inject HTML', async () => {
+  const users = { me: { name: 'Dan', role: 'host' }, eve: { name: '<img/src=x/onerror=attack()>', role: 'member' } };
+  const html = await openApp({ session: live({ users }) }).home();
+  assert.match(html, /&lt;img/);
+  assert.doesNotMatch(html, /<img/);
+});
+
+test('one tap on a person starts a session, invites them and opens Filters', async () => {
+  const all = Object.fromEntries(titles.map((title) => [title, 'right']));
+  const app = openApp({ session: live({ swipes: { me: all, kate: all } }) });
+  app.run(`
+    var claimed = 0, writes = {};
+    _fbDb.claim = async () => { claimed++; return true; };
+    _fbDb.set = async (path, data) => { writes[path] = data; return true; };
+    genCode = () => '7777'; startSync = () => {};
+  `);
+  await app.home();
+  await app.run("Promise.all([pickWith({ dataset: { who: 'kate', name: 'Kate' } }), pickWith({ dataset: { who: 'kate', name: 'Kate' } })])");
+  assert.deepEqual([app.run('claimed'), app.run('S.screen'), app.run("writes['/invites/kate/7777'].by")], [1, 's-filters', 'me']);
+  assert.equal(app.run('openSessions()[0].invited'), 'kate');
 });
 
 test('coming back finds the matches made while I was away', async () => {

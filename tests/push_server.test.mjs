@@ -106,6 +106,15 @@ test('only the host announces a list, and only people outside the session are in
   assert.equal(messagesFor('invite', session(), 'stranger', 'eve'), null);
 });
 
+test('a pick for tonight is announced once a day, by the person who made it', () => {
+  const picked = session({ tonight: { title: 'Heat', by: 'dan', at: Date.UTC(2026, 11, 25, 9) } });
+  const { once, send } = messagesFor('tonight', picked, 'dan');
+  assert.equal(once, 'tonight-2026-12-25');
+  assert.deepEqual(send, [['kate', { title: 'Daniel picked something for tonight', body: 'Open MovieMatch to see what it is.' }]]);
+  assert.equal(messagesFor('tonight', picked, 'kate'), null);
+  assert.equal(messagesFor('tonight', session(), 'dan'), null);
+});
+
 test('a notification is signed for the push service and sent once', async (t) => {
   const db = { '/sessions/1234': session(), '/push/kate': { phone: device() } };
   const { body, pushed, calls } = await post(t, { event: 'list', code: '1234' }, { db });

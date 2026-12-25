@@ -63,8 +63,8 @@ test('a stranger still cannot join a full session', async () => {
 test('home offers to resume until the session is ended', async () => {
   const app = openApp(liveSession());
   const resumeShown = async () => {
-    await app.run('showOpenSession()');
-    return app.run("document.getElementById('open-session').innerHTML") !== '';
+    await app.run('loadTogether()');
+    return Boolean(app.run("openList('dan')"));
   };
   assert.equal(await resumeShown(), false);
   await app.run("joinSession('1234')");

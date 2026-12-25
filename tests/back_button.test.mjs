@@ -55,6 +55,16 @@ test('Back retraces every step, reopening the title an actor was opened from', (
   assert.equal(phone.closed, false);
 });
 
+test('Back from any tab goes home, and only Matches opened from a list shows a Back button', () => {
+  const phone = openPhone();
+  phone.run("go('s-discover'); go('s-profile'); go('s-matches')");
+  assert.equal(phone.back(), 's-home');
+  phone.run("startSolo(); buildQueue(['Heat', 'Ali']); go('s-swipe'); go('s-matches')");
+  assert.equal(phone.back(), 's-swipe');
+  phone.run("go('s-matches'); go('s-discover')");
+  assert.equal(phone.back(), 's-home');
+});
+
 test('at home, Android asks first and closes on the second press', () => {
   const phone = openPhone();
   phone.back();
@@ -99,7 +109,7 @@ test("looking at TV history does not mix up tonight's movies", () => {
   phone.run("openHistory('x', { mode: 'couples', contentType: 'tv', matches: ['The Wire'], mySwipes: {} })");
   assert.equal(phone.run('S.contentType'), 'tv');
   phone.back();
-  assert.deepEqual([phone.back(), phone.run('S.contentType')], ['s-matches', 'movies']);
+  assert.equal(phone.back(), 's-matches');
   phone.run("S.contentType = 'tv'; go('s-swipe')");
   assert.equal(phone.run('titleKey(getActiveContent()[S.queue[S.myIdx]])'), 'Heat');
 });
@@ -108,9 +118,8 @@ test('an unfinished solo list waits on the home screen and carries on at the sam
   const first = openPhone();
   first.run("startSolo(); S.filters.genres = ['Drama']; buildQueue(['Heat', 'Ali']); go('s-swipe'); doSwipe('right'); renderSwipe(); go('s-home')");
   const later = openPhone({ stored: first.stored });
-  later.run('showSoloList(openSoloList())');
-  assert.match(later.run("document.getElementById('open-solo').innerHTML"), /You have 1 left.*resumeSolo\(\)/s);
-  later.run('resumeSolo()');
+  assert.match(later.run("document.getElementById('home-people').innerHTML"), /Just me<\/strong><small>Carry on: 1 left/);
+  later.run("pickWith({ dataset: { who: 'me' } })");
   assert.deepEqual([later.where(), later.run('S.myIdx'), later.run('S.mySwipes.Heat')], ['s-swipe', 1, 'right']);
   assert.equal(later.run('S.filters.genres[0]'), 'Drama');
   later.run("doSwipe('left'); renderSwipe()");

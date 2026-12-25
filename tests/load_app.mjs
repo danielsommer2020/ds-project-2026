@@ -14,6 +14,10 @@ function fakeElement() {
     classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
     addEventListener() {},
     appendChild() {},
+    replaceChildren() {},
+    insertAdjacentHTML() {},
+    removeAttribute() {},
+    focus() {},
     attributes: {},
     setAttribute(name, value) {
       this.attributes[name] = String(value);

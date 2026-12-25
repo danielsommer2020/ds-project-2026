@@ -9,16 +9,16 @@ const show = (title, genre) => [title, 2008, genre, 8, '', '', '', '', 45, '', {
 const movies = [movie('Alien', 'Horror'), movie('Heat', 'Thriller')];
 const shows = [show('Lost', 'Drama'), show('Dark', 'Thriller')];
 
-function titlesInNewTvSession(genre) {
+function titlesInNewTvList(genre) {
   const app = loadApp({ movies, shows });
-  app.run(`S.contentType = 'movies'; S.filters.genres = ['${genre}']; selectContent('tv')`);
+  app.run(`S.contentType = 'movies'; S.filters.genres = ['${genre}']; S.contentType = 'tv'; startSolo()`);
   return app.run('getFilteredMovies().map((title) => title[0]).join()');
 }
 
-test('a movie-only genre does not hide every show in a new TV session', () => {
-  assert.equal(titlesInNewTvSession('Horror'), 'Lost,Dark');
+test('a movie-only genre does not hide every show in a new TV list', () => {
+  assert.equal(titlesInNewTvList('Horror'), 'Lost,Dark');
 });
 
-test('a genre TV also has carries over to a new TV session', () => {
-  assert.equal(titlesInNewTvSession('Thriller'), 'Dark');
+test('a genre TV also has carries over to a new TV list', () => {
+  assert.equal(titlesInNewTvList('Thriller'), 'Dark');
 });

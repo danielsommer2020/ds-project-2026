@@ -7,7 +7,7 @@ const row = (title) => [title, 1995, 'Drama', 8, '', '', '', '', 100, '', {}, {}
 
 function openSolo(type) {
   const app = loadApp({ movies: [row('Heat')], shows: [row('Lost')] });
-  app.run(`toast = () => {}; S.mode = 'solo'; selectContent('${type}')`);
+  app.run(`toast = () => {}; S.contentType = '${type}'; pickWith({ dataset: { who: 'me' } })`);
   return app;
 }
 

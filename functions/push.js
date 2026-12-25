@@ -115,6 +115,12 @@ export function messagesFor(event, session, me, to) {
     const body = `Open MovieMatch to pick a ${tv ? 'TV show' : 'movie'} together.`;
     return to && !users[to] ? { once: `invite-${to}`, send: [[to, { title: `${name} invited you`, body }]] } : null;
   }
+  if (event === 'tonight') {
+    // Once a day, however often the choice changes
+    const message = { title: `${name} picked something for tonight`, body: 'Open MovieMatch to see what it is.' };
+    const once = `tonight-${new Date(session.tonight?.at || 0).toISOString().slice(0, 10)}`;
+    return session.tonight?.by === me && others.length ? { once, send: others.map((uid) => [uid, message]) } : null;
+  }
   if (!picks.length || !others.length) return null;
 
   if (event === 'list') {
@@ -148,7 +154,7 @@ export async function onRequestPost({ request, env }) {
   const token = request.headers.get('authorization')?.match(/^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/)?.[1];
   if (!token) return reply(401, { error: 'Sign in first' });
   const { event, code, to } = (await request.json().catch(() => null)) ?? {};
-  if (!/^\d{4}$/.test(code) || !['invite', 'list', 'done'].includes(event) || !/^[\w-]{0,128}$/.test(to ?? ''))
+  if (!/^\d{4}$/.test(code) || !['invite', 'list', 'done', 'tonight'].includes(event) || !/^[\w-]{0,128}$/.test(to ?? ''))
     return reply(400, { error: 'Bad request' });
 
   try {

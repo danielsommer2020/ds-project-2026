@@ -30,7 +30,7 @@ const titles = (tiles) => tiles.map((html) => html.match(/card-title">([^<]*)</)
 
 test('matches, history, people and Discover all show the same card as the swipe screen', () => {
   const lists = {
-    matches: "S.matches = ['Heat']; renderMatchesList()",
+    matches: "S.together = [{ code: '1234', mine: { partnerName: 'Kate', matches: ['Heat'] }, live: null }]; renderMatchesList()",
     history: "_historyData = { mode: 'couples', matches: ['Heat'], mySwipes: {} }; showHistoryTab('matches')",
     liked: "_historyData = { mode: 'solo', mySwipes: { Heat: 'right', 'Up <3': 'left' } }; showHistoryTab('liked')",
     person: "openPerson('Michael Mann', 'director')",
@@ -46,7 +46,7 @@ test('matches, history, people and Discover all show the same card as the swipe 
 
 test('a tap on a tile opens that title, with the same front as the swipe card', () => {
   const app = openApp();
-  app.run("S.matches = ['Up <3']; renderMatchesList(); tiles[0].tap()");
+  app.run("S.together = [{ code: '1234', mine: { partnerName: 'Kate', matches: ['Up <3'] }, live: null }]; renderMatchesList(); tiles[0].tap()");
   const front = app.run("document.getElementById('match-front').innerHTML");
   assert.equal(front, app.run('bigFace(MOVIES[2])'));
   assert.match(front, /Up &lt;3/);
