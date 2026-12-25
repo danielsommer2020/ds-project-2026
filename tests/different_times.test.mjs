@@ -67,6 +67,21 @@ test('an open movie list and an open TV list with the same person stay apart', a
   assert.equal(app.run("openList('kate')"), undefined);
 });
 
+test('home shows people with an open list and the last person, and nobody else', async () => {
+  const everything = yes(...titles);
+  const done = (uid, created) => live({
+    created: Date.now() + created, users: { me: { name: 'Dan', role: 'host' }, [uid]: { name: uid, role: 'member' } }, swipes: { me: everything, [uid]: everything },
+  }); // fmt: skip
+  const open = { ...done('tom', 1), swipes: {} };
+  const database = { '/sessions/1111': open, '/sessions/2222': done('ann', 2), '/sessions/3333': done('leo', 3), '/sessions/4444': done('kate', 4) };
+  const app = openApp({ database });
+  app.run("stored.open_sessions = JSON.stringify(['1111', '2222', '3333', '4444'].map((code) => ({ uid: 'me', code })))");
+  const shown = (html) => [...html.matchAll(/data-who="(\w+)"/g)].map(([, who]) => who);
+  assert.deepEqual(shown(await app.home()), ['tom', 'kate', 'me', 'family', 'new']);
+  app.run("forgetSession('1111')");
+  assert.deepEqual(shown(await app.home()), ['kate', 'me', 'family', 'new']);
+});
+
 test('a name on the home screen cannot inject HTML', async () => {
   const users = { me: { name: 'Dan', role: 'host' }, eve: { name: '<img/src=x/onerror=attack()>', role: 'member' } };
   const html = await openApp({ session: live({ users }) }).home();

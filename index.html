@@ -3750,7 +3750,6 @@ function askIfWatched(){
 }
 
 // ── Home ──
-const PEOPLE_SHOWN = 3;
 const ICONS = {
   one:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/>',
   many:'<circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="10.5" r="2.3"/><circle cx="18.5" cy="10.5" r="2.3"/><path d="M6.5 19.5c.5-4 2.7-6 5.5-6s5 2 5.5 6M2 17c.3-2 1.5-3 3.3-3M22 17c-.3-2-1.5-3-3.3-3"/>',
@@ -3781,14 +3780,14 @@ function listStatus(record,invited){
   return [mine?`Carry on: ${mine} left${found}.`:`You are done${found}.`,...(rest.length?rest:[invited?`${invited} hasn't joined yet.`:'Nobody else has joined yet.'])].join(' ');
 }
 
-// People I had a session for two with, the ones with an open list first. This phone keeps their names, so the rows
-// don't jump while the sessions load.
+// People I have an open list with, plus the last person I had a session for two with. Everyone else can be invited from
+// "Someone new". This phone keeps their names, so the rows don't jump while the sessions load.
 function recentPeople(){
   const people=new Map();
   S.together.filter(r=>r.live&&r.live.mode!=='family').forEach(r=>othersIn(r).forEach(p=>{ if(!people.has(p.uid)) people.set(p.uid,p); }));
   const known=storeGet('home_people');
   if(!S.togetherLoaded) return known?.uid===AUTH.uid?known.people:[];
-  const shown=[...people.values()].sort((a,b)=>!!openList(b.uid)-!!openList(a.uid)).slice(0,PEOPLE_SHOWN);
+  const shown=[...people.values()].filter((p,i)=>i===0||openList(p.uid)).sort((a,b)=>!!openList(b.uid)-!!openList(a.uid));
   storeSet('home_people',{uid:AUTH.uid,people:shown});
   return shown;
 }
