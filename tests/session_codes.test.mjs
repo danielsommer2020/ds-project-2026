@@ -5,20 +5,18 @@ import { loadApp } from './load_app.mjs';
 
 const day = 24 * 60 * 60 * 1000;
 
-// Codes are handed out in the order given, against sessions that already exist.
+// Codes are handed out in the order given, against sessions that already exist. Like the real database, this one refuses
+// to show or replace a session I'm not in, until it has expired.
 function openApp({ codes, sessions = {}, offline = false }) {
   const app = loadApp();
   const database = { ...sessions };
-  app.run('(codes, claim) => { genCode = () => codes.shift(); _fbDb.claim = claim; }')(
-    codes,
-    async (path, data, isFree) => {
-      if (offline) throw new Error('no connection');
-      const code = path.split('/').pop();
-      if (!isFree(database[code] ?? null)) return false;
-      database[code] = JSON.parse(JSON.stringify(data));
-      return true;
-    },
-  );
+  app.run('(codes, set) => { genCode = () => codes.shift(); _fbDb.get = async () => null; _fbDb.set = set; }')(codes, async (path, data) => {
+    if (offline) throw new Error('no connection');
+    const code = path.split('/').pop();
+    if (database[code]?.created > Date.now() - 185 * day) return false;
+    database[code] = JSON.parse(JSON.stringify(data));
+    return true;
+  });
   app.run('var messages = []; toast = (message) => messages.push(message)');
   return { app, database };
 }

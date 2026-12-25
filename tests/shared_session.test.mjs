@@ -11,7 +11,7 @@ const movies = titles.map((title, i) => {
 const noFilters = { yearFrom: 1980, yearTo: 2026, region: 'AU' };
 
 function openApp(session) {
-  const app = loadApp({ movies, database: session ? { '/sessions/1234': session } : {} });
+  const app = loadApp({ movies, database: session ? { '/sessions/1234': session, '/sessions/1234/open': session.open ?? null } : {} });
   app.run(`
     var messages = [], writes = [], stored = {};
     localStorage = { getItem: (key) => stored[key] ?? null, setItem: (key, value) => { stored[key] = value; } };
@@ -54,10 +54,10 @@ test('rejoining a full session puts me back on my card with my role', async () =
 
 test('a stranger still cannot join a full session', async () => {
   const users = { kate: { name: 'Kate', role: 'member' }, dan: { name: 'Dan', role: 'host' } };
-  const app = openApp(liveSession({ users }));
+  const app = openApp(liveSession({ users, open: false }));
   await app.run("joinSession('1234')");
   assert.equal(app.run('S.code'), '');
-  assert.deepEqual(app.json('messages'), ['Session is full (2 max)']);
+  assert.deepEqual(app.json('messages'), ['This session is full or no longer open']);
 });
 
 test('home offers to resume until the session is ended', async () => {

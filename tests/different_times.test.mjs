@@ -79,8 +79,7 @@ test('one tap on a person starts a session, invites them and opens Filters', asy
   const app = openApp({ session: live({ swipes: { me: all, kate: all } }) });
   app.run(`
     var claimed = 0, writes = {};
-    _fbDb.claim = async () => { claimed++; return true; };
-    _fbDb.set = async (path, data) => { writes[path] = data; return true; };
+    _fbDb.set = async (path, data) => { if (path === '/sessions/7777') claimed++; writes[path] = data; return true; };
     genCode = () => '7777'; startSync = () => {};
   `);
   await app.home();

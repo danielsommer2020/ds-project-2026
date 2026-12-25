@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+import { loadApp } from './load_app.mjs';
+
+const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+const day = 24 * 60 * 60 * 1000;
+const host = { dan: { name: 'Dan', role: 'host' } };
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+function openApp(database = {}) {
+  const app = loadApp({ database });
+  app.run(`
+    var stored = {}, writes = [], updates = [], reloads = 0, unsubscribed = 0, closed = 0;
+    localStorage = {
+      getItem: (key) => stored[key] ?? null,
+      setItem: (key, value) => { stored[key] = value; },
+      clear: () => { stored = {}; },
+    };
+    location.reload = () => { reloads++; };
+    toast = () => {}; startSync = () => {};
+    _fbDb.set = async (path, data) => { writes.push([path, data]); return true; };
+    var update = _fbDb.update;
+    _fbDb.update = async (path, data) => { updates.push([path, data]); return update(path, data); };
+    navigator.serviceWorker = { getRegistration: async () => ({
+      pushManager: { getSubscription: async () => ({ unsubscribe: async () => { unsubscribed++; } }) },
+      getNotifications: async () => [{ close: () => { closed++; } }],
+    }) };
+  `);
+  return app;
+}
+const session = (fields) => ({ mode: 'couples', contentType: 'movies', maxMembers: 2, created: Date.now(), users: host, ...fields });
+const open = (value, fields) => ({ '/sessions/1234': session({ open: value, ...fields }), '/sessions/1234/open': value });
+
+test('joining a couple closes it for everyone else in the same step', async () => {
+  const app = openApp(open('couples'));
+  await app.run("joinSession('1234')");
+  assert.deepEqual(plain(app.run('updates[0]')), ['/sessions/1234', { 'users/me': { name: 'me', role: 'member' }, open: false }]);
+  assert.equal(app.run('S.role'), 'member');
+});
+
+test('a family stays open until the sixth person is in', async () => {
+  const users = Object.fromEntries(['a', 'b', 'c', 'd'].map((uid) => [uid, { name: uid, role: 'member' }]));
+  for (const [people, closes] of [[users, false], [{ ...users, ...host }, true]]) {
+    const app = openApp(open('family', { mode: 'family', maxMembers: 6, users: people }));
+    await app.run("joinSession('1234')");
+    assert.equal(app.run('updates.some(([, data]) => data.open === false)'), closes);
+  }
+});
+
+test('a refused join leaves me outside', async () => {
+  const app = openApp(open('couples'));
+  app.run('_fbDb.update = async () => false');
+  await app.run("joinSession('1234')");
+  assert.equal(app.run('S.code'), '');
+});
+
+// Runs the app's sign-in listener and returns what Firebase would call
+function listener(app) {
+  app.run('var signedIn; _fbAuth = { onAuthStateChanged: (callback) => { signedIn = callback; } }; loadPush = () => {}; initAuth()');
+  return (uid) => app.run(`signedIn(${uid ? `{ uid: '${uid}', email: '${uid}@example.com' }` : 'null'})`);
+}
+const settled = () => new Promise(setImmediate);
+
+test('nothing of one person stays on the phone for the next', async () => {
+  for (const next of [null, 'eve']) {
+    const app = openApp();
+    app.run("storeSet('home_people', { uid: 'me', people: [{ name: 'Kate' }] })");
+    listener(app)(next);
+    await settled();
+    assert.deepEqual(plain(app.run('[stored, reloads, unsubscribed, closed, AUTH]')), [{}, 1, 1, 1, null]);
+  }
+});
+
+test('someone who signed out while the app was closed is forgotten too, and nobody else is', async () => {
+  const app = openApp();
+  app.run("AUTH = null; storeSet('owner', 'dan'); storeSet('solo_list', {})");
+  listener(app)(null);
+  await settled();
+  assert.deepEqual(plain(app.run('[stored, reloads]')), [{}, 1]);
+
+  const same = openApp();
+  same.run("AUTH = null; storeSet('owner', 'me'); storeSet('solo_list', { uid: 'me' })");
+  listener(same)('me');
+  await settled();
+  assert.deepEqual(plain(same.run("[reloads, storeGet('solo_list')]")), [0, { uid: 'me' }]);
+});
+
+test('phones I stopped using are taken off my list', async () => {
+  const phone = (endpoint, age) => ({ endpoint, p256dh: 'p', auth: 'a', at: Date.now() - age * day });
+  const mine = { old: phone('https://x/1', 90), copy: phone('https://x/now', 1), tablet: phone('https://x/2', 3) };
+  const app = openApp({ '/push/me': mine });
+  app.run(`
+    crypto = { randomUUID: () => 'new' };
+    const subscription = { toJSON: () => ({ endpoint: 'https://x/now', keys: { p256dh: 'p', auth: 'a' } }) };
+    navigator.serviceWorker = { register: async () => {}, ready: Promise.resolve({ pushManager: { subscribe: async () => subscription } }) };
+  `);
+  assert.equal(await app.run('savePushDevice()'), true);
+  const removed = plain(app.run('writes.filter(([, data]) => data === null).map(([path]) => path)'));
+  assert.deepEqual(removed.toSorted(), ['/push/me/copy', '/push/me/old']);
+});
+
+test('the people I had a session with are the ones who may invite me', () => {
+  const app = openApp();
+  app.run("addMates('1234', { me: {}, kate: {} }); addMates('5678', { me: {}, kate: {}, tom: {} })");
+  assert.deepEqual(plain(app.run('writes')), [['/mates/me/kate', '1234'], ['/mates/me/tom', '5678']]);
+});
+
+test('every database rule asks for a signed-in person, and unknown places are closed', () => {
+  const { rules } = JSON.parse(read('firebase-rules.json'));
+  let checked = 0;
+  (function walk(node) {
+    for (const [key, value] of Object.entries(node)) {
+      if (key === '.read' || key === '.write') {
+        assert.match(value, /^auth != null( && |$)/);
+        checked++;
+      } else if (key !== '.validate') walk(value);
+    }
+  })(rules);
+  assert.ok(checked > 20);
+  assert.deepEqual(Object.keys(rules).toSorted(), ['invites', 'mates', 'pairings', 'push', 'ratings', 'sessions', 'users']);
+});
+
+test('the security headers allow every place the app uses', () => {
+  const policy = read('_headers').match(/Content-Security-Policy: (.*)/)[1];
+  const page = read('index.html').replace(/href="https:[^"]*"/g, '');
+  const hosts = new Set([...page.matchAll(/https:\/\/([\w.-]+)/g)].map(([, name]) => name));
+  const links = new Set(['www.themoviedb.org', 'www.youtube.com']); // only ever opened as links
+  for (const name of hosts) {
+    if (links.has(name)) continue;
+    assert.ok(policy.includes(`https://${name}`) || policy.includes(`https://*.${name.split('.').slice(-2).join('.')}`), name);
+  }
+  assert.match(policy, /default-src 'none'.*frame-ancestors 'none'/);
+});

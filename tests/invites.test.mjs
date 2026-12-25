@@ -6,9 +6,9 @@ import { loadApp } from './load_app.mjs';
 
 const text = (app, id) => app.run(`document.getElementById('${id}').textContent`);
 const users = { dan: { name: 'Daniel', role: 'host' } };
-const session = { mode: 'couples', contentType: 'movies', maxMembers: 2, users, created: 1 };
+const session = { mode: 'couples', contentType: 'movies', maxMembers: 2, users, created: 1, open: 'couples' };
 
-function openApp({ search = '', userAgent = '', database = { '/sessions/2275': session } } = {}) {
+function openApp({ search = '', userAgent = '', database = { '/sessions/2275': session, '/sessions/2275/open': 'couples' } } = {}) {
   const app = loadApp({ database });
   app.run('(page) => { Object.assign(globalThis, page); }')({
     location: { href: `https://moviematch.example/${search}`, search, pathname: '/' },

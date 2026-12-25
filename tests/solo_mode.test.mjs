@@ -22,7 +22,7 @@ test('solo mode swipes the kind of title that was picked, without a session', ()
 
 test('a genre session started after solo mode is for two people', async () => {
   const app = openSolo('movies');
-  app.run('_fbDb.claim = async (path, session) => { created = session; return true; }; var created');
+  app.run('var created; _fbDb.set = async (path, session) => { if (path.startsWith("/sessions/")) created = session; return true; }');
   await app.run("startGenreSession('Drama', 'movies')");
   assert.equal(app.run('created.mode'), 'couples');
 });

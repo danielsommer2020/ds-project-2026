@@ -1,0 +1,231 @@
+{
+  "rules": {
+    "sessions": {
+      "$code": {
+        ".read": "auth != null && data.child('users').child(auth.uid).exists()",
+        ".write": "auth != null && $code.matches(/^[0-9]{4}$/) && (!data.exists() || data.child('created').val() < now - 15984000000) && newData.child('users').child(auth.uid).child('role').val() === 'host'",
+        ".validate": "newData.hasChildren(['mode', 'contentType', 'maxMembers', 'users', 'created'])",
+        "mode": {
+          ".validate": "newData.val() === 'couples' || newData.val() === 'family'"
+        },
+        "maxMembers": {
+          ".validate": "newData.val() === 2 || newData.val() === 6"
+        },
+        "created": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 600000"
+        },
+        "open": {
+          ".read": "auth != null",
+          ".write": "auth != null && newData.val() === false && newData.parent().child('users').child(auth.uid).exists()",
+          ".validate": "newData.val() === false || newData.val() === newData.parent().child('mode').val()"
+        },
+        "users": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && newData.exists() && (data.exists() || (data.parent().parent().child('created').val() > now - 604800000 && (data.parent().parent().child('open').val() === 'family' || (data.parent().parent().child('open').val() === 'couples' && newData.parent().parent().child('open').val() === false))))",
+            ".validate": "$uid === auth.uid && newData.hasChildren(['name', 'role'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 60 && newData.val().length > 0"
+            },
+            "role": {
+              ".validate": "newData.val() === 'member' || (newData.val() === 'host' && (data.val() === 'host' || newData.parent().parent().parent().child('created').val() !== data.parent().parent().parent().child('created').val()))"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "contentType": {
+          ".write": "auth != null && root.child('sessions').child($code).child('users').child(auth.uid).child('role').val() === 'host'",
+          ".validate": "newData.val() === 'movies' || newData.val() === 'tv'"
+        },
+        "filtersLocked": {
+          ".write": "auth != null && root.child('sessions').child($code).child('users').child(auth.uid).child('role').val() === 'host'",
+          ".validate": "newData.isBoolean()"
+        },
+        "picks": {
+          ".write": "auth != null && root.child('sessions').child($code).child('users').child(auth.uid).child('role').val() === 'host'",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          }
+        },
+        "filters": {
+          ".write": "auth != null && root.child('sessions').child($code).child('users').child(auth.uid).child('role').val() === 'host'",
+          "region": {
+            ".validate": "newData.isString() && newData.val().length <= 2"
+          },
+          "newest": {
+            ".validate": "newData.isBoolean()"
+          },
+          "parentalControl": {
+            ".validate": "newData.isBoolean()"
+          },
+          "yearFrom": {
+            ".validate": "newData.isNumber()"
+          },
+          "yearTo": {
+            ".validate": "newData.isNumber()"
+          },
+          "minRating": {
+            ".validate": "newData.isNumber()"
+          },
+          "person": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "genres": {
+            "$i": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            }
+          },
+          "streamers": {
+            "$i": {
+              ".validate": "newData.isNumber()"
+            }
+          },
+          "seasons": {
+            "$i": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            }
+          },
+          "statuses": {
+            "$i": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "swipes": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('sessions').child($code).child('users').child(auth.uid).exists()",
+            "$title": {
+              ".validate": "newData.val() === 'right' || newData.val() === 'left' || newData.val() === 'seen'"
+            }
+          }
+        },
+        "matches": {
+          ".write": "auth != null && root.child('sessions').child($code).child('users').child(auth.uid).exists()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          }
+        },
+        "watched": {
+          "$title": {
+            ".write": "auth != null && root.child('sessions').child($code).child('users').child(auth.uid).exists()",
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "stars": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('sessions').child($code).child('users').child(auth.uid).exists()",
+            "$title": {
+              ".validate": "newData.isNumber() && newData.val() >= 0.5 && newData.val() <= 5"
+            }
+          }
+        },
+        "tonight": {
+          ".write": "auth != null && root.child('sessions').child($code).child('users').child(auth.uid).exists() && (!newData.exists() || newData.child('by').val() === auth.uid)",
+          ".validate": "newData.hasChildren(['title', 'by', 'at'])",
+          "title": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "by": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "at": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 600000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "notified": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('sessions').child($code).child('users').child(auth.uid).exists()",
+            "$once": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "mates": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$mate": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/) && root.child('sessions').child(newData.val()).child('users').child(auth.uid).exists() && root.child('sessions').child(newData.val()).child('users').child($mate).exists()"
+        }
+      }
+    },
+    "invites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$code": {
+          ".write": "auth != null && (auth.uid === $uid ? !newData.exists() : (newData.child('by').val() === auth.uid && root.child('mates').child($uid).child(auth.uid).exists() && (!data.exists() || data.child('by').val() === auth.uid || data.child('at').val() < now - 86400000) && root.child('sessions').child($code).child('users').child(auth.uid).exists()))",
+          ".validate": "newData.hasChildren(['by', 'from', 'contentType', 'at'])",
+          "by": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "from": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "contentType": {
+            ".validate": "newData.val() === 'movies' || newData.val() === 'tv'"
+          },
+          "at": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 600000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "push": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('mates').child($uid).child(auth.uid).exists())",
+        "$device": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['endpoint', 'p256dh', 'auth', 'at'])",
+          "endpoint": {
+            ".validate": "newData.isString() && newData.val().beginsWith('https://') && newData.val().length <= 1000"
+          },
+          "p256dh": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "auth": {
+            ".validate": "newData.isString() && newData.val().length <= 50"
+          },
+          "at": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 600000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "pairings": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "ratings": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

@@ -29,7 +29,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword,
          signOut, updateProfile, sendPasswordResetEmail,
          updatePassword, reauthenticateWithCredential, EmailAuthProvider }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getDatabase, ref, get, set, update, onValue, off, runTransaction }
+import { getDatabase, ref, get, set, update, onValue, off }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const firebaseConfig = {
@@ -80,13 +80,8 @@ window._fbDb = {
     catch(e) { console.warn('fbSet error:', path, e.code || e.message); return false; }
   },
   update: async (path, data) => {
-    try { await update(ref(db, path), data); }
-    catch(e) { console.warn('fbUpdate error:', path, e.code || e.message); }
-  },
-  // Writes only if isFree(what is there now). Resolves to whether it was written.
-  claim: async (path, data, isFree) => {
-    const result = await runTransaction(ref(db, path), current => isFree(current) ? data : undefined);
-    return result.committed;
+    try { await update(ref(db, path), data); return true; }
+    catch(e) { console.warn('fbUpdate error:', path, e.code || e.message); return false; }
   },
   listen: (path, callback) => {
     const r = ref(db, path);
@@ -1372,12 +1367,12 @@ function fbListen(path, callback){
   catch(e){ console.warn('fbListen:', path, e.message); return ()=>{}; }
 }
 
-// true: written. false: something else is there. null: no answer from Firebase.
-async function fbClaim(path, data, isFree){
+// true: written. false: refused. null: no answer from Firebase.
+async function fbTry(write){
   let timer;
-  const timeout=new Promise((_,reject)=>{ timer=setTimeout(()=>reject(new Error('timed out')),10000); });
-  try{ return await Promise.race([_db().claim(path, encodeKeys(data), isFree), timeout]); }
-  catch(e){ console.warn('fbClaim:', path, e.message); return null; }
+  const timeout=new Promise(resolve=>{ timer=setTimeout(()=>resolve(null),10000); });
+  try{ return await Promise.race([write(_db()), timeout]); }
+  catch(e){ console.warn('fbTry:', e.message); return null; }
   finally{ clearTimeout(timer); }
 }
 
@@ -1625,8 +1620,11 @@ function getFilteredMovies(){
 function initAuth(){
   if(window._fbAuth && window._fbDb){
     window._fbAuth.onAuthStateChanged(user=>{
-      AUTH = user; S.together=[]; S.togetherLoaded=false;
+      const before=AUTH?.uid||storeGet('owner');
+      if(before&&before!==user?.uid){ forgetPerson(); return; }
+      AUTH = user;
       if(user){
+        storeSet('owner',user.uid);
         listenForInvites(user.uid);
         loadPush();
         if(!_signingUp) enterApp();
@@ -1654,6 +1652,15 @@ function initAuth(){
   });
   window.addEventListener('pagehide', _emergencySave);
   }
+}
+
+// Phones get shared, so nothing of the last person may stay: not on the phone, not on screen, and no notifications.
+// The reload also clears everything this page still holds in memory.
+async function forgetPerson(){
+  AUTH=null; // so nothing is saved under the wrong name on the way out
+  await dropPushSubscription();
+  try{ localStorage.clear(); }catch(e){ console.warn('forgetPerson:',e.message); }
+  location.reload();
 }
 
 function enterApp(){
@@ -1907,10 +1914,12 @@ async function hostSession(){
   const session={
     mode:S.mode, contentType:S.contentType, maxMembers:S.mode==='family'?6:2,
     users:S.members, filters:sessionFilters(), filtersLocked:false, created:Date.now(),
+    open:S.mode, // who may still join, false once it is full
   };
-  const isFree=old=>!old||Date.now()-old.created>SESSION_EXPIRY_MS;
   for(let tries=0;tries<20;tries++){
-    const code=genCode(), claimed=await fbClaim(`/sessions/${code}`,session,isFree);
+    const code=genCode(), old=await fbGet(`/sessions/${code}`);
+    if(old&&Date.now()-old.created<SESSION_EXPIRY_MS) continue;
+    const claimed=await fbTry(db=>db.set(`/sessions/${code}`,encodeKeys(session))); // refused when the code is taken
     if(claimed===null) break;
     if(!claimed) continue;
     S.code=code; rememberSession(); startSync();
@@ -1924,23 +1933,27 @@ async function joinSession(code=document.getElementById('join-code').value.trim(
   const name=myName();
   if(code.length!==4){ toast('Enter the 4-digit code'); return; }
 
-  // ── Phase 1: Read session — nothing set yet ───────────────────────────
-  const data=await fbGet(`/sessions/${code}`);
-  if(!data){ toast('Session not found'); forgetSession(code); return; }
-  if(S.invites.some(i=>i.code===code)) dismissInvite(code);
-
-  const uid   = AUTH?.uid||`guest_${Date.now()}`;
-  const users = data.users||{};
-  const me    = users[uid]; // set when I'm coming back to this session
-  if(!me&&Object.keys(users).length>=(data.maxMembers||2)){
-    toast(`Session is full (${data.maxMembers||2} max)`); return;
+  // ── Phase 1: Join, unless I'm in it already. Only members can read a session. ──
+  const uid=AUTH.uid;
+  let data=await fbGet(`/sessions/${code}`);
+  const me=data?.users?.[uid]; // set when I'm coming back to this session
+  if(!me){
+    const open=await fbGet(`/sessions/${code}/open`);
+    if(open===null){ toast('Session not found'); forgetSession(code); return; }
+    const joined=open&&await fbTry(db=>db.update(`/sessions/${code}`,
+      {[`users/${uid}`]:{name,role:'member'},...(open==='couples'&&{open:false})}));
+    data=joined&&await fbGet(`/sessions/${code}`);
+    if(!data){ toast(joined===null?'Could not join. Check your connection.':'This session is full or no longer open',3000); return; }
+    if(Object.keys(data.users).length>=data.maxMembers) fbPatch(`/sessions/${code}`,{open:false});
   }
+  if(S.invites.some(i=>i.code===code)) dismissInvite(code);
+  const users=data.users;
   const saved = me ? await fbGet(`/pairings/${uid}/${code}`) : null;
 
   // ── Phase 2: Set local state, restoring my role, likes and matches ────
   resetSession();
   S.myName=name; S.role=me?.role||'member'; S.mode=data.mode||'couples';
-  S.code=code; S.contentType=data.contentType||'movies';
+  S.code=code; S.contentType=data.contentType==='tv'?'tv':'movies';
   receiveFilters(data.filters); S.members={...users,[uid]:{name,role:S.role}};
   S.mySwipes=data.swipes?.[uid]||{};
   S.matches=saved?.matches||[]; S.seenMatches=new Set(S.matches);
@@ -1950,7 +1963,7 @@ async function joinSession(code=document.getElementById('join-code').value.trim(
     S.partnerName=users[other]?.name||(S.role==='host'?'':'Host');
   }
   rememberSession();
-  await fbPatch(`/sessions/${code}/users`,{[uid]:{name,role:S.role}});
+  if(me&&me.name!==name) fbPatch(`/sessions/${code}/users`,{[uid]:{name,role:S.role}});
 
   // ── Phase 3: Go to my card if swiping has started, or wait for it ─────
   if(hasPicks(data)){
@@ -2074,7 +2087,7 @@ function startSolo(){
   go('s-filters'); toast('Solo mode — swipe for yourself');
 }
 
-function myName(){ return AUTH?.displayName||AUTH?.email?.split('@')[0]||'Guest'; }
+function myName(){ return (AUTH?.displayName||AUTH?.email?.split('@')[0]||'Guest').slice(0,60); }
 
 // ── Inviting people ────────────────────────────────────────────────────────
 const INVITE_LIFE_MS = 24 * 60 * 60 * 1000;
@@ -2140,6 +2153,12 @@ async function loadInvitePeople(){
     ).join('')+'</div>';
 }
 
+// Only people I had a session with can invite me or notify me, so I keep a list of them under /mates
+const _mates=new Set();
+function addMates(code,users){
+  Object.keys(users).filter(uid=>uid!==AUTH.uid&&!_mates.has(uid)).forEach(uid=>{ _mates.add(uid); fbSet(`/mates/${AUTH.uid}/${uid}`,code); });
+}
+
 async function invitePerson(uid){
   const sent=await fbSet(`/invites/${uid}/${S.code}`,
     {by:AUTH.uid,from:S.myName.slice(0,30),contentType:S.contentType,at:Date.now()});
@@ -2158,8 +2177,9 @@ async function inviteInApp(btn){
 function listenForInvites(uid){
   stopInvites();
   S._unsubscribeInvites=fbListen(`/invites/${uid}`,data=>{
-    S.invites=Object.entries(data||{}).map(([code,invite])=>({...invite,code}))
-      .filter(i=>INVITE_CODE.test(i.code)&&Date.now()-i.at<INVITE_LIFE_MS).sort((a,b)=>b.at-a.at);
+    const invites=Object.entries(data||{}).map(([code,invite])=>({...invite,code})), current=i=>INVITE_CODE.test(i.code)&&Date.now()-i.at<INVITE_LIFE_MS;
+    S.invites=invites.filter(current).sort((a,b)=>b.at-a.at);
+    invites.filter(i=>!current(i)).forEach(i=>fbSet(`/invites/${uid}/${i.code}`,null));
     renderInvites();
   });
 }
@@ -2188,6 +2208,8 @@ async function loadPush(){
   renderPush();
 }
 
+const DEVICE_LIFE_MS = 60 * 24 * 60 * 60 * 1000; // a phone that did not open the app for this long is forgotten
+
 // Phones change their address now and then, so this runs every time the app opens
 async function savePushDevice(){
   const uid=AUTH?.uid, id=storeGet('push_device')?.id||crypto.randomUUID();
@@ -2197,6 +2219,9 @@ async function savePushDevice(){
     const {endpoint,keys}=(await pushManager.subscribe({userVisibleOnly:true,applicationServerKey:S.pushKey})).toJSON();
     if(!uid||!await fbSet(`/push/${uid}/${id}`,{endpoint,p256dh:keys.p256dh,auth:keys.auth,at:Date.now()})) return false;
     storeSet('push_device',{uid,id});
+    const mine=await fbGet(`/push/${uid}`)||{};
+    Object.entries(mine).filter(([other,d])=>other!==id&&(d.endpoint===endpoint||Date.now()-d.at>DEVICE_LIFE_MS))
+      .forEach(([other])=>fbSet(`/push/${uid}/${other}`,null));
     return true;
   }catch(e){
     console.warn('push:',e.message);
@@ -2208,6 +2233,7 @@ async function dropPushSubscription(){
   try{
     const registration=await navigator.serviceWorker.getRegistration();
     await (await registration?.pushManager.getSubscription())?.unsubscribe();
+    (await registration?.getNotifications?.())?.forEach(shown=>shown.close());
   }catch(e){ console.warn('push:',e.message); }
 }
 
@@ -2364,7 +2390,7 @@ function normalizeFilters(f){
   return {
     genres:normalizeGenres(f.genres), newest:!!f.newest,
     yearFrom:f.yearFrom||YEAR_MIN, yearTo:f.yearTo||YEAR_MAX, minRating:f.minRating??7,
-    person:f.person||'',
+    person:typeof f.person==='string'?f.person:'',
     streamers:Array.isArray(f.streamers)?f.streamers.map(Number):[],
     parentalControl:!!f.parentalControl,
     seasons:Array.isArray(f.seasons)?f.seasons:[],
@@ -2388,6 +2414,7 @@ function handleSync(data){
     const others=Object.keys(data.users).filter(uid=>uid!==myUid);
     const joined=others.find(uid=>!S.members[uid]);
     S.members=data.users;
+    addMates(S.code,data.users);
     if(S.mode==='couples'&&others.length) S.partnerName=data.users[others[0]].name;
     if(S.screen==='s-waiting') updateWaiting(data.mode,data.users,data.maxMembers||2);
     if(joined&&S.role==='host'&&S.screen==='s-filters') toast(`${data.users[joined].name} joined`);
@@ -2774,41 +2801,18 @@ async function getPoster(title,year,embeddedUrl){
   }catch(e){ S.tmdbCache[k]=null; return null; }
 }
 
-// Persistent streaming cache stored in Firebase
-// Path: /streamingCache/{safeKey}/{region}
-// "one lookup per movie ever" — never re-fetches if data exists in Firebase
-
-function _streamingCacheKey(title, year){
-  // Safe key for Firebase path — no special chars
-  return `${title}_${year}`.replace(/[^a-zA-Z0-9_]/g,'_').substring(0,60);
-}
-
+// Asks TMDB each time the app is used, so it stays up to date. What people look at is not stored anywhere.
 async function fetchAndShowStreaming(title, year, sectionId){
   if(!CFG.tmdbKey) return;
   const section = document.getElementById(sectionId);
   if(!section) return;
 
   const memKey  = `${title}-${year}-${S.region}`;
-  const fbKey   = _streamingCacheKey(title, year);
-
-  // 1. Check in-memory cache first (fastest — same session)
   if(S.streamingCache[memKey] !== undefined){
     renderStreamingHTML(S.streamingCache[memKey], section);
     return;
   }
 
-  // 2. Check Firebase persistent cache
-  try{
-    const cached = await fbGet(`/streamingCache/${fbKey}/${S.region}`);
-    if(cached !== null){
-      // null means "looked up before, nothing found" — still valid cache
-      S.streamingCache[memKey] = cached;
-      renderStreamingHTML(cached || null, section);
-      return;
-    }
-  }catch(e){}
-
-  // 3. Not cached anywhere — fetch from TMDB
   try{
     const sr = await fetch(
       `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(title)}&year=${year}&api_key=${CFG.tmdbKey}`
@@ -2817,9 +2821,7 @@ async function fetchAndShowStreaming(title, year, sectionId){
     const tmdbId = sd.results?.[0]?.id;
 
     if(!tmdbId){
-      // Cache the miss so we never ask again
       S.streamingCache[memKey] = null;
-      await fbSet(`/streamingCache/${fbKey}/${S.region}`, 'NONE');
       renderStreamingHTML(null, section);
       return;
     }
@@ -2830,9 +2832,7 @@ async function fetchAndShowStreaming(title, year, sectionId){
     const d  = await r.json();
     const region = d['watch/providers']?.results?.[S.region] || null;
 
-    // Store in memory + Firebase
     S.streamingCache[memKey] = region;
-    await fbSet(`/streamingCache/${fbKey}/${S.region}`, region || 'NONE');
     renderStreamingHTML(region, section);
 
   }catch(e){
@@ -2935,8 +2935,7 @@ function renderStreamingFromLocal(movie, containerId){
 }
 
 function renderStreamingHTML(region,section){
-  // 'NONE' is our sentinel meaning "looked up, nothing found"
-  if(!region || region === 'NONE'){ section.style.display='none'; return; }
+  if(!region){ section.style.display='none'; return; }
   const flat=region.flatrate||[], rent=region.rent||[], buy=region.buy||[], link=region.link||'';
   if(!flat.length&&!rent.length&&!buy.length){ section.style.display='none'; return; }
   section.style.display='block';
@@ -3127,10 +3126,9 @@ function undoSwipe(){
 function isMatch(likes,total,mode){ return likes>=2&&(mode!=='family'||likes>total/2); }
 function recordMatches(titles){
   titles.forEach(title=>{ S.seenMatches.add(title); if(!S.matches.includes(title)) S.matches.push(title); });
-  saveMatches(); savePairingData();
+  savePairingData();
   fbPatch(`/sessions/${S.code}`,{matches:S.matches});
 }
-async function saveMatches(){ await storeSet('all_matches',S.matches); }
 function updateMatchCount(){ document.getElementById('match-count').textContent=S.matches.length; }
 
 function pairingId(a,b){ return [a,b].sort().join('_'); }
@@ -3507,6 +3505,7 @@ async function loadTogether(){
   const playedAt=r=>r.mine?.lastPlayed||r.live?.created||0;
   S.together=records.filter(r=>r.mine||r.live).sort((a,b)=>playedAt(b)-playedAt(a));
   S.togetherLoaded=true;
+  S.together.filter(r=>r.live).forEach(({code,live})=>addMates(code,live.users));
   S.together.filter(r=>r.mine&&r.live).forEach(({code,mine,live})=>{
     const kept=({watched,stars})=>({watched:watched||null,stars:stars||null});
     if(JSON.stringify(kept(live))===JSON.stringify(kept(mine))) return;
@@ -4373,8 +4372,6 @@ document.addEventListener('keydown',e=>{
 // 20. INIT
 // ═══════════════════════════════════════════════════════════════════════════
 async function init(){
-  const saved=await storeGet('all_matches');
-  if(saved) S.matches=saved;
   updateMatchCount();
   useMyServices();
   readInviteLink();

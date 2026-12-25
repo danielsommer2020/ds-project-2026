@@ -30,6 +30,7 @@ function fakeElement() {
 
 // Runs the app's real script against a stand-in page and records the HTML it writes.
 export function loadApp({ database = {}, movies = [], shows = [], globals = {} } = {}) {
+  const stored = structuredClone(database);
   const byId = new Map();
   const created = [];
   const app = vm.createContext({
@@ -57,9 +58,14 @@ export function loadApp({ database = {}, movies = [], shows = [], globals = {} }
       querySelectorAll: () => [],
     },
     _fbDb: {
-      get: async (path) => structuredClone(database[path] ?? null),
-      set: async () => {},
-      update: async () => {},
+      get: async (path) => structuredClone(stored[path] ?? null),
+      set: async () => true,
+      // Joining a session is the one change that later reads have to see
+      update: async (path, data) => {
+        const [, uid] = Object.keys(data)[0].match(/^users\/(.+)/) ?? [];
+        if (uid) stored[path].users[uid] = data[`users/${uid}`];
+        return true;
+      },
     },
     ...globals,
   });
