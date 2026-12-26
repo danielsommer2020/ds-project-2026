@@ -1538,31 +1538,35 @@ function backToSwiping(){
 // ═══════════════════════════════════════════════════════════════════════════
 // 3. DATA LOADING
 // ═══════════════════════════════════════════════════════════════════════════
+// The library comes with the app. GitHub has a copy for when that fails
+const LIBRARY = ['','https://raw.githubusercontent.com/danielsommer2020/ds-project-2026/main/'];
+async function loadTitles(file,list){
+  for(const place of LIBRARY){
+    try{
+      const r=await fetch(place+file,{signal:AbortSignal.timeout?.(30000)});
+      (await r.json()).forEach(m=>list.push(m));
+      return;
+    }catch(e){ console.warn(`${file}:`,e.message); }
+  }
+}
+
+// Returns false, with a way to try again, when the library could not be loaded
 async function loadMovieData(){
-  const statusEl = document.getElementById('loading-status');
-  const setStatus = t=>{ if(statusEl) statusEl.textContent = t; };
-
-  // Data files served from GitHub raw CDN — no bandwidth cost on any host
-  const GITHUB_RAW = 'https://raw.githubusercontent.com/danielsommer2020/ds-project-2026/main';
-
-  await Promise.allSettled([
-    fetch(`${GITHUB_RAW}/movies.json`)
-      .then(r=>r.json())
-      .then(d=>{ d.forEach(m=>MOVIES.push(m)); setStatus(`${MOVIES.length.toLocaleString()} movies loaded`); })
-      .catch(e=>console.warn('movies.json:', e.message)),
-    fetch(`${GITHUB_RAW}/tvshows.json`)
-      .then(r=>r.json())
-      .then(d=>{ d.forEach(s=>TV_SHOWS.push(s)); })
-      .catch(e=>console.warn('tvshows.json:', e.message)),
-  ]);
+  const loader = document.getElementById('s-loading');
+  await Promise.all([loadTitles('movies.json',MOVIES),loadTitles('tvshows.json',TV_SHOWS)]);
+  if(!MOVIES.length||!TV_SHOWS.length){
+    loader.lastElementChild.innerHTML=`<div style="text-align:center"><p style="margin-bottom:16px">The movies didn't load. Check your internet connection.</p>
+      <button class="btn btn-primary" onclick="location.reload()">Try again</button></div>`;
+    return false;
+  }
   nameTitles();
 
-  setStatus(`${MOVIES.length.toLocaleString()} movies · ${TV_SHOWS.length.toLocaleString()} TV shows`);
+  document.getElementById('loading-status').textContent=`${MOVIES.length.toLocaleString()} movies · ${TV_SHOWS.length.toLocaleString()} TV shows`;
   setTimeout(()=>{
-    const loader = document.getElementById('s-loading');
-    if(loader){ loader.style.opacity='0'; loader.style.transition='opacity 0.4s';
-      setTimeout(()=>loader.style.display='none', 400); }
+    loader.style.opacity='0'; loader.style.transition='opacity 0.4s';
+    setTimeout(()=>loader.style.display='none', 400);
   }, 600);
+  return true;
 }
 
 // ── Content helpers ────────────────────────────────────────────────────────
@@ -4466,7 +4470,7 @@ async function init(){
   go(S.inviteCode?'s-invite':'s-auth');
 }
 
-loadMovieData().then(()=>{ init(); initAuth(); });
+loadMovieData().then(loaded=>{ if(loaded){ init(); initAuth(); } });
 
 </script>
 </body>

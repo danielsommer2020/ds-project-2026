@@ -35,6 +35,7 @@ export function loadApp({ database = {}, movies = [], shows = [], globals = {} }
   const created = [];
   const app = vm.createContext({
     addEventListener() {},
+    AbortSignal,
     URL,
     URLSearchParams,
     crypto,
