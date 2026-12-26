@@ -209,6 +209,47 @@
         }
       }
     },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "feedback": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+        "$id": {
+          ".write": "auth != null && ((auth.uid === $uid && !data.exists()) || (!newData.exists() && root.child('admins').child(auth.uid).exists()))",
+          ".validate": "$id.matches(/^m[0-9][0-9]?$/) && newData.hasChildren(['kind', 'name', 'at'])",
+          "kind": {
+            ".validate": "newData.isString() && newData.val().matches(/^(good|ok|bad|like|idea|broken)$/)"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length <= 1000"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 60 && newData.val().length > 0"
+          },
+          "screen": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "phone": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "at": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 600000"
+          },
+          "seen": {
+            ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+            ".validate": "newData.val() === true && auth != null && root.child('admins').child(auth.uid).exists()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "pairings": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",

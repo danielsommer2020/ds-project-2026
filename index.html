@@ -222,7 +222,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .field input::placeholder{color:var(--muted2)}
 
 /* ── HOME SCREEN ── */
-#s-home>div{width:100%;max-width:460px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;
+#s-home>div{width:100%;max-width:460px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px 84px;
   display:flex;flex-direction:column;gap:16px}
 #s-home h1{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.1;text-wrap:balance}
 .home-logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:-.5px}
@@ -627,6 +627,30 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 
 
 
+/* ── FEEDBACK ── */
+#feedback-btn{position:fixed;right:max(14px,calc(50vw - 230px));bottom:calc(77px + env(safe-area-inset-bottom));z-index:40;
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:none;border-radius:22px;background:var(--text);color:var(--bg);
+  font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#feedback-btn .match-badge:empty{display:none}
+#fb-kinds,#inbox-tabs{display:flex;flex-wrap:wrap;gap:8px}
+#fb-kinds button,#inbox-tabs button{min-height:44px;padding:0 15px;border:none;border-radius:22px;background:var(--surface3);color:var(--text);
+  font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+#fb-kinds button[aria-pressed=true],#inbox-tabs button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+#fb-text{display:block;width:100%;min-height:112px;margin:16px 0 12px;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--bg);
+  color:var(--text);font-size:16px;line-height:1.45;font-family:inherit;resize:none}
+#fb-text:focus{border-color:var(--accent)}
+.rate-night{width:100%;border-top:1px solid var(--border);padding-top:16px}
+@media(max-height:700px){.done-card:has(.rate-night) img{display:none}}
+.rate-night strong{display:block;margin-bottom:12px;font-size:16px}
+.rate-night div{display:flex;gap:10px}
+.rate-night button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;border:none;border-radius:16px;
+  background:var(--surface3);color:var(--text);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.inbox-item{background:var(--surface2);border-radius:16px;padding:14px 6px 14px 16px}
+.inbox-item p{margin:2px 10px 6px 0;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.inbox-item small{font-size:13px;color:var(--muted)}
+.inbox-kind{padding:4px 10px;border-radius:12px;background:var(--surface3);font-size:12px;font-weight:700}
+.inbox-kind.broken,.inbox-kind.bad{background:#3b1013;color:#ff8a8f}
+
 /* ── DELETE BOTTOM SHEET ── */
 .delete-sheet-overlay{
   position:fixed;inset:0;background:rgba(0,0,0,.6);
@@ -714,6 +738,13 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <!-- Notifications: filled by renderPush() -->
     <div id="profile-push"></div>
 
+    <div class="profile-section">
+      <h3>Feedback</h3>
+      <p class="text-muted text-sm" style="margin-bottom:14px">Got an idea, or did something break? Daniel, who makes MovieMatch, reads every message.</p>
+      <button class="btn btn-secondary btn-full" onclick="openFeedback()">Send feedback</button>
+      <button class="btn btn-primary btn-full" id="inbox-btn" style="display:none;margin-top:10px" onclick="go('s-feedback')"></button>
+    </div>
+
     <!-- Change Password (email users only) -->
     <div class="profile-section" id="profile-password-section">
       <h3>Change Password</h3>
@@ -739,6 +770,18 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       <button class="f-link" style="margin-top:16px;color:#ff6b6b" onclick="confirmDeleteAccount()">Delete my account</button>
     </div>
 
+  </div>
+</div>
+
+<!-- FEEDBACK INBOX: only the developer gets here -->
+<div id="s-feedback" class="screen hidden">
+  <div class="page-head">
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
+    <div><h1>Feedback</h1><p class="text-muted text-sm">Only you can see this</p></div>
+  </div>
+  <div class="stack" style="width:100%;max-width:480px;margin:0 auto;padding:16px 20px 40px">
+    <div id="inbox-tabs"></div>
+    <div class="stack" id="inbox-list"></div>
   </div>
 </div>
 
@@ -820,6 +863,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
       <p class="text-muted text-sm" id="home-no-matches">Titles you both like show up here.</p>
     </div>
   </div>
+  <button id="feedback-btn" onclick="S.inbox?go('s-feedback'):openFeedback()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Feedback<span class="match-badge" id="feedback-badge"></span></button>
 </div>
 
 <!-- INVITE LINK OPENED -->
@@ -1039,6 +1084,18 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   </div>
 </div>
 
+<!-- SEND FEEDBACK -->
+<div class="delete-sheet-overlay" id="feedback-sheet" onclick="closeFeedback()" inert>
+  <div class="delete-sheet watched-sheet" role="dialog" aria-labelledby="fb-title" onclick="event.stopPropagation()">
+    <h2 id="fb-title" style="margin-bottom:16px"></h2>
+    <div id="fb-kinds"></div>
+    <textarea id="fb-text" maxlength="1000" aria-labelledby="fb-title" oninput="drawFeedback()"></textarea>
+    <p class="text-muted text-sm">Your name, phone type and the last screen you used are sent too.</p>
+    <button class="btn btn-primary btn-full" id="fb-send-btn" onclick="submitFeedback()">Send</button>
+    <button class="btn btn-outline btn-full" id="fb-close-btn" onclick="closeFeedback()"></button>
+  </div>
+</div>
+
 <!-- HISTORY -->
 <div id="s-history" class="screen hidden">
   <div class="header">
@@ -1210,7 +1267,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   <button data-screen="s-matches" onclick="go('s-matches')">
     <span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 21s-7.5-4.7-9.6-9.2C.7 8 2.9 4 6.7 4c2.2 0 4 1.2 5.3 3 1.3-1.8 3.1-3 5.3-3 3.8 0 6 4 4.3 7.8C19.5 16.3 12 21 12 21z"/></svg><span class="match-badge" id="matches-badge"></span></span>Matches</button>
   <button data-screen="s-profile" onclick="go('s-profile')">
-    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg>Profile</button>
+    <span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg><span class="match-badge" id="profile-badge"></span></span>Profile</button>
 </div></nav>
 
 <!-- TOAST -->
@@ -1316,7 +1373,7 @@ const S = {
   navStack: [], view: null,  // the places goBack() returns to, and what redraws this screen when it has many contents
   drag: {active:false}, undoStack: [],
   // Sync
-  sseSource: null, _pollTimer: null, _unsubscribeSync: null, _unsubscribeInvites: null,
+  sseSource: null, _pollTimer: null, _unsubscribeSync: null, _unsubscribeInvites: null, _unsubscribeInbox: null,
   // Timers
   _filterTimer: null, _saveTimer: null,
   // Cache
@@ -1404,6 +1461,7 @@ const SCREEN_HOOKS = {
   's-history-sessions': ()=>{},  // populated by openPartnerFolder()
   's-profile':        ()=>openProfileScreen(),
   's-discover':       ()=>openDiscover(),
+  's-feedback':       ()=>openInbox(),
 };
 
 // Nothing comes before these, so Back never leaves them
@@ -1424,7 +1482,8 @@ function _goRender(id){
     el.scrollTop = 0;
     S.screen = id;
   }
-  hideMatch(); closeMoreFilters(); closeWatchedSheet();
+  if(SCREEN_NAMES[id]) S.lastScreen=SCREEN_NAMES[id];
+  hideMatch(); closeMoreFilters(); closeWatchedSheet(); closeFeedback();
   const app=document.getElementById('app');
   app.classList.toggle('tabbed',TABS.includes(id));
   app.classList.toggle('at-tab',TABS.includes(id)&&S.navStack.length<2); // the tabs lead home, so these need no button for it
@@ -1496,7 +1555,7 @@ const ON_ANDROID = /Android/.test(navigator.userAgent);
 function sheetOpen(id){ return document.getElementById(id).classList.contains('visible'); }
 
 function backSteps(){
-  const open=[sheetOpen('delete-sheet-overlay'),sheetOpen('more-filters'),sheetOpen('watched-sheet'),!!_currentMatch,S.screen==='s-swipe'&&S.flipped];
+  const open=[sheetOpen('delete-sheet-overlay'),sheetOpen('more-filters'),sheetOpen('watched-sheet'),sheetOpen('feedback-sheet'),!!_currentMatch,S.screen==='s-swipe'&&S.flipped];
   // On Android one more step, so that home can ask before the app closes
   const ask=ON_ANDROID&&!_closing&&(S.screen==='s-home'||S.navStack.length>0);
   return S.navStack.length+open.filter(Boolean).length+(ask?1:0);
@@ -1506,6 +1565,7 @@ function stepBack(){
   if(sheetOpen('delete-sheet-overlay')) hideDeleteSheet();
   else if(sheetOpen('more-filters')) closeMoreFilters();
   else if(sheetOpen('watched-sheet')) closeWatchedSheet();
+  else if(sheetOpen('feedback-sheet')) closeFeedback();
   else if(_currentMatch) hideMatch();
   else if(S.screen==='s-swipe'&&S.flipped) toggleFlip(document.querySelector('#card-stack .card.flipped'));
   else if(S.navStack.length) goBack();
@@ -1643,6 +1703,7 @@ function initAuth(){
         storeSet('owner',user.uid);
         listenForInvites(user.uid);
         loadPush();
+        loadInbox(user.uid);
         if(!_signingUp) enterApp();
         // Silently refresh recent sessions in background (7 day window)
         // Slight delay so app UI loads first
@@ -1776,7 +1837,7 @@ async function forgotPassword(){
 async function signOutUser(){
   if(!confirm('Sign out of MovieMatch?')) return;
   await stopPush();
-  stopSync(); stopInvites(); resetSession(); await window._fbAuth.signOut();
+  stopSync(); stopInvites(); S._unsubscribeInbox?.(); resetSession(); await window._fbAuth.signOut();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1930,7 +1991,7 @@ async function eraseMyData(){
     ...Object.keys(devices).map(id=>erase(`/push/${uid}/${id}`)),
   ]);
   if(![...left,...gone].every(Boolean)) return false;
-  return (await Promise.all(['ratings','pairings','users'].map(place=>erase(`/${place}/${uid}`)))).every(Boolean);
+  return (await Promise.all(['feedback','ratings','pairings','users'].map(place=>erase(`/${place}/${uid}`)))).every(Boolean);
 }
 
 function showPwError(msg){
@@ -3062,6 +3123,7 @@ function endCard(){
     ${alone?'<button class="btn btn-primary btn-full" onclick="sendInvite()">Send invite link</button>':''}
     ${isGuest()?`<p>${esc(host)} can add ${PICKS} more.</p>`
       :`<button class="btn ${n||alone||behind.length?'btn-secondary':'btn-primary'} btn-full" onclick="morePicks(this)">${PICKS} more titles</button>`}
+    ${alone||behind.length?'':rateNightHTML()}
   </div>`;
 }
 
@@ -4459,7 +4521,123 @@ function showTitles(title,about,titles,source){
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 19. TOAST & KEYBOARD
+// 19. FEEDBACK
+// ═══════════════════════════════════════════════════════════════════════════
+// Everyone writes to /feedback/{uid}. Only people listed under /admins can read it all, and that list
+// can only be changed in the Firebase console.
+const FEEDBACK = {like:'I like this',idea:'I have an idea',broken:'Something broke'};
+const RATINGS  = {bad:['Not great','M8.5 16c2-2 5-2 7 0'],ok:['OK','M8.5 15.2h7'],good:['Loved it','M8 14c1.8 3 6.2 3 8 0']};
+const FEEDBACK_MAX = 100; // unread and kept messages per person, as in the database rules
+const RATE_EVERY_MS = 14 * 24 * 60 * 60 * 1000; // how often one person gets asked how it was
+const RATE_OPEN_MS  = 60 * 60 * 1000;           // how long the question stays
+const SCREEN_NAMES = {'s-swipe':'Swiping','s-filters':'Filters','s-discover':'Discover','s-matches':'Matches','s-pick':'Pick for us',
+  's-waiting':'Invite','s-history':'History','s-history-list':'History','s-history-sessions':'History','s-recommendations':'Title lists'};
+
+let _feedbackKind = '';
+let _rating       = ''; // the answer to "How was picking tonight?" that this form belongs to
+
+function openFeedback(rating=''){
+  _rating=rating; _feedbackKind=rating?'':'idea';
+  document.getElementById('fb-title').textContent=rating?'What would make it better?':'Tell Daniel what you think';
+  document.getElementById('fb-close-btn').textContent=rating?'Skip':'Cancel';
+  setShown('fb-kinds',!rating);
+  drawFeedback();
+  const sheet=document.getElementById('feedback-sheet');
+  sheet.inert=false; sheet.classList.add('visible');
+  syncHistory();
+}
+function setFeedbackKind(kind){ _feedbackKind=kind; drawFeedback(); }
+function drawFeedback(){
+  drawChoices('fb-kinds',Object.entries(FEEDBACK),setFeedbackKind,kind=>kind===_feedbackKind);
+  document.getElementById('fb-send-btn').disabled=!document.getElementById('fb-text').value.trim();
+}
+// A rating still counts when the form is closed without a word
+function closeFeedback(){
+  const sheet=document.getElementById('feedback-sheet'), rating=_rating;
+  if(!sheetOpen('feedback-sheet')) return;
+  sheet.inert=true; sheet.classList.remove('visible');
+  _rating='';
+  if(rating) sendFeedback(rating);
+}
+
+async function submitFeedback(){
+  const box=document.getElementById('fb-text'), btn=document.getElementById('fb-send-btn');
+  btn.disabled=true; btn.textContent='Sending...';
+  const sent=await sendFeedback(_rating||_feedbackKind,box.value.trim());
+  btn.textContent='Send';
+  if(sent){ box.value=''; _rating=''; closeFeedback(); toast('Thanks! Daniel will read it.',3500); }
+  else toast('Could not send it. Please try again later.',3500);
+  drawFeedback();
+}
+async function sendFeedback(kind,text){
+  const place=`/feedback/${AUTH.uid}`, before=await fbGet(place)||{};
+  const free=Array.from({length:FEEDBACK_MAX},(_,i)=>`m${i}`).find(id=>!before[id]);
+  if(!free) return false;
+  const phone=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':ON_ANDROID?'Android':'Computer';
+  const message={kind,name:myName(),at:Date.now(),phone,screen:S.lastScreen||'Home'};
+  if(text) message.text=text;
+  return fbTry(db=>db.set(`${place}/${free}`,message));
+}
+
+// ── "How was picking tonight?" at the end of a list ──
+function rateNightHTML(){
+  const asked=storeGet('rate_night'), since=Date.now()-(asked?.at||0);
+  if(asked?.done?since<RATE_EVERY_MS:since>RATE_OPEN_MS&&since<RATE_EVERY_MS) return '';
+  if(since>=RATE_EVERY_MS) storeSet('rate_night',{at:Date.now()});
+  return `<div class="rate-night" id="rate-night"><strong>How was picking tonight?</strong><div>${Object.entries(RATINGS).map(([kind,[label,mouth]])=>
+    `<button onclick="rateNight('${kind}')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.6v.4M15 9.6v.4"/><path d="${mouth}"/></svg>${label}</button>`).join('')}</div></div>`;
+}
+function rateNight(kind){
+  storeSet('rate_night',{at:Date.now(),done:true});
+  document.getElementById('rate-night').innerHTML='<strong>Thanks for telling us!</strong>';
+  if(kind==='good') sendFeedback(kind); else openFeedback(kind);
+}
+
+// ── The developer's inbox ──
+const _fresh = new Set(); // unread when I opened the inbox, so they stay under New until I leave
+let _inboxTab = '';
+
+async function loadInbox(uid){
+  if(!await fbGet(`/admins/${uid}`)) return;
+  S._unsubscribeInbox?.();
+  S._unsubscribeInbox=fbListen('/feedback',data=>{
+    S.inbox=Object.entries(data||{}).flatMap(([from,messages])=>Object.entries(messages).map(([id,m])=>({...m,path:`/feedback/${from}/${id}`}))).sort((a,b)=>b.at-a.at);
+    if(S.screen==='s-feedback') drawInbox();
+    drawInboxBadges();
+  });
+}
+function drawInboxBadges(){
+  const unread=S.inbox.filter(m=>!m.seen).length;
+  ['feedback-badge','profile-badge'].forEach(id=>{ document.getElementById(id).textContent=unread>99?'99+':unread||''; });
+  document.getElementById('inbox-btn').textContent=unread?`Open your inbox (${unread} new)`:'Open your inbox';
+  setShown('inbox-btn',true);
+}
+function openInbox(){
+  _fresh.clear();
+  _inboxTab=S.inbox?.some(m=>!m.seen)?'new':'all';
+  drawInbox();
+}
+function setInboxTab(tab){ _inboxTab=tab; drawInbox(); }
+function drawInbox(){
+  const unread=(S.inbox||[]).filter(m=>!m.seen);
+  unread.forEach(m=>{ _fresh.add(m.path); m.seen=true; fbSet(`${m.path}/seen`,true); });
+  const tabs={new:['New',m=>_fresh.has(m.path)],all:['All',()=>true],idea:['Ideas',m=>m.kind==='idea'],broken:['Broken',m=>m.kind==='broken']};
+  const pick=tab=>(S.inbox||[]).filter(tabs[tab][1]);
+  drawChoices('inbox-tabs',Object.entries(tabs).map(([tab,[label]])=>[tab,`${label} ${pick(tab).length}`]),setInboxTab,tab=>tab===_inboxTab);
+  document.getElementById('inbox-list').innerHTML=pick(_inboxTab).map(m=>`<div class="inbox-item">
+    <div class="f-row"><strong>${esc(m.name)}</strong><span style="display:flex;align-items:center"><span class="inbox-kind ${esc(m.kind)}">${esc({...FEEDBACK,like:'Likes it',idea:'Idea'}[m.kind]||RATINGS[m.kind]?.[0]||m.kind)}</span>
+      <button class="icon-btn" aria-label="Delete this message" data-path="${esc(m.path)}" onclick="deleteFeedback(this.dataset.path)">✕</button></span></div>
+    ${m.text?`<p>${esc(m.text)}</p>`:''}<small>${esc([m.screen,m.phone,dayOf(m.at)].filter(Boolean).join(', '))}</small></div>`).join('')
+    ||'<p class="text-muted">Nothing here yet.</p>';
+}
+function deleteFeedback(path){
+  showDeleteSheet('Delete this message?','It is removed from your inbox for good.',async ()=>{
+    if(!await fbTry(db=>db.set(path,null))) toast('Could not delete it. Please try again later.',3500);
+  },'Delete');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// 20. TOAST & KEYBOARD
 // ═══════════════════════════════════════════════════════════════════════════
 function toast(msg,dur=2200){
   const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
@@ -4476,7 +4654,7 @@ document.addEventListener('keydown',e=>{
 });
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 20. INIT
+// 21. INIT
 // ═══════════════════════════════════════════════════════════════════════════
 async function init(){
   updateMatchCount();

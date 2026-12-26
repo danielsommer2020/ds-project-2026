@@ -119,7 +119,7 @@ test('every database rule asks for a signed-in person, and unknown places are cl
     }
   })(rules);
   assert.ok(checked > 20);
-  assert.deepEqual(Object.keys(rules).toSorted(), ['invites', 'mates', 'pairings', 'push', 'ratings', 'sessions', 'users']);
+  assert.deepEqual(Object.keys(rules).toSorted(), ['admins', 'feedback', 'invites', 'mates', 'pairings', 'push', 'ratings', 'sessions', 'users']);
 });
 
 test('the security headers allow every place the app uses', () => {
@@ -177,7 +177,7 @@ test('deleting my account removes everything about me and leaves the others thei
     'users/me': null, 'swipes/me': null, 'stars/me': null, 'notified/me': null, tonight: null, open: false,
   }); // fmt: skip
   const erased = plain(app.run('writes.filter(([, data]) => data === null).map(([path]) => path)'));
-  assert.deepEqual(erased.slice(-3), ['/ratings/me', '/pairings/me', '/users/me']);
+  assert.deepEqual(erased.slice(-4), ['/feedback/me', '/ratings/me', '/pairings/me', '/users/me']);
   for (const path of ['/mates/me/dan', '/mates/dan/me', '/push/me/phone', '/invites/me/222222', '/invites/dan/567890']) assert.ok(erased.includes(path), path);
   assert.ok(app.run("updates.some(([path]) => path === '/sessions/567890')"));
 });
