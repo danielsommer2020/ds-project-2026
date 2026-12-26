@@ -1,6 +1,8 @@
 name: Checks
 on:
+  # Only the live version. Unfinished work on other branches would send failure emails.
   push:
+    branches: [main]
   pull_request:
   # Pushes made by the weekly bot do not trigger "push", so follow its workflow instead.
   workflow_run:
