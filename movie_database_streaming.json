@@ -10791,7 +10791,7 @@
   {
     "title": "Back to the Future",
     "year": 1985,
-    "genre": "Comedy",
+    "genre": "Sci-Fi",
     "rating": 8.5,
     "director": "Robert Zemeckis",
     "cast": "Michael J. Fox, Christopher Lloyd, Lea Thompson, Crispin Glover",
@@ -14042,7 +14042,7 @@
   {
     "title": "WALL·E",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Andrew Stanton",
     "cast": "Ben Burtt, Elissa Knight, Jeff Garlin, Fred Willard, John Ratzenberger",
@@ -15108,7 +15108,7 @@
   {
     "title": "Zootopia",
     "year": 2016,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Byron Howard, Rich Moore",
     "cast": "Ginnifer Goodwin, Jason Bateman, Idris Elba, J.K. Simmons",
@@ -16042,7 +16042,7 @@
   {
     "title": "Guillermo del Toro's Pinocchio",
     "year": 2022,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Guillermo del Toro, Mark Gustafson",
     "cast": "Gregory Mann, Ewan McGregor, David Bradley, Christoph Waltz",
@@ -23812,7 +23812,7 @@
   {
     "title": "The Nightmare Before Christmas",
     "year": 1993,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Henry Selick",
     "cast": "Chris Sarandon, Catherine O'Hara, William Hickey, Glenn Shadix",
@@ -24851,7 +24851,7 @@
   {
     "title": "Monsters, Inc.",
     "year": 2001,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Pete Docter",
     "cast": "John Goodman, Billy Crystal, Mary Gibbs, Steve Buscemi",
@@ -26746,7 +26746,7 @@
   {
     "title": "Spider-Man: Into the Spider-Verse",
     "year": 2018,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 8.4,
     "director": "Bob Persichetti, Peter Ramsey, Rodney Rothman",
     "cast": "Shameik Moore, Jake Johnson, Hailee Steinfeld, Mahershala Ali",
@@ -27371,7 +27371,7 @@
   {
     "title": "Inside Out 2",
     "year": 2024,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Kelsey Mann",
     "cast": "Amy Poehler, Maya Hawke, Kensington Tallman, Liza Lapira",
@@ -29176,7 +29176,7 @@
   {
     "title": "Up",
     "year": 2009,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 8.3,
     "director": "Pete Docter",
     "cast": "Edward Asner, Jordan Nagai, Christopher Plummer",
@@ -41872,7 +41872,7 @@
   {
     "title": "Lightyear",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 5.8,
     "director": "Angus MacLane",
     "cast": "Chris Evans, Keke Palmer, Peter Sohn, Taika Waititi",
@@ -44206,7 +44206,7 @@
   {
     "title": "Kung Fu Panda",
     "year": 2008,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Mark Osborne, John Stevenson",
     "cast": "Jack Black, Dustin Hoffman, Angelina Jolie, Ian McShane",
@@ -51349,7 +51349,7 @@
   {
     "title": "Treasure Planet",
     "year": 2002,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Ron Clements, John Musker",
     "cast": "Joseph Gordon-Levitt, Brian Murray, David Hyde Pierce, Martin Short",
@@ -51386,7 +51386,7 @@
   {
     "title": "Atlantis: The Lost Empire",
     "year": 2001,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Gary Trousdale, Kirk Wise",
     "cast": "Michael J. Fox, Jim Varney, Corey Burton, Cree Summer",
@@ -51423,7 +51423,7 @@
   {
     "title": "Moana",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Ron Clements, John Musker",
     "cast": "Auli'i Cravalho, Dwayne Johnson, Rachel House, Temuera Morrison",
@@ -51460,7 +51460,7 @@
   {
     "title": "How to Train Your Dragon",
     "year": 2010,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Dean DeBlois, Chris Sanders",
     "cast": "Jay Baruchel, Gerard Butler, Craig Ferguson, America Ferrera",
@@ -51518,7 +51518,7 @@
   {
     "title": "The Adventures of Tintin",
     "year": 2011,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Steven Spielberg",
     "cast": "Jamie Bell, Andy Serkis, Daniel Craig, Simon Pegg",
@@ -52479,7 +52479,7 @@
   {
     "title": "Spider-Man: Across the Spider-Verse",
     "year": 2023,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 8.7,
     "director": "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
     "cast": "Shameik Moore, Hailee Steinfeld, Oscar Isaac, Issa Rae",
@@ -52520,7 +52520,7 @@
   {
     "title": "The Lego Movie",
     "year": 2014,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Phil Lord, Christopher Miller",
     "cast": "Chris Pratt, Will Ferrell, Elizabeth Banks, Will Arnett",
@@ -52574,7 +52574,7 @@
   {
     "title": "Wreck-It Ralph",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Rich Moore",
     "cast": "John C. Reilly, Sarah Silverman, Jack McBrayer, Jane Lynch",
@@ -52611,7 +52611,7 @@
   {
     "title": "Ralph Breaks the Internet",
     "year": 2018,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Phil Johnston, Rich Moore",
     "cast": "John C. Reilly, Sarah Silverman, Taraji P. Henson, Gal Gadot",
@@ -52648,7 +52648,7 @@
   {
     "title": "The Road to El Dorado",
     "year": 2000,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Bibo Bergeron, Don Paul",
     "cast": "Kevin Kline, Kenneth Branagh, Rosie Perez, Armand Assante",
@@ -52679,7 +52679,7 @@
   {
     "title": "Sinbad: Legend of the Seven Seas",
     "year": 2003,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Patrick Gilmore, Tim Johnson",
     "cast": "Brad Pitt, Catherine Zeta-Jones, Michelle Pfeiffer, Joseph Fiennes",
@@ -52706,7 +52706,7 @@
   {
     "title": "The Emperor's New Groove",
     "year": 2000,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Mark Dindal",
     "cast": "David Spade, John Goodman, Eartha Kitt, Patrick Warburton",
@@ -52743,7 +52743,7 @@
   {
     "title": "Raya and the Last Dragon",
     "year": 2021,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Don Hall, Carlos Lopez Estrada",
     "cast": "Kelly Marie Tran, Awkwafina, Gemma Chan, Daniel Dae Kim",
@@ -52780,7 +52780,7 @@
   {
     "title": "Encanto",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Jared Bush, Byron Howard",
     "cast": "Stephanie Beatriz, Maria Cecilia Botero, John Leguizamo, Mauro Castillo",
@@ -52818,7 +52818,7 @@
   {
     "title": "Frozen",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Chris Buck, Jennifer Lee",
     "cast": "Kristen Bell, Idina Menzel, Jonathan Groff, Josh Gad",
@@ -52856,7 +52856,7 @@
   {
     "title": "Frozen II",
     "year": 2019,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Chris Buck, Jennifer Lee",
     "cast": "Kristen Bell, Idina Menzel, Josh Gad, Jonathan Groff",
@@ -52894,7 +52894,7 @@
   {
     "title": "Tangled",
     "year": 2010,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Nathan Greno, Byron Howard",
     "cast": "Mandy Moore, Zachary Levi, Donna Murphy, Ron Perlman",
@@ -52932,7 +52932,7 @@
   {
     "title": "Brave",
     "year": 2012,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Mark Andrews, Brenda Chapman",
     "cast": "Kelly Macdonald, Billy Connolly, Emma Thompson, Kevin McKidd",
@@ -52969,7 +52969,7 @@
   {
     "title": "Onward",
     "year": 2020,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Dan Scanlon",
     "cast": "Tom Holland, Chris Pratt, Julia Louis-Dreyfus, Octavia Spencer",
@@ -53006,7 +53006,7 @@
   {
     "title": "Luca",
     "year": 2021,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Enrico Casarosa",
     "cast": "Jacob Tremblay, Jack Dylan Grazer, Emma Berman, Saverio Raimondo",
@@ -53043,7 +53043,7 @@
   {
     "title": "Soul",
     "year": 2020,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Pete Docter",
     "cast": "Jamie Foxx, Tina Fey, Graham Norton, Rachel House",
@@ -53080,7 +53080,7 @@
   {
     "title": "Finding Nemo",
     "year": 2003,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.2,
     "director": "Andrew Stanton",
     "cast": "Albert Brooks, Ellen DeGeneres, Alexander Gould, Willem Dafoe",
@@ -53117,7 +53117,7 @@
   {
     "title": "Finding Dory",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Andrew Stanton",
     "cast": "Ellen DeGeneres, Albert Brooks, Hayden Rolence, Ed O'Neill",
@@ -53155,7 +53155,7 @@
   {
     "title": "The Incredibles",
     "year": 2004,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Brad Bird",
     "cast": "Craig T. Nelson, Holly Hunter, Samuel L. Jackson, Jason Lee",
@@ -53193,7 +53193,7 @@
   {
     "title": "Incredibles 2",
     "year": 2018,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Brad Bird",
     "cast": "Craig T. Nelson, Holly Hunter, Sarah Vowell, Huck Milner",
@@ -53231,7 +53231,7 @@
   {
     "title": "Coco",
     "year": 2017,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.4,
     "director": "Lee Unkrich, Adrian Molina",
     "cast": "Anthony Gonzalez, Gael Garcia Bernal, Benjamin Bratt, Alanna Ubach",
@@ -53268,7 +53268,7 @@
   {
     "title": "Bolt",
     "year": 2008,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Byron Howard, Chris Williams",
     "cast": "John Travolta, Miley Cyrus, Susie Essman, Mark Walton",
@@ -53305,7 +53305,7 @@
   {
     "title": "The Iron Giant",
     "year": 1999,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Brad Bird",
     "cast": "Eli Marienthal, Vin Diesel, Jennifer Aniston, Harry Connick Jr.",
@@ -53336,7 +53336,7 @@
   {
     "title": "Kubo and the Two Strings",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Travis Knight",
     "cast": "Art Parkinson, Charlize Theron, Ralph Fiennes, Matthew McConaughey",
@@ -53369,7 +53369,7 @@
   {
     "title": "Coraline",
     "year": 2009,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Henry Selick",
     "cast": "Dakota Fanning, Teri Hatcher, Jennifer Saunders, Dawn French",
@@ -53399,7 +53399,7 @@
   {
     "title": "ParaNorman",
     "year": 2012,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Sam Fell, Chris Butler",
     "cast": "Kodi Smit-McPhee, Anna Kendrick, Christopher Mintz-Plasse, Tucker Albrizzi",
@@ -53433,7 +53433,7 @@
   {
     "title": "Isle of Dogs",
     "year": 2018,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Wes Anderson",
     "cast": "Bryan Cranston, Edward Norton, Bill Murray, Jeff Goldblum",
@@ -53473,7 +53473,7 @@
   {
     "title": "Fantastic Mr. Fox",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Wes Anderson",
     "cast": "George Clooney, Meryl Streep, Jason Schwartzman, Bill Murray",
@@ -53512,7 +53512,7 @@
   {
     "title": "The Polar Express",
     "year": 2004,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Robert Zemeckis",
     "cast": "Tom Hanks, Chris Coppola, Michael Jeter, Leslie Zemeckis",
@@ -55078,7 +55078,7 @@
   {
     "title": "Beowulf",
     "year": 2007,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Robert Zemeckis",
     "cast": "Ray Winstone, Anthony Hopkins, John Malkovich, Angelina Jolie",
@@ -56093,7 +56093,7 @@
   {
     "title": "The Super Mario Bros. Movie",
     "year": 2023,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Aaron Horvath, Michael Jelenic",
     "cast": "Chris Pratt, Anya Taylor-Joy, Charlie Day, Jack Black",
@@ -56448,7 +56448,7 @@
   {
     "title": "Rango",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Gore Verbinski",
     "cast": "Johnny Depp, Isla Fisher, Abigail Breslin, Alfred Molina",
@@ -56489,7 +56489,7 @@
   {
     "title": "Spirit: Stallion of the Cimarron",
     "year": 2002,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Kelly Asbury, Lorna Cook",
     "cast": "Matt Damon, James Cromwell, Daniel Studi, Chopper Bernet",
@@ -56523,7 +56523,7 @@
   {
     "title": "Brother Bear",
     "year": 2003,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Aaron Blaise, Robert Walker",
     "cast": "Joaquin Phoenix, Jeremy Suarez, Jason Raize, Rick Moranis",
@@ -56560,7 +56560,7 @@
   {
     "title": "Tarzan",
     "year": 1999,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Chris Buck, Kevin Lima",
     "cast": "Tony Goldwyn, Minnie Driver, Glenn Close, Brian Blessed",
@@ -56598,7 +56598,7 @@
   {
     "title": "Ice Age",
     "year": 2002,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Carlos Saldanha, Chris Wedge",
     "cast": "Ray Romano, John Leguizamo, Denis Leary, Goran Visnjic",
@@ -56650,7 +56650,7 @@
   {
     "title": "Ice Age: The Meltdown",
     "year": 2006,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Carlos Saldanha",
     "cast": "Ray Romano, John Leguizamo, Denis Leary, Queen Latifah",
@@ -56702,7 +56702,7 @@
   {
     "title": "Ice Age: Dawn of the Dinosaurs",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Carlos Saldanha",
     "cast": "Ray Romano, John Leguizamo, Denis Leary, Simon Pegg",
@@ -56755,7 +56755,7 @@
   {
     "title": "Rio",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Carlos Saldanha",
     "cast": "Jesse Eisenberg, Anne Hathaway, will.i.am, Jemaine Clement",
@@ -56795,7 +56795,7 @@
   {
     "title": "Rio 2",
     "year": 2014,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Carlos Saldanha",
     "cast": "Jesse Eisenberg, Anne Hathaway, will.i.am, Bruno Mars",
@@ -56834,7 +56834,7 @@
   {
     "title": "Madagascar",
     "year": 2005,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Eric Darnell, Tom McGrath",
     "cast": "Ben Stiller, Chris Rock, David Schwimmer, Jada Pinkett Smith",
@@ -56885,7 +56885,7 @@
   {
     "title": "Madagascar: Escape 2 Africa",
     "year": 2008,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Eric Darnell, Tom McGrath",
     "cast": "Ben Stiller, Chris Rock, David Schwimmer, Jada Pinkett Smith",
@@ -56934,7 +56934,7 @@
   {
     "title": "Kung Fu Panda 2",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Jennifer Yuh Nelson",
     "cast": "Jack Black, Angelina Jolie, Dustin Hoffman, Jackie Chan",
@@ -56988,7 +56988,7 @@
   {
     "title": "Kung Fu Panda 3",
     "year": 2016,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Jennifer Yuh Nelson, Alessandro Carloni",
     "cast": "Jack Black, Bryan Cranston, Dustin Hoffman, Angelina Jolie",
@@ -57044,7 +57044,7 @@
   {
     "title": "Kung Fu Panda 4",
     "year": 2024,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Mike Mitchell",
     "cast": "Jack Black, Viola Davis, Bryan Cranston, Awkwafina",
@@ -57080,7 +57080,7 @@
   {
     "title": "Shrek",
     "year": 2001,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Andrew Adamson, Vicky Jenson",
     "cast": "Mike Myers, Cameron Diaz, Eddie Murphy, John Lithgow",
@@ -57135,7 +57135,7 @@
   {
     "title": "Shrek 2",
     "year": 2004,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Andrew Adamson, Kelly Asbury, Conrad Vernon",
     "cast": "Mike Myers, Cameron Diaz, Eddie Murphy, Antonio Banderas",
@@ -57188,7 +57188,7 @@
   {
     "title": "Puss in Boots",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Chris Miller",
     "cast": "Antonio Banderas, Salma Hayek, Zach Galifianakis, Billy Bob Thornton",
@@ -57238,7 +57238,7 @@
   {
     "title": "Puss in Boots: The Last Wish",
     "year": 2022,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Joel Crawford",
     "cast": "Antonio Banderas, Salma Hayek, Harvey Guillen, Florence Pugh",
@@ -57273,7 +57273,7 @@
   {
     "title": "Monsters University",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Dan Scanlon",
     "cast": "Billy Crystal, John Goodman, Steve Buscemi, Helen Mirren",
@@ -57311,7 +57311,7 @@
   {
     "title": "Big Hero 6",
     "year": 2014,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Don Hall, Chris Williams",
     "cast": "Ryan Potter, Scott Adsit, Jamie Chung, T.J. Miller",
@@ -57475,7 +57475,7 @@
   {
     "title": "The Sea Beast",
     "year": 2022,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Chris Williams",
     "cast": "Karl Urban, Zaris-Angel Hator, Jared Harris, Marianne Jean-Baptiste",
@@ -57516,7 +57516,7 @@
   {
     "title": "Nimona",
     "year": 2023,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Nick Bruno, Troy Quane",
     "cast": "Chloë Grace Moretz, Riz Ahmed, Eugene Lee Yang, Frances Conroy",
@@ -57557,7 +57557,7 @@
   {
     "title": "Klaus",
     "year": 2019,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.2,
     "director": "Sergio Pablos",
     "cast": "Jason Schwartzman, J.K. Simmons, Rashida Jones, Will Sasso",
@@ -57598,7 +57598,7 @@
   {
     "title": "Strange World",
     "year": 2022,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 5.6,
     "director": "Don Hall",
     "cast": "Jake Gyllenhaal, Dennis Quaid, Jaboukie Young-White, Gabrielle Union",
@@ -58662,7 +58662,7 @@
   {
     "title": "The Prince of Egypt",
     "year": 1998,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Brenda Chapman, Simon Wells, Steve Hickner",
     "cast": "Val Kilmer, Ralph Fiennes, Michelle Pfeiffer, Sandra Bullock",
@@ -58739,7 +58739,7 @@
   {
     "title": "The Peanuts Movie",
     "year": 2015,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Steve Martino",
     "cast": "Noah Schnapp, Bill Melendez, Hadley Belle Miller, Francesca Capaldi",
@@ -58963,7 +58963,7 @@
   {
     "title": "Migration",
     "year": 2023,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Benjamin Renner",
     "cast": "Kumail Nanjiani, Elizabeth Banks, Keegan-Michael Key, Danny DeVito",
@@ -58991,7 +58991,7 @@
   {
     "title": "Elemental",
     "year": 2023,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Peter Sohn",
     "cast": "Leah Lewis, Mamoudou Athie, Ronnie del Carmen, Shila Ommi",
@@ -59028,7 +59028,7 @@
   {
     "title": "The Wild Robot",
     "year": 2024,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.3,
     "director": "Chris Sanders",
     "cast": "Lupita Nyong'o, Pedro Pascal, Kit Connor, Bill Nighy",
@@ -59307,7 +59307,7 @@
   {
     "title": "The Good Dinosaur",
     "year": 2015,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Peter Sohn",
     "cast": "Raymond Ochoa, Jeffrey Wright, Steve Zahn, Sam Elliott",
@@ -59344,7 +59344,7 @@
   {
     "title": "The Croods",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Kirk De Micco, Chris Sanders",
     "cast": "Nicolas Cage, Emma Stone, Ryan Reynolds, Catherine Keener",
@@ -59395,7 +59395,7 @@
   {
     "title": "Hotel Transylvania",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Genndy Tartakovsky",
     "cast": "Adam Sandler, Kevin James, Andy Samberg, Selena Gomez",
@@ -59451,7 +59451,7 @@
   {
     "title": "Smallfoot",
     "year": 2018,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Karey Kirkpatrick",
     "cast": "Channing Tatum, Zendaya, James Corden, Common",
@@ -59486,7 +59486,7 @@
   {
     "title": "Abominable",
     "year": 2019,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Jill Culton",
     "cast": "Chloe Bennet, Albert Tsai, Tenzing Norgay Trainor, Eddie Izzard",
@@ -59521,7 +59521,7 @@
   {
     "title": "Titan A.E.",
     "year": 2000,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Don Bluth, Gary Goldman",
     "cast": "Matt Damon, Bill Pullman, John Leguizamo, Nathan Lane",
@@ -59961,7 +59961,7 @@
   {
     "title": "FernGully: The Last Rainforest",
     "year": 1992,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Bill Kroyer",
     "cast": "Tim Curry, Samantha Mathis, Christian Slater, Jonathan Ward",
@@ -60150,7 +60150,7 @@
   {
     "title": "Penguins of Madagascar",
     "year": 2014,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Eric Darnell, Simon J. Smith",
     "cast": "Tom McGrath, Chris Miller, Christopher Knights, Conrad Vernon",
@@ -60951,7 +60951,7 @@
   {
     "title": "How to Train Your Dragon 2",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Dean DeBlois",
     "cast": "Jay Baruchel, Cate Blanchett, Gerard Butler, Craig Ferguson, America Ferrera",
@@ -61454,7 +61454,7 @@
   {
     "title": "Despicable Me 3",
     "year": 2017,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Kyle Balda, Pierre Coffin",
     "cast": "Steve Carell, Kristen Wiig, Trey Parker, Miranda Cosgrove, Dana Gaier",
@@ -61718,7 +61718,7 @@
   {
     "title": "Megamind",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Tom McGrath",
     "cast": "Will Ferrell, Brad Pitt, Tina Fey, Jonah Hill, David Cross",
@@ -61859,7 +61859,7 @@
   {
     "title": "Rise of the Guardians",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Peter Ramsey",
     "cast": "Chris Pine, Alec Baldwin, Jude Law, Isla Fisher, Hugh Jackman",
@@ -62338,7 +62338,7 @@
   {
     "title": "Shark Tale",
     "year": 2004,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.0,
     "director": "Vicky Jenson, Bibo Bergeron",
     "cast": "Will Smith, Robert De Niro, Renée Zellweger, Jack Black, Angelina Jolie",
@@ -63397,7 +63397,7 @@
   {
     "title": "The Lego Batman Movie",
     "year": 2017,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Chris McKay",
     "cast": "Will Arnett, Michael Cera, Rosario Dawson, Ralph Fiennes, Zach Galifianakis",
@@ -65487,7 +65487,7 @@
   {
     "title": "Minions: The Rise of Gru",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Kyle Balda",
     "cast": "Steve Carell, Pierre Coffin, Alan Arkin, Taraji P. Henson, Julie Andrews",
@@ -65792,7 +65792,7 @@
   {
     "title": "Atlantis: Milo's Return",
     "year": 2003,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Victor Cook, Tad Stones",
     "cast": "James Arnold Taylor, Cree Summer, John Mahoney, Jacqueline Obradors, Don Novello",
@@ -65829,7 +65829,7 @@
   {
     "title": "9",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Shane Acker",
     "cast": "Elijah Wood, Christopher Plummer, Martin Landau, John C. Reilly, Crispin Glover",
@@ -67486,7 +67486,7 @@
   {
     "title": "Despicable Me 4",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Chris Renaud",
     "cast": "Steve Carell, Kristen Wiig, Will Ferrell, Sofía Vergara, Miranda Cosgrove",
@@ -68101,7 +68101,7 @@
   {
     "title": "Spies in Disguise",
     "year": 2019,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Nick Bruno, Troy Quane",
     "cast": "Will Smith, Tom Holland, Ben Mendelsohn, Rashida Jones, Karen Gillan",
@@ -69310,7 +69310,7 @@
   {
     "title": "Inside Out",
     "year": 2015,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Pete Docter",
     "cast": "Amy Poehler, Phyllis Smith, Richard Kind, Bill Hader, Lewis Black",
@@ -69347,7 +69347,7 @@
   {
     "title": "Toy Story",
     "year": 1995,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "John Lasseter",
     "cast": "Tom Hanks, Tim Allen, Don Rickles, Jim Varney, Wallace Shawn",
@@ -69384,7 +69384,7 @@
   {
     "title": "Cars",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "John Lasseter",
     "cast": "Owen Wilson, Paul Newman, Bonnie Hunt, Larry the Cable Guy, Cheech Marin",
@@ -69421,7 +69421,7 @@
   {
     "title": "Aladdin",
     "year": 1992,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Ron Clements, John Musker",
     "cast": "Scott Weinger, Robin Williams, Linda Larkin, Jonathan Freeman, Gilbert Gottfried",
@@ -69507,7 +69507,7 @@
   {
     "title": "Minions",
     "year": 2015,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Kyle Balda, Pierre Coffin",
     "cast": "Sandra Bullock, Jon Hamm, Michael Keaton, Allison Janney, Steve Coogan",
@@ -69568,7 +69568,7 @@
   {
     "title": "The Lion King",
     "year": 2019,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Jon Favreau",
     "cast": "Chiwetel Ejiofor, John Oliver, Donald Glover, James Earl Jones, John Kani",
@@ -69605,7 +69605,7 @@
   {
     "title": "Toy Story 4",
     "year": 2019,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Josh Cooley",
     "cast": "Tom Hanks, Tim Allen, Annie Potts, Tony Hale, Keegan-Michael Key",
@@ -69682,7 +69682,7 @@
   {
     "title": "Shrek the Third",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Chris Miller",
     "cast": "Mike Myers, Eddie Murphy, Cameron Diaz, Antonio Banderas, Julie Andrews",
@@ -69740,7 +69740,7 @@
   {
     "title": "A Bug's Life",
     "year": 1998,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "John Lasseter",
     "cast": "Dave Foley, Kevin Spacey, Julia Louis-Dreyfus, Hayden Panettiere, Phyllis Diller",
@@ -69888,7 +69888,7 @@
   {
     "title": "The Secret Life of Pets",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Chris Renaud",
     "cast": "Louis C.K., Eric Stonestreet, Kevin Hart, Jenny Slate, Ellie Kemper",
@@ -69951,7 +69951,7 @@
   {
     "title": "Cars 2",
     "year": 2011,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "John Lasseter",
     "cast": "Larry the Cable Guy, Owen Wilson, Michael Caine, Emily Mortimer, Eddie Izzard",
@@ -69989,7 +69989,7 @@
   {
     "title": "Ice Age: Continental Drift",
     "year": 2012,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Mike Thurmeier, Steve Martino",
     "cast": "Ray Romano, John Leguizamo, Denis Leary, Seann William Scott, Josh Peck",
@@ -70043,7 +70043,7 @@
   {
     "title": "Shrek Forever After",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Mike Mitchell",
     "cast": "Mike Myers, Eddie Murphy, Cameron Diaz, Antonio Banderas, Walt Dohrn",
@@ -70098,7 +70098,7 @@
   {
     "title": "How to Train Your Dragon: The Hidden World",
     "year": 2019,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Dean DeBlois",
     "cast": "Jay Baruchel, America Ferrera, F. Murray Abraham, Cate Blanchett, Gerard Butler",
@@ -70227,7 +70227,7 @@
   {
     "title": "Madagascar 3: Europe's Most Wanted",
     "year": 2012,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Eric Darnell, Conrad Vernon",
     "cast": "Ben Stiller, Chris Rock, David Schwimmer, Jada Pinkett Smith, Frances McDormand",
@@ -70375,7 +70375,7 @@
   {
     "title": "Pocahontas",
     "year": 1995,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Mike Gabriel, Eric Goldberg",
     "cast": "Irene Bedard, Mel Gibson, David Ogden Stiers, John Kassir, Christian Bale",
@@ -70412,7 +70412,7 @@
   {
     "title": "Anastasia",
     "year": 1997,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Don Bluth, Gary Goldman",
     "cast": "Meg Ryan, John Cusack, Kelsey Grammer, Christopher Lloyd, Hank Azaria",
@@ -70481,7 +70481,7 @@
   {
     "title": "Bee Movie",
     "year": 2007,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.0,
     "director": "Simon J. Smith, Steve Hickner",
     "cast": "Jerry Seinfeld, Renée Zellweger, Matthew Broderick, Patrick Warburton, John Goodman",
@@ -70629,7 +70629,7 @@
   {
     "title": "Monsters vs Aliens",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Conrad Vernon, Rob Letterman",
     "cast": "Reese Witherspoon, Seth Rogen, Hugh Laurie, Rainn Wilson, Will Arnett",
@@ -70682,7 +70682,7 @@
   {
     "title": "Ice Age: Collision Course",
     "year": 2016,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Mike Thurmeier",
     "cast": "Ray Romano, John Leguizamo, Denis Leary, Queen Latifah, Seann William Scott",
@@ -70736,7 +70736,7 @@
   {
     "title": "Over the Hedge",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Karey Kirkpatrick, Tim Johnson",
     "cast": "Bruce Willis, Garry Shandling, Steve Carell, Wanda Sykes, William Shatner",
@@ -70865,7 +70865,7 @@
   {
     "title": "The Lion King II: Simba's Pride",
     "year": 1998,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Darrell Rooney",
     "cast": "Matthew Broderick, Neve Campbell, Jason Marsden, Nathan Lane, Ernie Sabella",
@@ -71093,7 +71093,7 @@
   {
     "title": "Space Jam: A New Legacy",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Malcolm D. Lee",
     "cast": "LeBron James, Don Cheadle, Cedric Joe, Jeff Bergman, Gabriel Iglesias",
@@ -71130,7 +71130,7 @@
   {
     "title": "The Croods: A New Age",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Joel Crawford",
     "cast": "Nicolas Cage, Emma Stone, Ryan Reynolds, Catherine Keener, Cloris Leachman",
@@ -71172,7 +71172,7 @@
   {
     "title": "Flushed Away",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "David Bowers, Sam Fell",
     "cast": "Hugh Jackman, Kate Winslet, Ian McKellen, Jean Reno, Bill Nighy",
@@ -71212,7 +71212,7 @@
   {
     "title": "The Angry Birds Movie",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Clay Kaytis, Fergal Reilly",
     "cast": "Jason Sudeikis, Josh Gad, Danny McBride, Maya Rudolph, Bill Hader",
@@ -71405,7 +71405,7 @@
   {
     "title": "Trolls",
     "year": 2016,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Mike Mitchell",
     "cast": "Anna Kendrick, Justin Timberlake, Zooey Deschanel, Christopher Mintz-Plasse, Christine Baranski",
@@ -71605,7 +71605,7 @@
   {
     "title": "Horton Hears a Who!",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Steve Martino, Jimmy Hayward",
     "cast": "Jim Carrey, Steve Carell, Carol Burnett, Will Arnett, Seth Rogen",
@@ -71690,7 +71690,7 @@
   {
     "title": "The Fox and the Hound",
     "year": 1981,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Ted Berman, Art Stevens",
     "cast": "Mickey Rooney, Kurt Russell, Pearl Bailey, Jack Albertson, Sandy Duncan",
@@ -71727,7 +71727,7 @@
   {
     "title": "The Return of Jafar",
     "year": 1994,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Tad Stones, Toby Shelton",
     "cast": "Scott Weinger, Linda Larkin, Jonathan Freeman, Gilbert Gottfried, Dan Castellaneta",
@@ -71801,7 +71801,7 @@
   {
     "title": "The Mitchells vs. the Machines",
     "year": 2021,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Mike Rianda",
     "cast": "Abbi Jacobson, Danny McBride, Maya Rudolph, Mike Rianda, Eric André",
@@ -71842,7 +71842,7 @@
   {
     "title": "The Secret Life of Pets 2",
     "year": 2019,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Chris Renaud",
     "cast": "Patton Oswalt, Kevin Hart, Eric Stonestreet, Jenny Slate, Tiffany Haddish",
@@ -71903,7 +71903,7 @@
   {
     "title": "The SpongeBob SquarePants Movie",
     "year": 2004,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Stephen Hillenburg",
     "cast": "Tom Kenny, Clancy Brown, Rodger Bumpass, Bill Fagerbakke, Mr. Lawrence",
@@ -71955,7 +71955,7 @@
   {
     "title": "The Lion King 1½",
     "year": 2004,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Bradley Raymond",
     "cast": "Nathan Lane, Ernie Sabella, Julie Kavner, Jerry Stiller, Matthew Broderick",
@@ -71992,7 +71992,7 @@
   {
     "title": "Meet the Robinsons",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Stephen J. Anderson",
     "cast": "Daniel Hansen, Jordan Fry, Wesley Singerman, Matthew Josten, Stephen J. Anderson",
@@ -72095,7 +72095,7 @@
   {
     "title": "Ferdinand",
     "year": 2017,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Carlos Saldanha",
     "cast": "John Cena, Kate McKinnon, Anthony Anderson, Bobby Cannavale, Peyton Manning",
@@ -72134,7 +72134,7 @@
   {
     "title": "Wallace & Gromit: The Curse of the Were-Rabbit",
     "year": 2005,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Steve Box, Nick Park",
     "cast": "Peter Sallis, Ralph Fiennes, Helena Bonham Carter, Peter Kay, Nicholas Smith",
@@ -72209,7 +72209,7 @@
   {
     "title": "Moana 2",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "David G. Derrick Jr., Jason Hand",
     "cast": "Auliʻi Cravalho, Dwayne Johnson, Hualālai Chung, Rose Matafeo, David Fane",
@@ -72246,7 +72246,7 @@
   {
     "title": "Hotel Transylvania: Transformania",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Derek Drymon, Jennifer Kluska",
     "cast": "Andy Samberg, Selena Gomez, Kathryn Hahn, Jim Gaffigan, Steve Buscemi",
@@ -72288,7 +72288,7 @@
   {
     "title": "Open Season",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Jill Culton, Roger Allers",
     "cast": "Martin Lawrence, Ashton Kutcher, Gary Sinise, Debra Messing, Billy Connolly",
@@ -72376,7 +72376,7 @@
   {
     "title": "The SpongeBob Movie: Sponge on the Run",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Tim Hill",
     "cast": "Tom Kenny, Bill Fagerbakke, Rodger Bumpass, Mr. Lawrence, Keanu Reeves",
@@ -72417,7 +72417,7 @@
   {
     "title": "The Little Prince",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Mark Osborne",
     "cast": "Riley Osborne, Mackenzie Foy, Jeff Bridges, Rachel McAdams, Marion Cotillard",
@@ -72445,7 +72445,7 @@
   {
     "title": "Epic",
     "year": 2013,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Chris Wedge",
     "cast": "Colin Farrell, Amanda Seyfried, Christoph Waltz, Josh Hutcherson, Jason Sudeikis",
@@ -72634,7 +72634,7 @@
   {
     "title": "Zootopia 2",
     "year": 2025,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Jared Bush, Byron Howard",
     "cast": "Ginnifer Goodwin, Jason Bateman, Ke Huy Quan, Fortune Feimster, Andy Samberg",
@@ -72708,7 +72708,7 @@
   {
     "title": "The Land Before Time",
     "year": 1988,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Don Bluth",
     "cast": "Gabriel Damon, Candace Hutson, Will Ryan, Judith Barsi, Helen Shaver",
@@ -72783,7 +72783,7 @@
   {
     "title": "Dinosaur",
     "year": 2000,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Eric Leighton, Ralph Zondag",
     "cast": "D. B. Sweeney, Alfre Woodard, Ossie Davis, Max Casella, Hayden Panettiere",
@@ -72862,7 +72862,7 @@
   {
     "title": "The Boss Baby: Family Business",
     "year": 2021,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Tom McGrath",
     "cast": "Alec Baldwin, James Marsden, Amy Sedaris, Ariana Greenblatt, Jeff Goldblum",
@@ -72913,7 +72913,7 @@
   {
     "title": "Mufasa: The Lion King",
     "year": 2024,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Barry Jenkins",
     "cast": "Aaron Pierre, Kelvin Harrison Jr., Tiffany Boone, Kagiso Lediga, Preston Nyman",
@@ -73171,7 +73171,7 @@
   {
     "title": "Mr. Peabody & Sherman",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Rob Minkoff",
     "cast": "Ty Burrell, Max Charles, Ariel Winter, Allison Janney, Stephen Colbert",
@@ -73237,7 +73237,7 @@
   {
     "title": "The SpongeBob Movie: Sponge Out of Water",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Paul Tibbitt, Mike Mitchell",
     "cast": "Tom Kenny, Bill Fagerbakke, Rodger Bumpass, Clancy Brown, Mr. Lawrence",
@@ -73357,7 +73357,7 @@
   {
     "title": "Storks",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Doug Sweetland, Nicholas Stoller",
     "cast": "Andy Samberg, Katie Crown, Kelsey Grammer, Jennifer Aniston, Ty Burrell",
@@ -73398,7 +73398,7 @@
   {
     "title": "Legend of the Guardians: The Owls of Ga'Hoole",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Zack Snyder",
     "cast": "Jim Sturgess, Ryan Kwanten, Hugo Weaving, Helen Mirren, Geoffrey Rush",
@@ -73575,7 +73575,7 @@
   {
     "title": "The Lego Movie 2: The Second Part",
     "year": 2019,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Mike Mitchell",
     "cast": "Chris Pratt, Elizabeth Banks, Will Arnett, Tiffany Haddish, Stephanie Beatriz",
@@ -73623,7 +73623,7 @@
   {
     "title": "Return to Never Land",
     "year": 2002,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Robin Budd",
     "cast": "Harriet Owen, Blayne Weaver, Jeff Bennett, Kath Soucie, Corey Burton",
@@ -74086,7 +74086,7 @@
   {
     "title": "Trolls World Tour",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Walt Dohrn",
     "cast": "Anna Kendrick, Justin Timberlake, Ron Funches, Rachel Bloom, James Corden",
@@ -74262,7 +74262,7 @@
   {
     "title": "Star Wars: The Clone Wars",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Dave Filoni",
     "cast": "Matt Lanter, Ashley Eckstein, James Arnold Taylor, David Acord, Dee Bradley Baker",
@@ -74299,7 +74299,7 @@
   {
     "title": "Balto",
     "year": 1995,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Simon Wells",
     "cast": "Kevin Bacon, Bob Hoskins, Bridget Fonda, Jim Cummings, Phil Collins",
@@ -74831,7 +74831,7 @@
   {
     "title": "Aladdin and the King of Thieves",
     "year": 1996,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Tad Stones",
     "cast": "Scott Weinger, Brad Kane, Robin Williams, Linda Larkin, Liz Callaway",
@@ -74979,7 +74979,7 @@
   {
     "title": "Luck",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Peggy Holmes",
     "cast": "Eva Noblezada, Simon Pegg, Jane Fonda, Whoopi Goldberg, Colin O'Donoghue",
@@ -75062,7 +75062,7 @@
   {
     "title": "Peter Rabbit",
     "year": 2018,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Will Gluck",
     "cast": "James Corden, Rose Byrne, Domhnall Gleeson, Margot Robbie, Elizabeth Debicki",
@@ -75102,7 +75102,7 @@
   {
     "title": "A Goofy Movie",
     "year": 1995,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Kevin Lima",
     "cast": "Bill Farmer, Jason Marsden, Rob Paulsen, Jim Cummings, Kellie Martin",
@@ -75140,7 +75140,7 @@
   {
     "title": "Frozen Fever",
     "year": 2015,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Jennifer Lee, Chris Buck",
     "cast": "Kristen Bell, Idina Menzel, Jonathan Groff, Josh Gad, Santino Fontana",
@@ -75241,7 +75241,7 @@
   {
     "title": "The Angry Birds Movie 2",
     "year": 2019,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Thurop Van Orman",
     "cast": "Jason Sudeikis, Josh Gad, Danny McBride, Leslie Jones, Bill Hader",
@@ -75408,7 +75408,7 @@
   {
     "title": "The Ice Age Adventures of Buck Wild",
     "year": 2022,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "John C. Donkin",
     "cast": "Simon Pegg, Vincent Tong, Aaron Harris, Utkarsh Ambudkar, Justina Machado",
@@ -75445,7 +75445,7 @@
   {
     "title": "The Great Mouse Detective",
     "year": 1986,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Ron Clements, Burny Mattinson",
     "cast": "Barrie Ingham, Vincent Price, Val Bettin, Susanne Pollatschek, Candy Candido",
@@ -75517,7 +75517,7 @@
   {
     "title": "Ratatouille",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Brad Bird",
     "cast": "Patton Oswalt, Ian Holm, Lou Romano, Brian Dennehy, Peter Sohn",
@@ -75554,7 +75554,7 @@
   {
     "title": "Despicable Me",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Pierre Coffin, Chris Renaud",
     "cast": "Steve Carell, Jason Segel, Miranda Cosgrove, Dana Gaier, Elsie Fisher",
@@ -75618,7 +75618,7 @@
   {
     "title": "Toy Story 3",
     "year": 2010,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Lee Unkrich",
     "cast": "Tom Hanks, Tim Allen, Joan Cusack, Don Rickles, Wallace Shawn",
@@ -75655,7 +75655,7 @@
   {
     "title": "Toy Story 2",
     "year": 1999,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "John Lasseter",
     "cast": "Tom Hanks, Tim Allen, Joan Cusack, Kelsey Grammer, Don Rickles",
@@ -75730,7 +75730,7 @@
   {
     "title": "Despicable Me 2",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Chris Renaud, Pierre Coffin",
     "cast": "Steve Carell, Kristen Wiig, Benjamin Bratt, Miranda Cosgrove, Dana Gaier",
@@ -76184,7 +76184,7 @@
   {
     "title": "The Simpsons Movie",
     "year": 2007,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "David Silverman",
     "cast": "Dan Castellaneta, Julie Kavner, Nancy Cartwright, Yeardley Smith, Hank Azaria",
@@ -76266,7 +76266,7 @@
   {
     "title": "Sing",
     "year": 2016,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Garth Jennings",
     "cast": "Matthew McConaughey, Reese Witherspoon, Seth MacFarlane, Scarlett Johansson, John C. Reilly",
@@ -76671,7 +76671,7 @@
   {
     "title": "The Boss Baby",
     "year": 2017,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Tom McGrath",
     "cast": "Alec Baldwin, Steve Buscemi, Miles Bakshi, Jimmy Kimmel, Lisa Kudrow",
@@ -76905,7 +76905,7 @@
   {
     "title": "Lilo & Stitch",
     "year": 2002,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Chris Sanders, Dean DeBlois",
     "cast": "Daveigh Chase, Chris Sanders, Tia Carrere, David Ogden Stiers, Kevin McDonald",
@@ -77092,7 +77092,7 @@
   {
     "title": "Cloudy with a Chance of Meatballs",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Christopher Miller, Phil Lord",
     "cast": "Bill Hader, Anna Faris, James Caan, Andy Samberg, Bruce Campbell",
@@ -77169,7 +77169,7 @@
   {
     "title": "Space Jam",
     "year": 1996,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Joe Pytka",
     "cast": "Michael Jordan, Wayne Knight, Theresa Randle, Manner Washington, Eric Gordon",
@@ -77341,7 +77341,7 @@
   {
     "title": "Who Framed Roger Rabbit",
     "year": 1988,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Robert Zemeckis",
     "cast": "Bob Hoskins, Christopher Lloyd, Joanna Cassidy, Charles Fleischer, Kathleen Turner",
@@ -77380,7 +77380,7 @@
   {
     "title": "Hotel Transylvania 2",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Genndy Tartakovsky",
     "cast": "Adam Sandler, Andy Samberg, Selena Gomez, Kevin James, Steve Buscemi",
@@ -77553,7 +77553,7 @@
   {
     "title": "Turning Red",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Domee Shi",
     "cast": "Rosalie Chiang, Sandra Oh, Ava Morse, Hyein Park, Maitreyi Ramakrishnan",
@@ -77827,7 +77827,7 @@
   {
     "title": "Happy Feet",
     "year": 2006,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "George Miller",
     "cast": "Elijah Wood, Robin Williams, Brittany Murphy, Hugh Jackman, Nicole Kidman",
@@ -77957,7 +77957,7 @@
   {
     "title": "Chicken Run",
     "year": 2000,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Peter Lord, Nick Park",
     "cast": "Julia Sawalha, Mel Gibson, Imelda Staunton, Jane Horrocks, Lynn Ferguson",
@@ -78366,7 +78366,7 @@
   {
     "title": "Robots",
     "year": 2005,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Chris Wedge",
     "cast": "Ewan McGregor, Halle Berry, Greg Kinnear, Mel Brooks, Drew Carey",
@@ -78549,7 +78549,7 @@
   {
     "title": "Sing 2",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Garth Jennings",
     "cast": "Matthew McConaughey, Reese Witherspoon, Scarlett Johansson, Taron Egerton, Bobby Cannavale",
@@ -78596,7 +78596,7 @@
   {
     "title": "Antz",
     "year": 1998,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Eric Darnell, Tim Johnson",
     "cast": "Woody Allen, Sharon Stone, Dan Aykroyd, Anne Bancroft, Danny Glover",
@@ -78672,7 +78672,7 @@
   {
     "title": "Hotel Transylvania 3: Summer Vacation",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Genndy Tartakovsky",
     "cast": "Adam Sandler, Andy Samberg, Selena Gomez, Kathryn Hahn, Jim Gaffigan",
@@ -79088,7 +79088,7 @@
   {
     "title": "The Grinch",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Yarrow Cheney, Scott Mosier",
     "cast": "Benedict Cumberbatch, Rashida Jones, Kenan Thompson, Cameron Seely, Angela Lansbury",
@@ -79370,7 +79370,7 @@
   {
     "title": "Monster House",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Gil Kenan",
     "cast": "Mitchel Musso, Sam Lerner, Spencer Locke, Steve Buscemi, Maggie Gyllenhaal",
@@ -79597,7 +79597,7 @@
   {
     "title": "Home",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Tim Johnson",
     "cast": "Jim Parsons, Rihanna, Steve Martin, Jennifer Lopez, Matt Jones",
@@ -80166,7 +80166,7 @@
   {
     "title": "Frankenweenie",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Tim Burton",
     "cast": "Catherine O'Hara, Martin Short, Martin Landau, Charlie Tahan, Atticus Shaffer",
@@ -80432,7 +80432,7 @@
   {
     "title": "Cloudy with a Chance of Meatballs 2",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Kris Pearn, Cody Cameron",
     "cast": "Bill Hader, Anna Faris, James Caan, Will Forte, Andy Samberg",
@@ -82110,7 +82110,7 @@
   {
     "title": "South Park: Bigger, Longer & Uncut",
     "year": 1999,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Trey Parker",
     "cast": "Trey Parker, Matt Stone, Mary Kay Bergman, Isaac Hayes, Jesse Brant Howell",
@@ -82511,7 +82511,7 @@
   {
     "title": "KPop Demon Hunters",
     "year": 2025,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Chris Appelhans, Maggie Kang",
     "cast": "Arden Cho, May Hong, Ji-young Yoo, Ahn Hyo-seop, Yunjin Kim",
@@ -82700,7 +82700,7 @@
   {
     "title": "Surf's Up",
     "year": 2007,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Chris Buck, Ash Brannon",
     "cast": "Shia LaBeouf, Jeff Bridges, Zooey Deschanel, Jon Heder, James Woods",
@@ -83162,7 +83162,7 @@
   {
     "title": "Tom & Jerry",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Tim Story",
     "cast": "Chloë Grace Moretz, Michael Peña, Colin Jost, Rob Delaney, Ken Jeong",
@@ -83297,7 +83297,7 @@
   {
     "title": "The Bad Guys",
     "year": 2022,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Pierre Perifel",
     "cast": "Sam Rockwell, Marc Maron, Awkwafina, Craig Robinson, Anthony Ramos",
@@ -83534,7 +83534,7 @@
   {
     "title": "Mulan II",
     "year": 2004,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Darrell Rooney, Lynne Southerland",
     "cast": "Ming-Na Wen, BD Wong, Mark Moseley, Lucy Liu, Harvey Fierstein",
@@ -86063,7 +86063,7 @@
   {
     "title": "Cars 3",
     "year": 2017,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Brian Fee",
     "cast": "Owen Wilson, Cristela Alonzo, Chris Cooper, Nathan Fillion, Larry the Cable Guy",
@@ -86596,7 +86596,7 @@
   {
     "title": "The Hunchback of Notre Dame",
     "year": 1996,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Kirk Wise, Gary Trousdale",
     "cast": "Tom Hulce, Demi Moore, Kevin Kline, Tony Jay, Charles Kimbrough",
@@ -87088,7 +87088,7 @@
   {
     "title": "A Christmas Carol",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Robert Zemeckis",
     "cast": "Jim Carrey, Gary Oldman, Colin Firth, Robin Wright, Cary Elwes",
@@ -99048,7 +99048,7 @@
   {
     "title": "Justice League Dark",
     "year": 2017,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Jay Oliva",
     "cast": "Matt Ryan, Jason O'Mara, Camilla Luddington, Nicholas Turturro, Rosario Dawson",
@@ -99105,7 +99105,7 @@
   {
     "title": "The House",
     "year": 2022,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Paloma Baeza, Emma De Swaef",
     "cast": "Mia Goth, Matthew Goode, Claudie Blakley, Eleanor De Swaef-Roels, Mark Heap",
@@ -100248,7 +100248,7 @@
   {
     "title": "Scooby-Doo! Return to Zombie Island",
     "year": 2019,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Ethan Spaulding, Cecilia Aranovich",
     "cast": "Frank Welker, Grey DeLisle, Matthew Lillard, Kate Micucci, David Herman",
@@ -101071,7 +101071,7 @@
   {
     "title": "Scooby-Doo on Zombie Island",
     "year": 1998,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Jim Stenstrum",
     "cast": "Scott Innes, Billy West, Mary Kay Bergman, Frank Welker, B.J. Ward",
@@ -103232,7 +103232,7 @@
   {
     "title": "Constantine: City of Demons - The Movie",
     "year": 2018,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Doug Murphy",
     "cast": "Matt Ryan, Robin Atkin Downes, Laura Bailey, Rachel Kimsey, Jim Meskimen",
@@ -104511,7 +104511,7 @@
   {
     "title": "Dante's Inferno: An Animated Epic",
     "year": 2010,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Mike Disa, Victor Cook",
     "cast": "Graham McTavish, Vanessa Branch, Peter Jessop, Steve Blum, Mark Hamill",
@@ -104681,7 +104681,7 @@
   {
     "title": "Mad God",
     "year": 2021,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Phil Tippett",
     "cast": "Alex Cox, Niketa Roman, Satish Ratakonda, Arne Hain, Jake Freytag",
@@ -106066,7 +106066,7 @@
   {
     "title": "Ron's Gone Wrong",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Sarah Smith, Jean-Philippe Vine",
     "cast": "Jack Dylan Grazer, Zach Galifianakis, Ed Helms, Olivia Colman, Rob Delaney",
@@ -106166,7 +106166,7 @@
   {
     "title": "Justice League: The Flashpoint Paradox",
     "year": 2013,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Jay Oliva",
     "cast": "Justin Chambers, C. Thomas Howell, Michael B. Jordan, Kevin McKidd, Dee Bradley Baker",
@@ -106252,7 +106252,7 @@
   {
     "title": "A Scanner Darkly",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Richard Linklater",
     "cast": "Keanu Reeves, Robert Downey Jr., Woody Harrelson, Winona Ryder, Rory Cochrane",
@@ -106632,7 +106632,7 @@
   {
     "title": "The Animatrix",
     "year": 2003,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Yoshiaki Kawajiri, Mahiro Maeda",
     "cast": "Keanu Reeves, Carrie-Anne Moss, Clayton Watson, Pamela Adlon, Melinda Clarke",
@@ -106759,7 +106759,7 @@
   {
     "title": "DC League of Super-Pets",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Jared Stern",
     "cast": "Dwayne Johnson, Kevin Hart, John Krasinski, Keanu Reeves, Kate McKinnon",
@@ -106801,7 +106801,7 @@
   {
     "title": "Batman: The Dark Knight Returns, Part 1",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Jay Oliva",
     "cast": "Peter Weller, Ariel Winter, David Selby, Wade Williams, Michael McKean",
@@ -106965,7 +106965,7 @@
   {
     "title": "Astro Boy",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "David Bowers",
     "cast": "Freddie Highmore, Kristen Bell, Nathan Lane, Eugene Levy, Matt Lucas",
@@ -106994,7 +106994,7 @@
   {
     "title": "Lilo & Stitch 2: Stitch Has a Glitch",
     "year": 2005,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Michael LaBash, Tony Leondis",
     "cast": "Chris Sanders, Dakota Fanning, Tia Carrere, David Ogden Stiers, Kevin McDonald",
@@ -107067,7 +107067,7 @@
   {
     "title": "Transformers One",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Josh Cooley",
     "cast": "Chris Hemsworth, Brian Tyree Henry, Scarlett Johansson, Keegan-Michael Key, Jon Hamm",
@@ -107112,7 +107112,7 @@
   {
     "title": "Batman: The Dark Knight Returns, Part 2",
     "year": 2013,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Jay Oliva",
     "cast": "Peter Weller, Ariel Winter, David Selby, Michael Emerson, Mark Valley",
@@ -107133,7 +107133,7 @@
   {
     "title": "Final Fantasy: The Spirits Within",
     "year": 2001,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Hironobu Sakaguchi",
     "cast": "Ming-Na Wen, Donald Sutherland, Alec Baldwin, Ving Rhames, Steve Buscemi",
@@ -107167,7 +107167,7 @@
   {
     "title": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Jeff Rowe",
     "cast": "Micah Abbey, Shamon Brown Jr., Nicolas Cantu, Brady Noon, Ayo Edebiri",
@@ -107407,7 +107407,7 @@
   {
     "title": "Superman/Shazam!: The Return of Black Adam",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Joaquim Dos Santos",
     "cast": "George Newbern, Jerry O'Connell, Arnold Vosloo, Zach Callison, James Garner",
@@ -107964,7 +107964,7 @@
   {
     "title": "Captain Underpants: The First Epic Movie",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "David Soren",
     "cast": "Kevin Hart, Thomas Middleditch, Ed Helms, Nick Kroll, Jordan Peele",
@@ -108474,7 +108474,7 @@
   {
     "title": "Batman Beyond: Return of the Joker",
     "year": 2000,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Curt Geda",
     "cast": "Will Friedle, Kevin Conroy, Mark Hamill, Angie Harmon, Dean Stockwell",
@@ -108494,7 +108494,7 @@
   {
     "title": "Predator: Killer of Killers",
     "year": 2025,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Dan Trachtenberg",
     "cast": "Lindsay LaVanchy, Louis Ozawa, Rick Gonzalez, Michael Biehn, Doug Cockle",
@@ -108533,7 +108533,7 @@
   {
     "title": "Teen Titans Go! To the Movies",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Aaron Horvath, Peter Rida Michail",
     "cast": "Greg Cipes, Scott Menville, Khary Payton, Tara Strong, Hynden Walch",
@@ -108613,7 +108613,7 @@
   {
     "title": "Osmosis Jones",
     "year": 2001,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Peter Farrelly, Bobby Farrelly",
     "cast": "Chris Rock, Laurence Fishburne, David Hyde Pierce, Brandy Norwood, Elena Franklin",
@@ -108639,7 +108639,7 @@
   {
     "title": "Justice League vs. Teen Titans",
     "year": 2016,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Sam Liu",
     "cast": "Stuart Allan, Taissa Farmiga, Jason O'Mara, Rosario Dawson, Jerry O'Connell",
@@ -108736,7 +108736,7 @@
   {
     "title": "A Grand Day Out",
     "year": 1990,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Nick Park",
     "cast": "Peter Sallis",
@@ -108767,7 +108767,7 @@
   {
     "title": "Jimmy Neutron: Boy Genius",
     "year": 2001,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "John A. Davis",
     "cast": "Debi Derryberry, Megan Cavanagh, Mark DeCarlo, Jeffrey Garcia, Patrick Stewart",
@@ -108807,7 +108807,7 @@
   {
     "title": "Justice League: Throne of Atlantis",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Ethan Spaulding",
     "cast": "Sean Astin, Rosario Dawson, Nathan Fillion, Christopher Gorham, Matt Lanter",
@@ -108832,7 +108832,7 @@
   {
     "title": "Batman: Bad Blood",
     "year": 2016,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Jay Oliva",
     "cast": "Jason O'Mara, Yvonne Strahovski, Stuart Allan, Sean Maher, Morena Baccarin",
@@ -108853,7 +108853,7 @@
   {
     "title": "Elio",
     "year": 2025,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Domee Shi, Madeline Sharafian",
     "cast": "Yonas Kibreab, Remy Edgerly, Zoe Saldaña, Brad Garrett, Brandon Moon",
@@ -109007,7 +109007,7 @@
   {
     "title": "The Secret of NIMH",
     "year": 1982,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Don Bluth",
     "cast": "Elizabeth Hartman, Derek Jacobi, Arthur Malet, Dom DeLuise, Hermione Baddeley",
@@ -109048,7 +109048,7 @@
   {
     "title": "Justice League: Doom",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Lauren Montgomery",
     "cast": "Kevin Conroy, Tim Daly, Susan Eisenberg, Michael Rosenbaum, Carl Lumbly",
@@ -109100,7 +109100,7 @@
   {
     "title": "Superman: Red Son",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Sam Liu",
     "cast": "Jason Isaacs, Amy Acker, Diedrich Bader, Vanessa Marshall, Phil Morris",
@@ -109190,7 +109190,7 @@
   {
     "title": "Injustice",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Matt Peters",
     "cast": "Justin Hartley, Anson Mount, Laura Bailey, Janet Varney, Zach Callison",
@@ -109237,7 +109237,7 @@
   {
     "title": "Next Gen",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Kevin R. Adams, Joe Ksander",
     "cast": "John Krasinski, Lo Mutuc, Jason Sudeikis, Michael Peña, David Cross",
@@ -109314,7 +109314,7 @@
   {
     "title": "The Death of Superman",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Jake Castorena, Sam Liu",
     "cast": "Jerry O'Connell, Rebecca Romijn, Rainn Wilson, Rosario Dawson, Nathan Fillion",
@@ -109335,7 +109335,7 @@
   {
     "title": "Lifted",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Gary Rydstrom",
     "cast": "",
@@ -109428,7 +109428,7 @@
   {
     "title": "BURN·E",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Angus MacLane",
     "cast": "Angus MacLane, Tessa Swigart, Ben Burtt, Jeff Garlin, Elissa Knight",
@@ -109506,7 +109506,7 @@
   {
     "title": "Stitch! The Movie",
     "year": 2003,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Bobs Gannaway, Tony Craig",
     "cast": "Daveigh Chase, Chris Sanders, Tia Carrere, David Ogden Stiers, Kevin McDonald",
@@ -109570,7 +109570,7 @@
   {
     "title": "Heavy Metal",
     "year": 1981,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Gerald Potterton, John Bruno",
     "cast": "Rodger Bumpass, John Candy, Jackie Burroughs, Joe Flaherty, Don Francks",
@@ -109594,7 +109594,7 @@
   {
     "title": "Justice League: Crisis on Two Earths",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Sam Liu, Lauren Montgomery",
     "cast": "William Baldwin, Mark Harmon, Chris Noth, Gina Torres, James Woods",
@@ -109670,7 +109670,7 @@
   {
     "title": "Superman/Batman: Apocalypse",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Lauren Montgomery",
     "cast": "Tim Daly, Kevin Conroy, Summer Glau, Andre Braugher, Susan Eisenberg",
@@ -109731,7 +109731,7 @@
   {
     "title": "Futurama: Bender's Big Score",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Dwayne Carey-Hill",
     "cast": "Billy West, Katey Sagal, John DiMaggio, Phil LaMarr, Tress MacNeille",
@@ -109752,7 +109752,7 @@
   {
     "title": "Batman: Gotham by Gaslight",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Sam Liu",
     "cast": "Bruce Greenwood, Jennifer Carpenter, Anthony Stewart Head, Scott Patterson, John DiMaggio",
@@ -109773,7 +109773,7 @@
   {
     "title": "Teen Titans: The Judas Contract",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Sam Liu",
     "cast": "Stuart Allan, Jake T. Austin, Taissa Farmiga, Christina Ricci, Brandon Soo Hoo",
@@ -109949,7 +109949,7 @@
   {
     "title": "Superman/Batman: Public Enemies",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Sam Liu",
     "cast": "Tim Daly, Kevin Conroy, Clancy Brown, Xander Berkeley, Corey Burton",
@@ -109968,7 +109968,7 @@
   {
     "title": "Suicide Squad: Hell to Pay",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Sam Liu",
     "cast": "Christian Slater, Billy Brown, Kristin Bauer, Gideon Emery, Liam McIntyre",
@@ -109988,7 +109988,7 @@
   {
     "title": "Superman: Doomsday",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Lauren Montgomery, Bruce Timm",
     "cast": "Adam Baldwin, Anne Heche, James Marsters, John DiMaggio, Swoosie Kurtz",
@@ -110098,7 +110098,7 @@
   {
     "title": "Reign of the Supermen",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Sam Liu, Jake Castorena",
     "cast": "Jerry O'Connell, Rebecca Romijn, Rainn Wilson, Cress Williams, Cameron Monaghan",
@@ -110416,7 +110416,7 @@
   {
     "title": "Justice League: Gods and Monsters",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Sam Liu",
     "cast": "Benjamin Bratt, Michael C. Hall, Tamara Taylor, Jason Isaacs, C. Thomas Howell",
@@ -110532,7 +110532,7 @@
   {
     "title": "Futurama: The Beast with a Billion Backs",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Peter Avanzino",
     "cast": "Billy West, Katey Sagal, John DiMaggio, Phil LaMarr, Lauren Tom",
@@ -110553,7 +110553,7 @@
   {
     "title": "Justice Society: World War II",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Jeff Wamester",
     "cast": "Matt Bomer, Stana Katic, Omid Abtahi, Chris Diamantopoulos, Matthew Mercer",
@@ -110608,7 +110608,7 @@
   {
     "title": "Leroy & Stitch",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Bobs Gannaway, Tony Craig",
     "cast": "Daveigh Chase, Chris Sanders, Tia Carrere, Zoe Caldwell, Kevin McDonald",
@@ -110644,7 +110644,7 @@
   {
     "title": "Phineas and Ferb The Movie: Across the 2nd Dimension",
     "year": 2011,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Robert Hughes, Dan Povenmire",
     "cast": "Vincent Martella, Thomas Brodie-Sangster, Dee Bradley Baker, Ashley French, Dan Povenmire",
@@ -113310,7 +113310,7 @@
   {
     "title": "Batman: The Killing Joke",
     "year": 2016,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Sam Liu",
     "cast": "Kevin Conroy, Mark Hamill, Tara Strong, Ray Wise, John DiMaggio",
@@ -113336,7 +113336,7 @@
   {
     "title": "Hoodwinked!",
     "year": 2005,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Cory Edwards",
     "cast": "Anne Hathaway, Glenn Close, Patrick Warburton, Jim Belushi, David Ogden Stiers",
@@ -114035,7 +114035,7 @@
   {
     "title": "Batman: Under the Red Hood",
     "year": 2010,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Brandon Vietti",
     "cast": "Bruce Greenwood, Jensen Ackles, Neil Patrick Harris, Jason Isaacs, John DiMaggio",
@@ -116899,7 +116899,7 @@
   {
     "title": "Batman: Mask of the Phantasm",
     "year": 1993,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Bruce Timm, Eric Radomski",
     "cast": "Kevin Conroy, Dana Delany, Hart Bochner, Stacy Keach, Mark Hamill",
@@ -117397,7 +117397,7 @@
   {
     "title": "Batman: Assault on Arkham",
     "year": 2014,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Ethan Spaulding, Jay Oliva",
     "cast": "Kevin Conroy, Neal McDonough, Hynden Walch, Matthew Gray Gubler, Troy Baker",
@@ -118367,7 +118367,7 @@
   {
     "title": "Batman: Year One",
     "year": 2011,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Sam Liu, Lauren Montgomery",
     "cast": "Ben McKenzie, Bryan Cranston, Eliza Dushku, Jon Polito, Alex Rocco",
@@ -119037,7 +119037,7 @@
   {
     "title": "Batman vs. Robin",
     "year": 2015,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Jay Oliva",
     "cast": "Jason O'Mara, Stuart Allan, David McCallum, Sean Maher, Jeremy Sisto",
@@ -119276,7 +119276,7 @@
   {
     "title": "Corpse Bride",
     "year": 2005,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Tim Burton, Mike Johnson",
     "cast": "Johnny Depp, Helena Bonham Carter, Emily Watson, Tracey Ullman, Paul Whitehouse",
@@ -119310,7 +119310,7 @@
   {
     "title": "The Princess and the Frog",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Ron Clements, John Musker",
     "cast": "Anika Noni Rose, Bruno Campos, Jim Cummings, Michael-Leon Wooley, Keith David",
@@ -119347,7 +119347,7 @@
   {
     "title": "The Book of Life",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Jorge R. Gutierrez",
     "cast": "Diego Luna, Channing Tatum, Zoe Saldaña, Christina Applegate, Eugenio Derbez",
@@ -119979,7 +119979,7 @@
   {
     "title": "Paperman",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "John Kahrs",
     "cast": "John Kahrs, Kari Wahlgren, Jeff Turley, Jack Goldenberg",
@@ -120015,7 +120015,7 @@
   {
     "title": "The Boxtrolls",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Graham Annable, Anthony Stacchi",
     "cast": "Ben Kingsley, Isaac Hempstead Wright, Elle Fanning, Dee Bradley Baker, Toni Collette",
@@ -120088,7 +120088,7 @@
   {
     "title": "Wish",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Fawn Veerasunthorn, Chris Buck",
     "cast": "Ariana DeBose, Chris Pine, Alan Tudyk, Angelique Cabral, Victor Garber",
@@ -120535,7 +120535,7 @@
   {
     "title": "Song of the Sea",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Tomm Moore",
     "cast": "David Rawle, Brendan Gleeson, Lisa Hannigan, Fionnula Flanagan, Lucy O'Connell",
@@ -120564,7 +120564,7 @@
   {
     "title": "Justice League Dark: Apokolips War",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.2,
     "director": "Matt Peters, Christina Sotta",
     "cast": "Matt Ryan, Jerry O'Connell, Taissa Farmiga, Jason O'Mara, Rosario Dawson",
@@ -120589,7 +120589,7 @@
   {
     "title": "Tinker Bell",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Bradley Raymond",
     "cast": "Mae Whitman, Kristin Chenoweth, Raven-Symoné, Lucy Liu, America Ferrera",
@@ -120626,7 +120626,7 @@
   {
     "title": "Cinderella II: Dreams Come True",
     "year": 2002,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "John Kafka",
     "cast": "Jennifer Hale, Rob Paulsen, Corey Burton, Andre Stojka, Russi Taylor",
@@ -120734,7 +120734,7 @@
   {
     "title": "Olaf's Frozen Adventure",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Stevie Wermers-Skelton, Kevin Deters",
     "cast": "Josh Gad, Kristen Bell, Idina Menzel, Jonathan Groff, Eva Bella",
@@ -120834,7 +120834,7 @@
   {
     "title": "Wish Dragon",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Chris Appelhans",
     "cast": "Jimmy Wong, John Cho, Constance Wu, Natasha Liu Bordizzo, Jimmy O. Yang",
@@ -120901,7 +120901,7 @@
   {
     "title": "Mortal Kombat Legends: Scorpion's Revenge",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Ethan Spaulding",
     "cast": "Patrick Seitz, Jordan Rodrigues, Jennifer Carpenter, Joel McHale, Ike Amadi",
@@ -121001,7 +121001,7 @@
   {
     "title": "The Black Cauldron",
     "year": 1985,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Ted Berman, Richard Rich",
     "cast": "Grant Bardsley, Susan Sheridan, John Byner, Nigel Hawthorne, John Hurt",
@@ -121038,7 +121038,7 @@
   {
     "title": "James and the Giant Peach",
     "year": 1996,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Henry Selick",
     "cast": "Paul Terry, Miriam Margolyes, Joanna Lumley, Pete Postlethwaite, Simon Callow",
@@ -121153,7 +121153,7 @@
   {
     "title": "The Addams Family 2",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Greg Tiernan, Conrad Vernon",
     "cast": "Oscar Isaac, Charlize Theron, Chloë Grace Moretz, Javon Walton, Nick Kroll",
@@ -121224,7 +121224,7 @@
   {
     "title": "Over the Moon",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Glen Keane",
     "cast": "Cathy Ang, Phillipa Soo, Robert G. Chiu, Ken Jeong, John Cho",
@@ -121305,7 +121305,7 @@
   {
     "title": "Wolfwalkers",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.2,
     "director": "Tomm Moore, Ross Stewart",
     "cast": "Honor Kneafsey, Eva Whittaker, Sean Bean, Simon McBurney, Tommy Tiernan",
@@ -121407,7 +121407,7 @@
   {
     "title": "Secret of the Wings",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Peggy Holmes",
     "cast": "Mae Whitman, Lucy Hale, Timothy Dalton, Jeff Bennett, Lucy Liu",
@@ -121475,7 +121475,7 @@
   {
     "title": "Cinderella III: A Twist in Time",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Frank Nissen",
     "cast": "Jennifer Hale, Christopher Daniel Barnes, Susanne Blakeslee, Tress MacNeille, Russi Taylor",
@@ -121612,7 +121612,7 @@
   {
     "title": "Bao",
     "year": 2018,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Domee Shi",
     "cast": "Daniel Kailin, Sindy Lau, Sharmaine Yeoh, Tim Zhang",
@@ -122116,7 +122116,7 @@
   {
     "title": "All Dogs Go to Heaven",
     "year": 1989,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Don Bluth",
     "cast": "Burt Reynolds, Dom DeLuise, Judith Barsi, Vic Tayback, Melba Moore",
@@ -122191,7 +122191,7 @@
   {
     "title": "Tinker Bell and the Lost Treasure",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Klay Hall",
     "cast": "Mae Whitman, Jesse McCartney, Jane Horrocks, Lucy Liu, Raven-Symoné",
@@ -122228,7 +122228,7 @@
   {
     "title": "Ruby Gillman, Teenage Kraken",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Kirk DeMicco",
     "cast": "Lana Condor, Toni Collette, Annie Murphy, Sam Richardson, Liza Koshy",
@@ -122257,7 +122257,7 @@
   {
     "title": "Partly Cloudy",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Peter Sohn",
     "cast": "Tony Fucile, Lori Richardson",
@@ -122281,7 +122281,7 @@
   {
     "title": "How to Train Your Dragon: Homecoming",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Tim Johnson",
     "cast": "Jay Baruchel, America Ferrera, Craig Ferguson, Madalyn Gonzalez, Christopher Mintz-Plasse",
@@ -122343,7 +122343,7 @@
   {
     "title": "The Witcher: Nightmare of the Wolf",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Han Kwang Il",
     "cast": "Theo James, Mary McDonnell, Lara Pulver, Graham McTavish, Tom Canton",
@@ -122384,7 +122384,7 @@
   {
     "title": "Beauty and the Beast: The Enchanted Christmas",
     "year": 1997,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Andy Knight",
     "cast": "Paige O'Hara, Robby Benson, Jerry Orbach, David Ogden Stiers, Bernadette Peters",
@@ -122608,7 +122608,7 @@
   {
     "title": "The Swan Princess",
     "year": 1994,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Richard Rich",
     "cast": "Jack Palance, Howard McGillin, Michelle Nicastro, Liz Callaway, John Cleese",
@@ -122640,7 +122640,7 @@
   {
     "title": "Tinker Bell and the Great Fairy Rescue",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Bradley Raymond",
     "cast": "Mae Whitman, Lauren Mote, Michael Sheen, Pamela Adlon, Lucy Liu",
@@ -122707,7 +122707,7 @@
   {
     "title": "Trolls Band Together",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Walt Dohrn",
     "cast": "Anna Kendrick, Justin Timberlake, Camila Cabello, Eric André, Amy Schumer",
@@ -122816,7 +122816,7 @@
   {
     "title": "The Willoughbys",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Kris Pearn",
     "cast": "Will Forte, Maya Rudolph, Alessia Cara, Terry Crews, Martin Short",
@@ -122980,7 +122980,7 @@
   {
     "title": "Waking Life",
     "year": 2001,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Richard Linklater",
     "cast": "Ethan Hawke, Julie Delpy, Wiley Wiggins, Bill Wise, Alex E. Jones",
@@ -123071,7 +123071,7 @@
   {
     "title": "DuckTales: The Movie - Treasure of the Lost Lamp",
     "year": 1990,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Bob Hathcock",
     "cast": "Alan Young, Terence McGovern, Russi Taylor, Richard Libertini, Christopher Lloyd",
@@ -123150,7 +123150,7 @@
   {
     "title": "Shrek the Halls",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Gary Trousdale",
     "cast": "Mike Myers, Eddie Murphy, Cameron Diaz, Antonio Banderas, Cody Cameron",
@@ -123182,7 +123182,7 @@
   {
     "title": "Vincent",
     "year": 1982,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Tim Burton",
     "cast": "Vincent Price",
@@ -123304,7 +123304,7 @@
   {
     "title": "Barbie: Princess Charm School",
     "year": 2011,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Ezekiel Norton",
     "cast": "Diana Kaarina, Morwenna Banks, Nicole Oliver, Brittney Wilson, Ali Liebert",
@@ -123329,7 +123329,7 @@
   {
     "title": "Quest for Camelot",
     "year": 1998,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Frederik Du Chau",
     "cast": "Jessalyn Gilsig, Andrea Corr, Cary Elwes, Bryan White, Gary Oldman",
@@ -123350,7 +123350,7 @@
   {
     "title": "Steven Universe: The Movie",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.2,
     "director": "Rebecca Sugar",
     "cast": "Zach Callison, Deedee Magno Hall, Estelle, Michaela Dietz, Sarah Stiles",
@@ -123388,7 +123388,7 @@
   {
     "title": "The Lord of the Rings: The War of the Rohirrim",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Kenji Kamiyama",
     "cast": "Brian Cox, Gaia Wise, Luke Pasqualino, Laurence Ubong Williams, Lorraine Ashbourne",
@@ -123455,7 +123455,7 @@
   {
     "title": "La luna",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Enrico Casarosa",
     "cast": "Tony Fucile, Krista Sheffler, Phil Sheridan",
@@ -123562,7 +123562,7 @@
   {
     "title": "Barbie in A Mermaid Tale",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Adam Wood",
     "cast": "Kelly Sheridan, Kathleen Barr, Tabitha St. Germain, Peter Mel, Nakia Burrise",
@@ -123629,7 +123629,7 @@
   {
     "title": "The Pagemaster",
     "year": 1994,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Pixote Hunt, Joe Johnston",
     "cast": "Macaulay Culkin, Christopher Lloyd, Whoopi Goldberg, Patrick Stewart, Frank Welker",
@@ -123650,7 +123650,7 @@
   {
     "title": "The Secret of Kells",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Tomm Moore",
     "cast": "Evan McGuire, Christen Mooney, Brendan Gleeson, Mick Lally, Liam Hourican",
@@ -123815,7 +123815,7 @@
   {
     "title": "Wonder Park",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Dylan Brown",
     "cast": "Brianna Denski, Norbert Leo Butz, Ken Hudson Campbell, Mila Kunis, John Oliver",
@@ -123875,7 +123875,7 @@
   {
     "title": "Barbie Fairytopia: Mermaidia",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "William Lau, Walter P. Martishius",
     "cast": "Kelly Sheridan, Lee Tockar, Christopher Gaze, Kathleen Barr, Chiara Zanni",
@@ -124063,7 +124063,7 @@
   {
     "title": "Ciao Alberto",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Kenna Harris",
     "cast": "Jack Dylan Grazer, Marco Barricelli, Jacob Tremblay, Gino La Monica, Arturo Sorino",
@@ -124397,7 +124397,7 @@
   {
     "title": "Orion and the Dark",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Sean Charmatz",
     "cast": "Jacob Tremblay, Paul Walter Hauser, Angela Bassett, Colin Hanks, Natasia Demetriou",
@@ -124698,7 +124698,7 @@
   {
     "title": "The Star",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Timothy Reckart",
     "cast": "Steven Yeun, Gina Rodriguez, Zachary Levi, Keegan-Michael Key, Kelly Clarkson",
@@ -124770,7 +124770,7 @@
   {
     "title": "Futurama: Bender's Game",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Dwayne Carey-Hill",
     "cast": "Billy West, Katey Sagal, John DiMaggio, Tress MacNeille, Maurice LaMarche",
@@ -124826,7 +124826,7 @@
   {
     "title": "The Last Unicorn",
     "year": 1982,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Jules Bass, Arthur Rankin, Jr.",
     "cast": "Mia Farrow, Alan Arkin, Tammy Grimes, Jeff Bridges, Christopher Lee",
@@ -124955,7 +124955,7 @@
   {
     "title": "Once Upon a Snowman",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Trent Correy, Dan Abraham",
     "cast": "Josh Gad, Chris Williams, Idina Menzel, Kristen Bell, Jonathan Groff",
@@ -125084,7 +125084,7 @@
   {
     "title": "Strange Magic",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Gary Rydstrom",
     "cast": "Alan Cumming, Evan Rachel Wood, Elijah Kelley, Meredith Anne Bull, Sam Palladio",
@@ -125165,7 +125165,7 @@
   {
     "title": "Barbie Mariposa",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Conrad Helten",
     "cast": "Chiara Zanni, Tabitha St. Germain, Kathleen Barr, Erin Mathews, Nicole Oliver",
@@ -125223,7 +125223,7 @@
   {
     "title": "Barbie: A Fairy Secret",
     "year": 2011,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Terry Klassen, William Lau",
     "cast": "Diana Kaarina, Adrian Petriw, Britt Irvin, Cassandra Lee Morris, Kate Higgins",
@@ -125247,7 +125247,7 @@
   {
     "title": "Thumbelina",
     "year": 1994,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Gary Goldman, Don Bluth",
     "cast": "Jodi Benson, Gino Conforti, Barbara Cook, Will Ryan, June Foray",
@@ -125423,7 +125423,7 @@
   {
     "title": "Teen Titans Go! vs. Teen Titans",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Jeff Mednikow",
     "cast": "Greg Cipes, Scott Menville, Khary Payton, Tara Strong, Hynden Walch",
@@ -125511,7 +125511,7 @@
   {
     "title": "Trolls Holiday",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Joel Crawford",
     "cast": "Anna Kendrick, Justin Timberlake, Zooey Deschanel, Christopher Mintz-Plasse, James Corden",
@@ -125694,7 +125694,7 @@
   {
     "title": "Pooh's Heffalump Movie",
     "year": 2005,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Frank Nissen",
     "cast": "Jim Cummings, John Fiedler, Kath Soucie, Nikita Hopkins, Ken Sansom",
@@ -125731,7 +125731,7 @@
   {
     "title": "Mortal Kombat Legends: Battle of the Realms",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Ethan Spaulding",
     "cast": "Jordan Rodrigues, Jennifer Carpenter, Joel McHale, Patrick Seitz, Dave B. Mitchell",
@@ -125783,7 +125783,7 @@
   {
     "title": "Green Lantern: First Flight",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Lauren Montgomery",
     "cast": "Christopher Meloni, Victor Garber, Michael Madsen, Tricia Helfer, John Larroquette",
@@ -125831,7 +125831,7 @@
   {
     "title": "Belle's Magical World",
     "year": 1998,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Dale Case, Cullen Blaine",
     "cast": "Robby Benson, Paige O'Hara, David Ogden Stiers, Jerry Orbach, Anne Rogers",
@@ -125908,7 +125908,7 @@
   {
     "title": "22 vs. Earth",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Kevin Nolting",
     "cast": "Tina Fey, Alice Braga, Richard Ayoade, Micah Chen, Adela Drabek",
@@ -125984,7 +125984,7 @@
   {
     "title": "Scooby-Doo! and the Witch's Ghost",
     "year": 1999,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Jim Stenstrum",
     "cast": "Scott Innes, Mary Kay Bergman, Frank Welker, B.J. Ward, Tim Curry",
@@ -126089,7 +126089,7 @@
   {
     "title": "Scrooge: A Christmas Carol",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Stephen Donnelly",
     "cast": "Luke Evans, Olivia Colman, Jessie Buckley, Johnny Flynn, Fra Fee",
@@ -126130,7 +126130,7 @@
   {
     "title": "Mickey's Twice Upon a Christmas",
     "year": 2004,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Matthew O'Callaghan, Peggy Holmes",
     "cast": "Wayne Allwine, Tony Anselmo, Bill Farmer, Jim Cummings, Tress MacNeille",
@@ -126205,7 +126205,7 @@
   {
     "title": "The Brave Little Toaster",
     "year": 1987,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Jerry Rees",
     "cast": "Deanna Oliver, Jon Lovitz, Timothy Stack, Phil Hartman, Timothy E. Day",
@@ -126233,7 +126233,7 @@
   {
     "title": "Ainbo: Spirit of the Amazon",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "José Zelada, Richard Claus",
     "cast": "Lola Raie, Alejandra Gollas, Thom Hoffman, Bernardo de Paula, Dino Andrade",
@@ -126373,7 +126373,7 @@
   {
     "title": "Barbie Fairytopia: Magic of the Rainbow",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "William Lau",
     "cast": "Kelly Sheridan, Lee Tockar, Kathleen Barr, Christopher Gaze, Tabitha St. Germain",
@@ -126426,7 +126426,7 @@
   {
     "title": "Scooby-Doo! and the Loch Ness Monster",
     "year": 2004,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Joe Sichta, Scott Jeralds",
     "cast": "Frank Welker, Casey Kasem, Mindy Cohn, Grey DeLisle, Michael Bell",
@@ -126584,7 +126584,7 @@
   {
     "title": "Scoob!",
     "year": 2020,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Tony Cervone",
     "cast": "Will Forte, Mark Wahlberg, Jason Isaacs, Gina Rodriguez, Zac Efron",
@@ -126910,7 +126910,7 @@
   {
     "title": "Chip 'n Dale: Rescue Rangers",
     "year": 2022,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Akiva Schaffer",
     "cast": "Andy Samberg, John Mulaney, KiKi Layne, Will Arnett, Eric Bana",
@@ -127394,7 +127394,7 @@
   {
     "title": "Batman: Hush",
     "year": 2019,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Justin Copeland",
     "cast": "Jason O'Mara, Jennifer Morrison, Maury Sterling, Sean Maher, Geoffrey Arend",
@@ -128318,7 +128318,7 @@
   {
     "title": "Batman: The Long Halloween, Part One",
     "year": 2021,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Chris Palmer",
     "cast": "Jensen Ackles, Josh Duhamel, Naya Rivera, Billy Burke, Jack Quaid",
@@ -128752,7 +128752,7 @@
   {
     "title": "A Matter of Loaf and Death",
     "year": 2008,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Nick Park",
     "cast": "Peter Sallis, Sally Lindsay, Melissa Collier, Sarah Laborde, Geraldine McEwan",
@@ -128886,7 +128886,7 @@
   {
     "title": "Batman: The Long Halloween, Part Two",
     "year": 2021,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Chris Palmer",
     "cast": "Jensen Ackles, Josh Duhamel, Naya Rivera, Billy Burke, Titus Welliver",
@@ -129704,7 +129704,7 @@
   {
     "title": "Aloha Scooby-Doo!",
     "year": 2005,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Tim Maltby",
     "cast": "Casey Kasem, Frank Welker, Mindy Cohn, Grey DeLisle, Ray Bumatai",
@@ -130056,7 +130056,7 @@
   {
     "title": "Scooby-Doo! in Where's My Mummy?",
     "year": 2005,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Joe Sichta",
     "cast": "Casey Kasem, Frank Welker, Mindy Cohn, Grey DeLisle, Christine Baranski",
@@ -130295,7 +130295,7 @@
   {
     "title": "The Batman vs. Dracula",
     "year": 2005,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Michael Goguen",
     "cast": "Rino Romano, Peter Stormare, Tara Strong, Alastair Duncan, Tom Kenny",
@@ -130319,7 +130319,7 @@
   {
     "title": "Straight Outta Nowhere: Scooby-Doo! Meets Courage the Cowardly Dog",
     "year": 2021,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Cecilia Aranovich",
     "cast": "Matthew Lillard, Thea White, Grey DeLisle, Frank Welker, Kate Micucci",
@@ -130401,7 +130401,7 @@
   {
     "title": "Scooby-Doo and the Alien Invaders",
     "year": 2000,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Jim Stenstrum",
     "cast": "Scott Innes, Mary Kay Bergman, B.J. Ward, Frank Welker, Candi Milo",
@@ -130720,7 +130720,7 @@
   {
     "title": "The Bob's Burgers Movie",
     "year": 2022,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Bernard Derriman, Loren Bouchard",
     "cast": "H. Jon Benjamin, Kristen Schaal, John Roberts, Dan Mintz, Eugene Mirman",
@@ -131060,7 +131060,7 @@
   {
     "title": "Scooby-Doo! and the Legend of the Vampire",
     "year": 2003,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Scott Jeralds",
     "cast": "Frank Welker, Casey Kasem, Heather North, Nicole Jaffe, Jane Wiedlin",
@@ -131091,7 +131091,7 @@
   {
     "title": "Scooby-Doo! and KISS: Rock and Roll Mystery",
     "year": 2015,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Spike Brandt, Tony Cervone",
     "cast": "Frank Welker, Mindy Cohn, Matthew Lillard, Grey DeLisle, Gene Simmons",
@@ -131161,7 +131161,7 @@
   {
     "title": "Scooby-Doo! and the Monster of Mexico",
     "year": 2003,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Scott Jeralds",
     "cast": "Frank Welker, Casey Kasem, Heather North, Nicole Jaffe, Candi Milo",
@@ -131191,7 +131191,7 @@
   {
     "title": "Scooby-Doo! and the Reluctant Werewolf",
     "year": 1988,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Ray Patterson",
     "cast": "Casey Kasem, Don Messick, B.J. Ward, Hamilton Camp, Pat Musick",
@@ -131247,7 +131247,7 @@
   {
     "title": "Scooby-Doo! WrestleMania Mystery",
     "year": 2014,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Brandon Vietti",
     "cast": "Frank Welker, Matthew Lillard, Grey DeLisle, Mindy Cohn, April Jeanette Mendez",
@@ -131440,7 +131440,7 @@
   {
     "title": "Scooby-Doo! Camp Scare",
     "year": 2010,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Ethan Spaulding",
     "cast": "Frank Welker, Mindy Cohn, Matthew Lillard, Grey DeLisle, Dee Bradley Baker",
@@ -131693,7 +131693,7 @@
   {
     "title": "Scooby-Doo and the Ghoul School",
     "year": 1988,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Charles August Nichols",
     "cast": "Casey Kasem, Don Messick, Glynis Johns, Susan Blu, Patty Maloney",
@@ -132044,7 +132044,7 @@
   {
     "title": "Scooby-Doo! Pirates Ahoy!",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Chuck Sheetz",
     "cast": "Frank Welker, Casey Kasem, Mindy Cohn, Grey DeLisle, Ron Perlman",
@@ -132073,7 +132073,7 @@
   {
     "title": "The Lorax",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Chris Renaud",
     "cast": "Danny DeVito, Ed Helms, Zac Efron, Rob Riggle, Taylor Swift",
@@ -132118,7 +132118,7 @@
   {
     "title": "Turbo",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "David Soren",
     "cast": "Ryan Reynolds, Paul Giamatti, Michael Peña, Samuel L. Jackson, Luis Guzmán",
@@ -132157,7 +132157,7 @@
   {
     "title": "Loving Vincent",
     "year": 2017,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Hugh Welchman, DK Welchman",
     "cast": "Douglas Booth, Robert Gulaczyk, Eleanor Tomlinson, Helen McCrory, Saoirse Ronan",
@@ -132185,7 +132185,7 @@
   {
     "title": "Mary and Max",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Adam Elliot",
     "cast": "Toni Collette, Philip Seymour Hoffman, Barry Humphries, Eric Bana, Bethany Whitmore",
@@ -132217,7 +132217,7 @@
   {
     "title": "Home on the Range",
     "year": 2004,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Will Finn, John Sanford",
     "cast": "Roseanne Barr, Judi Dench, Jennifer Tilly, Steve Buscemi, G.W. Bailey",
@@ -132254,7 +132254,7 @@
   {
     "title": "Anomalisa",
     "year": 2015,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Duke Johnson, Charlie Kaufman",
     "cast": "David Thewlis, Jennifer Jason Leigh, Tom Noonan",
@@ -132280,7 +132280,7 @@
   {
     "title": "The Little Mermaid II: Return to the Sea",
     "year": 2000,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Jim Kammerud",
     "cast": "Jodi Benson, Samuel E. Wright, Tara Strong, Pat Carroll, Buddy Hackett",
@@ -132317,7 +132317,7 @@
   {
     "title": "Alvin and the Chipmunks: The Road Chip",
     "year": 2015,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.0,
     "director": "Walt Becker",
     "cast": "Jason Lee, Justin Long, Matthew Gray Gubler, Jesse McCartney, Kimberly Williams-Paisley",
@@ -132351,7 +132351,7 @@
   {
     "title": "Piper",
     "year": 2016,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Alan Barillaro",
     "cast": "",
@@ -132386,7 +132386,7 @@
   {
     "title": "Happy Feet Two",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "George Miller",
     "cast": "Elijah Wood, Robin Williams, P!nk, E. G. Daily, Johnny A. Sanchez",
@@ -132431,7 +132431,7 @@
   {
     "title": "Oliver & Company",
     "year": 1988,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "George Scribner",
     "cast": "Joey Lawrence, Billy Joel, Cheech Marin, Richard Mulligan, Roscoe Lee Browne",
@@ -132468,7 +132468,7 @@
   {
     "title": "Arthur Christmas",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Sarah Smith",
     "cast": "James McAvoy, Hugh Laurie, Bill Nighy, Jim Broadbent, Imelda Staunton",
@@ -132507,7 +132507,7 @@
   {
     "title": "Looney Tunes: Back in Action",
     "year": 2003,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Joe Dante",
     "cast": "Brendan Fraser, Jenna Elfman, Steve Martin, Joe Alaskey, Jeff Bennett",
@@ -132534,7 +132534,7 @@
   {
     "title": "Brother Bear 2",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Ben Gluck",
     "cast": "Patrick Dempsey, Mandy Moore, Jeremy Suarez, Rick Moranis, Dave Thomas",
@@ -132571,7 +132571,7 @@
   {
     "title": "Smurfs: The Lost Village",
     "year": 2017,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Kelly Asbury",
     "cast": "Demi Lovato, Rainn Wilson, Joe Manganiello, Jack McBrayer, Danny Pudi",
@@ -132622,7 +132622,7 @@
   {
     "title": "Barbie as The Princess & the Pauper",
     "year": 2004,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "William Lau",
     "cast": "Kelly Sheridan, Melissa Lyons, Julie Stevens, Mark Hildreth, Mark Luna",
@@ -132650,7 +132650,7 @@
   {
     "title": "Shaun the Sheep Movie",
     "year": 2015,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Mark Burton, Richard Starzak",
     "cast": "Justin Fletcher, John Sparkes, Omid Djalili, Rich Webber, Kate Harbour",
@@ -132693,7 +132693,7 @@
   {
     "title": "An American Tail",
     "year": 1986,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Don Bluth",
     "cast": "Phillip Glasser, Erica Yohn, Nehemiah Persoff, Amy Green, Christopher Plummer",
@@ -132714,7 +132714,7 @@
   {
     "title": "The Garfield Movie",
     "year": 2024,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Mark Dindal",
     "cast": "Chris Pratt, Samuel L. Jackson, Hannah Waddingham, Ving Rhames, Nicholas Hoult",
@@ -132752,7 +132752,7 @@
   {
     "title": "The Rescuers Down Under",
     "year": 1990,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Hendel Butoy, Mike Gabriel",
     "cast": "Bob Newhart, Eva Gabor, John Candy, Tristan Rogers, Adam Ryen",
@@ -132789,7 +132789,7 @@
   {
     "title": "Fantasia 2000",
     "year": 2000,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "James Algar, Gaëtan Brizzi",
     "cast": "Steve Martin, Itzhak Perlman, Quincy Jones, Bette Midler, James Earl Jones",
@@ -132826,7 +132826,7 @@
   {
     "title": "Kronk's New Groove",
     "year": 2005,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Saul Blinkoff, Elliot M. Bour",
     "cast": "Patrick Warburton, Tracey Ullman, Eartha Kitt, David Spade, John Goodman",
@@ -132863,7 +132863,7 @@
   {
     "title": "Leo",
     "year": 2023,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Robert Smigel, Robert Marianetti",
     "cast": "Adam Sandler, Bill Burr, Cecily Strong, Jason Alexander, Rob Schneider",
@@ -132904,7 +132904,7 @@
   {
     "title": "Lady and the Tramp II: Scamp's Adventure",
     "year": 2001,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Darrell Rooney, Jeannine Roussel",
     "cast": "Scott Wolf, Alyssa Milano, Chazz Palminteri, Jeff Bennett, Jodi Benson",
@@ -132940,7 +132940,7 @@
   {
     "title": "For the Birds",
     "year": 2000,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Ralph Eggleston",
     "cast": "Ralph Eggleston",
@@ -132964,7 +132964,7 @@
   {
     "title": "Barbie as Rapunzel",
     "year": 2002,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Owen Hurley",
     "cast": "Kelly Sheridan, Anjelica Huston, Cree Summer, Ian James Corlett, Mark Hildreth",
@@ -132988,7 +132988,7 @@
   {
     "title": "PAW Patrol: The Movie",
     "year": 2021,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Cal Brunker",
     "cast": "Iain Armitage, Will Brisbin, Marsai Martin, Lilly Bartlam, Kingsley Marshall",
@@ -133042,7 +133042,7 @@
   {
     "title": "Barbie in the 12 Dancing Princesses",
     "year": 2006,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Greg Richardson",
     "cast": "Kelly Sheridan, Catherine O'Hara, Christopher Gaze, Nicole Oliver, Jennifer Copping",
@@ -133082,7 +133082,7 @@
   {
     "title": "Tarzan II",
     "year": 2005,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Brian Smith",
     "cast": "Harrison Chad, George Carlin, Brad Garrett, Ron Perlman, Estelle Harris",
@@ -133119,7 +133119,7 @@
   {
     "title": "101 Dalmatians II: Patch's London Adventure",
     "year": 2003,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.0,
     "director": "Brian Smith, Jim Kammerud",
     "cast": "Barry Bostwick, Jason Alexander, Martin Short, Bobby Lockwood, Susanne Blakeslee",
@@ -133156,7 +133156,7 @@
   {
     "title": "The Lion Guard: Return of the Roar",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Howy Parkins",
     "cast": "Max Charles, Joshua Rush, Madison Pettis, Andrew Kishino, Vargus Mason",
@@ -133176,7 +133176,7 @@
   {
     "title": "Geri's Game",
     "year": 1997,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Jan Pinkava",
     "cast": "Bob Peterson",
@@ -133199,7 +133199,7 @@
   {
     "title": "The Pirates! In an Adventure with Scientists!",
     "year": 2012,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Peter Lord",
     "cast": "Hugh Grant, Martin Freeman, Imelda Staunton, David Tennant, Jeremy Piven",
@@ -133232,7 +133232,7 @@
   {
     "title": "TMNT",
     "year": 2007,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Kevin Munroe",
     "cast": "James Arnold Taylor, Mitchell Whitfield, Nolan North, Mikey Kelley, Sarah Michelle Gellar",
@@ -133267,7 +133267,7 @@
   {
     "title": "Tinker Bell and the Legend of the NeverBeast",
     "year": 2014,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Steve Loter",
     "cast": "Ginnifer Goodwin, Mae Whitman, Rosario Dawson, Lucy Liu, Raven-Symoné",
@@ -133304,7 +133304,7 @@
   {
     "title": "Justice League: War",
     "year": 2014,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Jay Oliva",
     "cast": "Michelle Monaghan, Alan Tudyk, Sean Astin, Shemar Moore, Christopher Gorham",
@@ -133329,7 +133329,7 @@
   {
     "title": "The Lego Ninjago Movie",
     "year": 2017,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Charlie Bean, Bob Logan",
     "cast": "Dave Franco, Justin Theroux, Fred Armisen, Abbi Jacobson, Olivia Munn",
@@ -133376,7 +133376,7 @@
   {
     "title": "The Wrong Trousers",
     "year": 1993,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Nick Park",
     "cast": "Peter Sallis",
@@ -133402,7 +133402,7 @@
   {
     "title": "Son of Batman",
     "year": 2014,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Ethan Spaulding",
     "cast": "Jason O'Mara, Stuart Allan, Thomas Gibson, Morena Baccarin, Giancarlo Esposito",
@@ -133421,7 +133421,7 @@
   {
     "title": "Barbie of Swan Lake",
     "year": 2003,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Owen Hurley",
     "cast": "Kelly Sheridan, Mark Hildreth, Kelsey Grammer, Maggie Wheeler, Venus Terzo",
@@ -133445,7 +133445,7 @@
   {
     "title": "Lava",
     "year": 2015,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "James Ford Murphy",
     "cast": "Napua Greig, Kuana Torres Kahele",
@@ -133485,7 +133485,7 @@
   {
     "title": "Tangled Ever After",
     "year": 2012,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Nathan Greno, Byron Howard",
     "cast": "Mandy Moore, Zachary Levi, Alan Dale, Paul F. Tompkins, Kari Wahlgren",
@@ -133522,7 +133522,7 @@
   {
     "title": "Barbie in the Nutcracker",
     "year": 2001,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Owen Hurley",
     "cast": "Kelly Sheridan, Kirby Morrow, Tim Curry, Peter Kelamis, Christopher Gaze",
@@ -133579,7 +133579,7 @@
   {
     "title": "Riley's First Date?",
     "year": 2015,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Josh Cooley",
     "cast": "Kaitlyn Dias, Ben Cox, Kyle MacLachlan, Diane Lane, Pete Docter",
@@ -133614,7 +133614,7 @@
   {
     "title": "The Little Mermaid: Ariel's Beginning",
     "year": 2008,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Peggy Holmes",
     "cast": "Jodi Benson, Samuel E. Wright, Jim Cummings, Sally Field, Tara Strong",
@@ -133651,7 +133651,7 @@
   {
     "title": "Presto",
     "year": 2008,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Doug Sweetland",
     "cast": "Doug Sweetland",
@@ -133676,7 +133676,7 @@
   {
     "title": "Tinker Bell and the Pirate Fairy",
     "year": 2014,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Peggy Holmes",
     "cast": "Mae Whitman, Christina Hendricks, Tom Hiddleston, Lucy Liu, Raven-Symoné",
@@ -133713,7 +133713,7 @@
   {
     "title": "Joseph: King of Dreams",
     "year": 2000,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Rob LaDuca, Robert C. Ramirez",
     "cast": "Ben Affleck, Mark Hamill, Richard Herd, Maureen McGovern, Jodi Benson",
@@ -133733,7 +133733,7 @@
   {
     "title": "Toy Story That Time Forgot",
     "year": 2014,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Steve Purcell",
     "cast": "Kristen Schaal, Kevin McKidd, Tom Hanks, Tim Allen, Emily Hahn",
@@ -133771,7 +133771,7 @@
   {
     "title": "Bambi II",
     "year": 2006,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Brian Pimental",
     "cast": "Alexander Gould, Patrick Stewart, Brendon Baerg, Nicky Jones, Andrea Bowen",
@@ -133808,7 +133808,7 @@
   {
     "title": "In a Heartbeat",
     "year": 2017,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Beth David, Esteban Bravo",
     "cast": "Nick Ainsworth, Kelly Donohue",
@@ -133825,7 +133825,7 @@
   {
     "title": "The Tale of Despereaux",
     "year": 2008,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Robert Stevenhagen, Sam Fell",
     "cast": "Matthew Broderick, Dustin Hoffman, Emma Watson, Tracey Ullman, Kevin Kline",
@@ -133851,7 +133851,7 @@
   {
     "title": "Toy Story of Terror!",
     "year": 2013,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Angus MacLane",
     "cast": "Joan Cusack, Carl Weathers, Tom Hanks, Tim Allen, Stephen Tobolowsky",
@@ -133888,7 +133888,7 @@
   {
     "title": "If Anything Happens I Love You",
     "year": 2020,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Michael Govier, Will McCormack",
     "cast": "",
@@ -133928,7 +133928,7 @@
   {
     "title": "Jack-Jack Attack",
     "year": 2005,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Brad Bird",
     "cast": "Bret Parker, Bud Luckey, Eli Fucile, Jason Lee",
@@ -133965,7 +133965,7 @@
   {
     "title": "Mickey, Donald, Goofy: The Three Musketeers",
     "year": 2004,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Donovan Cook",
     "cast": "Wayne Allwine, Tony Anselmo, Bill Farmer, Russi Taylor, Tress MacNeille",
@@ -134001,7 +134001,7 @@
   {
     "title": "Mickey's Christmas Carol",
     "year": 1983,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Burny Mattinson",
     "cast": "Alan Young, Wayne Allwine, Clarence Nash, Hal Smith, Will Ryan",
@@ -134038,7 +134038,7 @@
   {
     "title": "Day & Night",
     "year": 2010,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Teddy Newton",
     "cast": "Wayne Dyer",
@@ -134074,7 +134074,7 @@
   {
     "title": "Winnie the Pooh",
     "year": 2011,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Don Hall, Stephen J. Anderson",
     "cast": "Jim Cummings, Bud Luckey, Craig Ferguson, Travis Oates, Tom Kenny",
@@ -134110,7 +134110,7 @@
   {
     "title": "A Close Shave",
     "year": 1996,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Nick Park",
     "cast": "Peter Sallis, Anne Reid",
@@ -134136,7 +134136,7 @@
   {
     "title": "Missing Link",
     "year": 2019,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Chris Butler",
     "cast": "Hugh Jackman, Zoe Saldaña, Zach Galifianakis, Stephen Fry, Timothy Olyphant",
@@ -134174,7 +134174,7 @@
   {
     "title": "The Breadwinner",
     "year": 2017,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Nora Twomey",
     "cast": "Saara Chaudry, Soma Bhatia, Noorin Gulamgaus, Laara Sadiq, Ali Badshah",
@@ -134202,7 +134202,7 @@
   {
     "title": "Planes: Fire & Rescue",
     "year": 2014,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Bobs Gannaway",
     "cast": "Ed Harris, Dane Cook, Julie Bowen, Curtis Armstrong, John Michael Higgins",
@@ -134239,7 +134239,7 @@
   {
     "title": "Chicken Run: Dawn of the Nugget",
     "year": 2023,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Sam Fell",
     "cast": "Thandiwe Newton, Zachary Levi, Bella Ramsey, Imelda Staunton, Lynn Ferguson",
@@ -134280,7 +134280,7 @@
   {
     "title": "Barbie and the Diamond Castle",
     "year": 2008,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Gino Nichele",
     "cast": "Kelly Sheridan, Melissa Lyons, Maryke Hendrikse, Cassidy Ladden, Nicole Oliver",
@@ -134305,7 +134305,7 @@
   {
     "title": "Early Man",
     "year": 2018,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Nick Park",
     "cast": "Eddie Redmayne, Tom Hiddleston, Maisie Williams, Timothy Spall, Miriam Margolyes",
@@ -134341,7 +134341,7 @@
   {
     "title": "We Bare Bears: The Movie",
     "year": 2020,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Daniel Chong",
     "cast": "Eric Edelstein, Bobby Moynihan, Demetri Martin, Marc Evan Jackson, Jason Lee",
@@ -134381,7 +134381,7 @@
   {
     "title": "Barbie: A Fashion Fairytale",
     "year": 2010,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "William Lau",
     "cast": "Diana Kaarina, Adrian Petriw, Tabitha St. Germain, Patricia Drake, Alexa Devine",
@@ -134422,7 +134422,7 @@
   {
     "title": "Back to the Outback",
     "year": 2021,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Claire Knight, Harry Cripps",
     "cast": "Isla Fisher, Tim Minchin, Eric Bana, Guy Pearce, Miranda Tapsell",
@@ -134464,7 +134464,7 @@
   {
     "title": "An American Tail: Fievel Goes West",
     "year": 1991,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Phil Nibbelink, Simon Wells",
     "cast": "Phillip Glasser, James Stewart, Erica Yohn, Cathy Cavadini, Nehemiah Persoff",
@@ -134485,7 +134485,7 @@
   {
     "title": "Beavis and Butt-Head Do America",
     "year": 1996,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Mike Judge",
     "cast": "Mike Judge, Bruce Willis, Demi Moore, Cloris Leachman, Robert Stack",
@@ -134526,7 +134526,7 @@
   {
     "title": "The Bad Guys 2",
     "year": 2025,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Pierre Perifel",
     "cast": "Sam Rockwell, Marc Maron, Awkwafina, Craig Robinson, Anthony Ramos",
@@ -134570,7 +134570,7 @@
   {
     "title": "Barbie as the Island Princess",
     "year": 2007,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Greg Richardson",
     "cast": "Kelly Sheridan, Melissa Lyons, Alessandro Juliani, Christopher Gaze, Steve Marvel",
@@ -134593,7 +134593,7 @@
   {
     "title": "Barbie and the Magic of Pegasus",
     "year": 2005,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Greg Richardson",
     "cast": "Kelly Sheridan, Kathleen Barr, Lalainia Lindbjerg, Colin Murdock, Mark Hildreth",
@@ -134633,7 +134633,7 @@
   {
     "title": "Memoir of a Snail",
     "year": 2024,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Adam Elliot",
     "cast": "Sarah Snook, Kodi Smit-McPhee, Jacki Weaver, Magda Szubanski, Dominique Pinon",
@@ -134675,7 +134675,7 @@
   {
     "title": "Woody Woodpecker",
     "year": 2017,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Alex Zamm",
     "cast": "Eric Bauza, Timothy Omundson, Thaila Ayala, Graham Verchere, Jordana Largy",
@@ -134700,7 +134700,7 @@
   {
     "title": "Vivo",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Kirk DeMicco",
     "cast": "Lin-Manuel Miranda, Ynairaly Simo, Zoe Saldaña, Juan de Marcos González, Brian Tyree Henry",
@@ -134742,7 +134742,7 @@
   {
     "title": "Batman: Gotham Knight",
     "year": 2008,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Yasuhiro Aoki, Futoshi Higashide",
     "cast": "Kevin Conroy, Jason Marsden, Scott Menville, George Newbern, Corey Padnos",
@@ -134763,7 +134763,7 @@
   {
     "title": "Mike's New Car",
     "year": 2002,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Pete Docter, Roger Gould",
     "cast": "Billy Crystal, John Goodman",
@@ -134787,7 +134787,7 @@
   {
     "title": "Barbie and the Three Musketeers",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "William Lau",
     "cast": "Kelly Sheridan, Tim Curry, Kira Tozer, Willow Johnson, Dorla Bell",
@@ -134811,7 +134811,7 @@
   {
     "title": "The Boy, the Mole, the Fox and the Horse",
     "year": 2022,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 8.2,
     "director": "Peter Baynton, Charlie Mackesy",
     "cast": "Jude Coward Nicoll, Tom Hollander, Idris Elba, Gabriel Byrne",
@@ -134854,7 +134854,7 @@
   {
     "title": "Mickey's Once Upon a Christmas",
     "year": 1999,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Alex Mann, Toby Shelton",
     "cast": "Kelsey Grammer, Wayne Allwine, Russi Taylor, Tony Anselmo, Diane Michelle",
@@ -134891,7 +134891,7 @@
   {
     "title": "The Fox and the Hound 2",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.0,
     "director": "Jim Kammerud",
     "cast": "Reba McEntire, Patrick Swayze, Jonah Bobo, Harrison Fahn, Jeff Foxworthy",
@@ -134928,7 +134928,7 @@
   {
     "title": "Ice Age: A Mammoth Christmas",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Karen Disher",
     "cast": "Ray Romano, John Leguizamo, Queen Latifah, Denis Leary, Seann William Scott",
@@ -134968,7 +134968,7 @@
   {
     "title": "Hawaiian Vacation",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Gary Rydstrom",
     "cast": "Tom Hanks, Tim Allen, Joan Cusack, Don Rickles, Estelle Harris",
@@ -135004,7 +135004,7 @@
   {
     "title": "An Extremely Goofy Movie",
     "year": 2000,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Douglas McCarthy",
     "cast": "Bill Farmer, Jason Marsden, Jeff Bennett, Jim Cummings, Brad Garrett",
@@ -135041,7 +135041,7 @@
   {
     "title": "Marcel the Shell with Shoes On",
     "year": 2022,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Dean Fleischer Camp",
     "cast": "Jenny Slate, Dean Fleischer Camp, Isabella Rossellini, Joe Gabler, Shari Finkelstein",
@@ -135070,7 +135070,7 @@
   {
     "title": "The Good, the Bart, and the Loki",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "David Silverman",
     "cast": "Tom Hiddleston, Dan Castellaneta, Nancy Cartwright, Yeardley Smith, Maurice LaMarche",
@@ -135105,7 +135105,7 @@
   {
     "title": "A Turtle's Tale: Sammy's Adventures",
     "year": 2010,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Ben Stassen",
     "cast": "Yuri Lowenthal, Gemma Arterton, Isabelle Fuhrman, Melanie Griffith, Tim Curry",
@@ -135134,7 +135134,7 @@
   {
     "title": "Tarzan & Jane",
     "year": 2002,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Victor Cook, Steve Loter",
     "cast": "Michael T. Weiss, Olivia D'Abo, Jeff Bennett, Jim Cummings, April Winchell",
@@ -135171,7 +135171,7 @@
   {
     "title": "Luxo Jr.",
     "year": 1986,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "John Lasseter",
     "cast": "",
@@ -135194,7 +135194,7 @@
   {
     "title": "Batman and Harley Quinn",
     "year": 2017,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Sam Liu",
     "cast": "Kevin Conroy, Melissa Rauch, Paget Brewster, Loren Lester, Kevin Michael Richardson",
@@ -135215,7 +135215,7 @@
   {
     "title": "Wallace & Gromit: Vengeance Most Fowl",
     "year": 2024,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Nick Park, Merlin Crossingham",
     "cast": "Ben Whitehead, Peter Kay, Lauren Patel, Reece Shearsmith, Diane Morgan",
@@ -135258,7 +135258,7 @@
   {
     "title": "Barbie: The Princess & the Popstar",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Ezekiel Norton",
     "cast": "Kelly Sheridan, Jennifer Waris, Ashleigh Ball, Tiffany Giardina, Ellie King",
@@ -135295,7 +135295,7 @@
   {
     "title": "The Rugrats Movie",
     "year": 1998,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Igor Kovalyov, Norton Virgien",
     "cast": "Whoopi Goldberg, David Spade, E. G. Daily, Tara Strong, Christine Cavanaugh",
@@ -135328,7 +135328,7 @@
   {
     "title": "Tom and Jerry: The Movie",
     "year": 1993,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Phil Roman",
     "cast": "Richard Kind, Dana Hill, Anndi McAfee, Tony Jay, Rip Taylor",
@@ -135349,7 +135349,7 @@
   {
     "title": "The Tigger Movie",
     "year": 2000,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Jun Falkenstein",
     "cast": "Jim Cummings, Nikita Hopkins, Ken Sansom, John Fiedler, Peter Cullen",
@@ -135386,7 +135386,7 @@
   {
     "title": "Knick Knack",
     "year": 1989,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "John Lasseter",
     "cast": "",
@@ -135409,7 +135409,7 @@
   {
     "title": "One Man Band",
     "year": 2005,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Mark Andrews, Andrew Jimenez",
     "cast": "",
@@ -135433,7 +135433,7 @@
   {
     "title": "The Land Before Time II: The Great Valley Adventure",
     "year": 1994,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Roy Allen Smith",
     "cast": "Scott McAfee, Candace Hutson, Heather Hogan, Jeff Bennett, Rob Paulsen",
@@ -135453,7 +135453,7 @@
   {
     "title": "Futurama: Into the Wild Green Yonder",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Peter Avanzino",
     "cast": "Billy West, Katey Sagal, John DiMaggio, Tress MacNeille, Maurice LaMarche",
@@ -135474,7 +135474,7 @@
   {
     "title": "The Transformers: The Movie",
     "year": 1986,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Nelson Shin",
     "cast": "Judd Nelson, Peter Cullen, Frank Welker, Leonard Nimoy, Orson Welles",
@@ -135495,7 +135495,7 @@
   {
     "title": "Boundin'",
     "year": 2003,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Bud Luckey",
     "cast": "Bud Luckey",
@@ -135532,7 +135532,7 @@
   {
     "title": "PAW Patrol: Mighty Pups",
     "year": 2018,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Unknown",
     "cast": "Max Calinescu, Devan Cohen, Drew Davis, Samuel Faraci, Kallan Holley",
@@ -135579,7 +135579,7 @@
   {
     "title": "A Shaun the Sheep Movie: Farmageddon",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Will Becher, Richard Phelan",
     "cast": "Justin Fletcher, John Sparkes, Amalia Vitale, Kate Harbour, David Holt",
@@ -135625,7 +135625,7 @@
   {
     "title": "The Blue Umbrella",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Saschka Unseld",
     "cast": "Sarah Jaffe",
@@ -135661,7 +135661,7 @@
   {
     "title": "Small Fry",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Angus MacLane",
     "cast": "Tom Hanks, Tim Allen, Joan Cusack, Estelle Harris, Wallace Shawn",
@@ -135697,7 +135697,7 @@
   {
     "title": "Barbie in 'A Christmas Carol'",
     "year": 2008,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "William Lau",
     "cast": "Kelly Sheridan, Morwenna Banks, Melissa Lyons, Prudence Edwards, Leanne Araya",
@@ -135717,7 +135717,7 @@
   {
     "title": "The Congress",
     "year": 2013,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Ari Folman",
     "cast": "Robin Wright, Harvey Keitel, Jon Hamm, Kodi Smit-McPhee, Danny Huston",
@@ -135741,7 +135741,7 @@
   {
     "title": "Balto: Wolf Quest",
     "year": 2002,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Phil Weinstein",
     "cast": "Maurice LaMarche, Jodi Benson, Lacey Chabert, David Carradine, Mark Hamill",
@@ -135762,7 +135762,7 @@
   {
     "title": "Spirit Untamed",
     "year": 2021,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Elaine Bogan",
     "cast": "Isabela Merced, Julianne Moore, Marsai Martin, Mckenna Grace, Walton Goggins",
@@ -135793,7 +135793,7 @@
   {
     "title": "Justice League: The New Frontier",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Dave Bullock",
     "cast": "David Boreanaz, Miguel Ferrer, Neil Patrick Harris, John Heard, Lucy Lawless",
@@ -135813,7 +135813,7 @@
   {
     "title": "Curious George",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Matthew O'Callaghan",
     "cast": "Will Ferrell, Drew Barrymore, David Cross, Eugene Levy, Joan Plowright",
@@ -135850,7 +135850,7 @@
   {
     "title": "All Star Superman",
     "year": 2011,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Sam Liu",
     "cast": "James Denton, Christina Hendricks, Anthony LaPaglia, Ed Asner, Linda Cardellini",
@@ -135875,7 +135875,7 @@
   {
     "title": "Scooby-Doo and the Cyber Chase",
     "year": 2001,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Jim Stenstrum",
     "cast": "Scott Innes, Grey DeLisle, B.J. Ward, Frank Welker, Gary Anthony Sturgis",
@@ -135907,7 +135907,7 @@
   {
     "title": "Batman vs Teenage Mutant Ninja Turtles",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Jake Castorena",
     "cast": "Troy Baker, Eric Bauza, Darren Criss, Kyle Mooney, Baron Vaughn",
@@ -135928,7 +135928,7 @@
   {
     "title": "Planet Hulk",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Sam Liu",
     "cast": "Rick D. Wasserman, Lisa Ann Beley, Mark Hildreth, Liam O'Brien, Kevin Michael Richardson",
@@ -135947,7 +135947,7 @@
   {
     "title": "PAW Patrol: The Mighty Movie",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Cal Brunker",
     "cast": "Mckenna Grace, Taraji P. Henson, Marsai Martin, Iain Armitage, Ron Pardo",
@@ -135989,7 +135989,7 @@
   {
     "title": "Green Lantern: Emerald Knights",
     "year": 2011,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Jay Oliva, Lauren Montgomery",
     "cast": "Nathan Fillion, Jason Isaacs, Elisabeth Moss, Henry Rollins, Arnold Vosloo",
@@ -136019,7 +136019,7 @@
   {
     "title": "Rumble",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Hamish Grieve",
     "cast": "Will Arnett, Geraldine Viswanathan, Stephen A. Smith, Terry Crews, Jimmy Tatro",
@@ -136039,7 +136039,7 @@
   {
     "title": "The Son of Bigfoot",
     "year": 2017,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Jérémie Degruson, Ben Stassen",
     "cast": "Pappy Faulkner, Christopher Lee Parson, Terrence Stone, Marieve Herington, Cinda Adams",
@@ -136073,7 +136073,7 @@
   {
     "title": "Wonder Woman: Bloodlines",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Justin Copeland, Sam Liu",
     "cast": "Rosario Dawson, Jeffrey Donovan, Marie Avgeropoulos, Kimberly Brooks, Ray Chase",
@@ -136094,7 +136094,7 @@
   {
     "title": "Puss in Boots: The Three Diablos",
     "year": 2012,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Raman Hui Shing-Ngai",
     "cast": "Antonio Banderas, Gilles Marini, Charlotte Newhouse, Chris Miller, Walt Dohrn",
@@ -136114,7 +136114,7 @@
   {
     "title": "Partysaurus Rex",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Mark A. Walsh",
     "cast": "Wallace Shawn, Tom Hanks, Tim Allen, Corey Burton, Tony Cox",
@@ -136150,7 +136150,7 @@
   {
     "title": "Walking with Dinosaurs",
     "year": 2013,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Neil Nightingale, Barry Cook",
     "cast": "Karl Urban, Charlie Rowe, Angourie Rice, Justin Long, John Leguizamo",
@@ -136188,7 +136188,7 @@
   {
     "title": "Interstella 5555: The 5tory of the 5ecret 5tar 5ystem",
     "year": 2003,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Kazuhisa Takenouchi, Leiji Matsumoto",
     "cast": "Romanthony, Thomas Bangalter",
@@ -136209,7 +136209,7 @@
   {
     "title": "Barbie Presents: Thumbelina",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Conrad Helten",
     "cast": "Kelly Sheridan, Anna Cummer, Kelly Metzger, Tabitha St. Germain, Cathy Weseluck",
@@ -136229,7 +136229,7 @@
   {
     "title": "Ice Age: The Great Egg-Scapade",
     "year": 2016,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Ricardo Curtis",
     "cast": "Ray Romano, John Leguizamo, Denis Leary, Taraji P. Henson, Queen Latifah",
@@ -136266,7 +136266,7 @@
   {
     "title": "Scared Shrekless",
     "year": 2010,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Gary Trousdale",
     "cast": "Mike Myers, Cameron Diaz, Antonio Banderas, Dean Edwards, Conrad Vernon",
@@ -136286,7 +136286,7 @@
   {
     "title": "Batman & Mr. Freeze: SubZero",
     "year": 1998,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Boyd Kirkland",
     "cast": "Kevin Conroy, Michael Ansara, Loren Lester, Mary Kay Bergman, Robert Costanzo",
@@ -136307,7 +136307,7 @@
   {
     "title": "Tin Toy",
     "year": 1988,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "John Lasseter",
     "cast": "Sárközi Olivér",
@@ -136330,7 +136330,7 @@
   {
     "title": "Superman: Man of Tomorrow",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Chris Palmer",
     "cast": "Darren Criss, Zachary Quinto, Ryan Hurst, Ike Amadi, Alexandra Daddario",
@@ -136355,7 +136355,7 @@
   {
     "title": "Entergalactic",
     "year": 2022,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "Fletcher Moules",
     "cast": "Kid Cudi, Jessica Williams, Laura Harrier, Ty Dolla Sign, Timothée Chalamet",
@@ -136394,7 +136394,7 @@
   {
     "title": "Hair Love",
     "year": 2019,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Matthew A. Cherry, Everett Downing Jr.",
     "cast": "Issa Rae",
@@ -136413,7 +136413,7 @@
   {
     "title": "Rugrats in Paris: The Movie",
     "year": 2000,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Stig Bergqvist, Paul Demeyer",
     "cast": "E. G. Daily, Christine Cavanaugh, Cheryl Chase, Susan Sarandon, John Lithgow",
@@ -136442,7 +136442,7 @@
   {
     "title": "Barbie in A Mermaid Tale 2",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "William Lau",
     "cast": "Kelly Sheridan, Ashleigh Ball, Kathleen Barr, Nicole Oliver, Nakia Burrise",
@@ -136466,7 +136466,7 @@
   {
     "title": "Mater and the Ghostlight",
     "year": 2006,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "John Lasseter",
     "cast": "Larry the Cable Guy, Owen Wilson, Bonnie Hunt, Paul Newman, Michael Wallis",
@@ -136501,7 +136501,7 @@
   {
     "title": "DC Showcase - Batman: Death in the Family",
     "year": 2020,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Brandon Vietti",
     "cast": "Bruce Greenwood, Vincent Martella, John DiMaggio, Zehra Fazal, Gary Cole",
@@ -136520,7 +136520,7 @@
   {
     "title": "South Park: Post COVID: The Return of COVID",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Trey Parker",
     "cast": "Trey Parker, Matt Stone, April Stewart, Kimberly Brooks, Mona Marshall",
@@ -136572,7 +136572,7 @@
   {
     "title": "Deathstroke: Knights & Dragons - The Movie",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Sung Jin Ahn",
     "cast": "Michael Chiklis, Sasha Alexander, Chris Jai Alex, Faye Mata, Griffin Puatu",
@@ -136592,7 +136592,7 @@
   {
     "title": "UglyDolls",
     "year": 2019,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Kelly Asbury",
     "cast": "Kelly Clarkson, Janelle Monáe, Blake Shelton, Wanda Sykes, Gabriel Iglesias",
@@ -136640,7 +136640,7 @@
   {
     "title": "Kung Fu Panda: Secrets of the Furious Five",
     "year": 2008,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Raman Hui Shing-Ngai",
     "cast": "Jack Black, Dustin Hoffman, David Cross, Randall Duk Kim, Elizabeth Ann Bennett",
@@ -136660,7 +136660,7 @@
   {
     "title": "The Nut Job 2: Nutty by Nature",
     "year": 2017,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Cal Brunker",
     "cast": "Will Arnett, Maya Rudolph, Bobby Cannavale, Bobby Moynihan, Isabela Merced",
@@ -136697,7 +136697,7 @@
   {
     "title": "Superman: Unbound",
     "year": 2013,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "James Tucker",
     "cast": "Matt Bomer, John Noble, Stana Katic, Molly C. Quinn, Diedrich Bader",
@@ -136720,7 +136720,7 @@
   {
     "title": "Teen Titans: Trouble in Tokyo",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Michael Chang, Matt Youngberg",
     "cast": "Greg Cipes, Scott Menville, Khary Payton, Tara Strong, Hynden Walch",
@@ -136743,7 +136743,7 @@
   {
     "title": "Superman vs. The Elite",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Michael Chang",
     "cast": "George Newbern, Pauley Perrette, Robin Atkin Downes, Dee Bradley Baker, Ogie Banks",
@@ -136768,7 +136768,7 @@
   {
     "title": "Tom and Jerry Cowboy Up!",
     "year": 2022,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Darrell Van Citters",
     "cast": "George Ackles, Sean Burgos, Trevor Devall, Chris Edgerly, Georgie Kidder",
@@ -136788,7 +136788,7 @@
   {
     "title": "Family Guy Presents: It's a Trap!",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Peter Shin",
     "cast": "Seth MacFarlane, Alex Borstein, Seth Green, Mila Kunis, Carrie Fisher",
@@ -136809,7 +136809,7 @@
   {
     "title": "Carl's Date",
     "year": 2023,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Bob Peterson",
     "cast": "Ed Asner, Bob Peterson",
@@ -136846,7 +136846,7 @@
   {
     "title": "Blade Runner: Black Out 2022",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Shinichiro Watanabe",
     "cast": "Jovan Jackson, Luci Christian, Edward James Olmos, David Anthony Matranga, Joel McCrary",
@@ -136884,7 +136884,7 @@
   {
     "title": "We're Back! A Dinosaur's Story",
     "year": 1993,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Dick Zondag, Simon Wells",
     "cast": "John Goodman, René Le Vant, Felicity Kendal, Charles Fleischer, Walter Cronkite",
@@ -136905,7 +136905,7 @@
   {
     "title": "Dug's Special Mission",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Ronnie del Carmen",
     "cast": "Bob Peterson, Delroy Lindo, Jerome Ranft, Ed Asner, Jordan Nagai",
@@ -136929,7 +136929,7 @@
   {
     "title": "Batman: Mystery of the Batwoman",
     "year": 2003,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Tim Maltby, Curt Geda",
     "cast": "Kevin Conroy, Kimberly Brooks, Kelly Ripa, Elisa Gabrielli, Kyra Sedgwick",
@@ -136953,7 +136953,7 @@
   {
     "title": "That Christmas",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Simon Otto",
     "cast": "Brian Cox, Bill Nighy, Fiona Shaw, Jack Wisniewski, Jodie Whittaker",
@@ -136994,7 +136994,7 @@
   {
     "title": "Barbie and the Secret Door",
     "year": 2014,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Karen J. Lloyd",
     "cast": "Kelly Sheridan, Brittany McDonald, Ashleigh Ball, Chanelle Peloso, Tabitha St. Germain",
@@ -137017,7 +137017,7 @@
   {
     "title": "The Simpsons in Plusaversary",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "David Silverman",
     "cast": "Dan Castellaneta, Nancy Cartwright, Yeardley Smith, Hank Azaria, Tress MacNeille",
@@ -137040,7 +137040,7 @@
   {
     "title": "Once Upon a Studio",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.3,
     "director": "Trent Correy, Dan Abraham",
     "cast": "Chris Diamantopoulos, Kaitlyn Robrock, Tony Anselmo, Bill Farmer, Jim Cummings",
@@ -137076,7 +137076,7 @@
   {
     "title": "Regular Show: The Movie",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "J.G. Quintel",
     "cast": "J.G. Quintel, William Salyers, Sam Marin, Mark Hamill, Minty Lewis",
@@ -137112,7 +137112,7 @@
   {
     "title": "Barbie: Spy Squad",
     "year": 2016,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Conrad Helten",
     "cast": "Erica Lindbeck, Stephanie Sheh, Jenny Pellicer, Alyssya Swales, Elizabeth Irving",
@@ -137136,7 +137136,7 @@
   {
     "title": "Dragons: Gift of the Night Fury",
     "year": 2011,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Tom Owens",
     "cast": "Jay Baruchel, Gerard Butler, Craig Ferguson, America Ferrera, Jonah Hill",
@@ -137164,7 +137164,7 @@
   {
     "title": "Stewie Griffin: The Untold Story",
     "year": 2005,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Pete Michels",
     "cast": "Seth MacFarlane, Alex Borstein, Seth Green, Mila Kunis, Patrick Warburton",
@@ -137185,7 +137185,7 @@
   {
     "title": "Lou",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Dave Mullins",
     "cast": "",
@@ -137220,7 +137220,7 @@
   {
     "title": "My Little Pony: The Movie",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Jayson Thiessen",
     "cast": "Tara Strong, Ashleigh Ball, Andrea Libman, Tabitha St. Germain, Cathy Weseluck",
@@ -137268,7 +137268,7 @@
   {
     "title": "The Land Before Time III: The Time of the Great Giving",
     "year": 1995,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Roy Allen Smith",
     "cast": "Scott McAfee, Candace Hutson, Heather Hogan, Jeff Bennett, Rob Paulsen",
@@ -137288,7 +137288,7 @@
   {
     "title": "Monster Pets: A Hotel Transylvania Short",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Jennifer Kluska, Derek Drymon",
     "cast": "Brian Hull, Jennifer Kluska, Derek Drymon, Genndy Tartakovsky, Jon Olson",
@@ -137307,7 +137307,7 @@
   {
     "title": "Dead Space: Downfall",
     "year": 2008,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Chuck Patton",
     "cast": "Bruce Boxleitner, Grey DeLisle, Jeff Bennett, Jim Cummings, Lia Sargent",
@@ -137340,7 +137340,7 @@
   {
     "title": "Justice League: Crisis on Infinite Earths Part One",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Jeff Wamester",
     "cast": "Matt Bomer, Jensen Ackles, Darren Criss, Meg Donnelly, Stana Katic",
@@ -137366,7 +137366,7 @@
   {
     "title": "Diary of a Wimpy Kid",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Swinton O. Scott III",
     "cast": "Brady Noon, Ethan William Childress, Hunter Dillon, Erica Cerra, Chris Diamantopoulos",
@@ -137402,7 +137402,7 @@
   {
     "title": "Phineas and Ferb the Movie: Candace Against the Universe",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Dan Povenmire, Bob Bowen",
     "cast": "Ashley French, Vincent Martella, David Errigo Jr., Dan Povenmire, Olivia Olson",
@@ -137438,7 +137438,7 @@
   {
     "title": "Barbie in the Pink Shoes",
     "year": 2013,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Owen Hurley",
     "cast": "Kelly Sheridan, Katie Crown, Ali Liebert, Brett Dier, Tabitha St. Germain",
@@ -137463,7 +137463,7 @@
   {
     "title": "Piglet's Big Movie",
     "year": 2003,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Francis Glebas",
     "cast": "John Fiedler, Jim Cummings, Nikita Hopkins, Ken Sansom, Peter Cullen",
@@ -137500,7 +137500,7 @@
   {
     "title": "Kitbull",
     "year": 2019,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Rosana Sullivan",
     "cast": "",
@@ -137535,7 +137535,7 @@
   {
     "title": "The Madagascar Penguins in a Christmas Caper",
     "year": 2005,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Gary Trousdale",
     "cast": "Tom McGrath, Chris Miller, Christopher Knights, John DiMaggio, Bill Fagerbakke",
@@ -137556,7 +137556,7 @@
   {
     "title": "Ultimate Avengers: The Movie",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Steven E. Gordon, Curt Geda",
     "cast": "Justin Gross, Grey DeLisle, Nolan North, Olivia D'Abo, Marc Worden",
@@ -137575,7 +137575,7 @@
   {
     "title": "South Park: Post COVID",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Trey Parker",
     "cast": "Trey Parker, Matt Stone, April Stewart, Mona Marshall, Kimberly Brooks",
@@ -137627,7 +137627,7 @@
   {
     "title": "Tangled: Before Ever After",
     "year": 2017,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Tom Caulfield, Stephen Sandoval",
     "cast": "Mandy Moore, Zachary Levi, Eden Espinosa, Clancy Brown, Julie Bowen",
@@ -137664,7 +137664,7 @@
   {
     "title": "Your Friend the Rat",
     "year": 2007,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Jim Capobianco",
     "cast": "Patton Oswalt, Peter Sohn, Lou Romano, Jim Capobianco, John Ratzenberger",
@@ -137700,7 +137700,7 @@
   {
     "title": "Pooh's Grand Adventure: The Search for Christopher Robin",
     "year": 1997,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Karl Geurs",
     "cast": "Jim Cummings, John Fiedler, Ken Sansom, Paul Winchell, Peter Cullen",
@@ -137736,7 +137736,7 @@
   {
     "title": "The Barbie Diaries",
     "year": 2006,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Kallan Kagan, Eric Fogel",
     "cast": "Kelly Sheridan, Sarah Edmondson, Venus Terzo, Matt Hill, Chiara Zanni",
@@ -137756,7 +137756,7 @@
   {
     "title": "Far from the Tree",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Natalie Nourigat",
     "cast": "",
@@ -137791,7 +137791,7 @@
   {
     "title": "Ultraman: Rising",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.0,
     "director": "Shannon Tindle",
     "cast": "Christopher Sean, Gedde Watanabe, Tamlyn Tomita, Keone Young, Julia Harriman",
@@ -137832,7 +137832,7 @@
   {
     "title": "Maggie Simpson in \"The Longest Daycare\"",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "David Silverman",
     "cast": "",
@@ -137855,7 +137855,7 @@
   {
     "title": "Justice League vs. the Fatal Five",
     "year": 2019,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Sam Liu",
     "cast": "Elyes Gabel, Diane Guerrero, Kevin Conroy, Susan Eisenberg, George Newbern",
@@ -137876,7 +137876,7 @@
   {
     "title": "Wendell & Wild",
     "year": 2022,
-    "genre": "Horror",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Henry Selick",
     "cast": "Lyric Ross, Keegan-Michael Key, Jordan Peele, Sam Zelaya, James Hong",
@@ -137917,7 +137917,7 @@
   {
     "title": "Yu-Gi-Oh! The Movie",
     "year": 2004,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Hatsuki Tsuji",
     "cast": "Dan Green, Eric Stuart, Scott Rayow, Wayne Grayson, Gregory Abbey",
@@ -137955,7 +137955,7 @@
   {
     "title": "Legends of Oz: Dorothy's Return",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Dan St. Pierre, Will Finn",
     "cast": "Lea Michele, Martin Short, Bernadette Peters, Dan Aykroyd, Kelsey Grammer",
@@ -137984,7 +137984,7 @@
   {
     "title": "Kung Fu Panda Holiday",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Tim Johnson",
     "cast": "Jack Black, Dustin Hoffman, Angelina Jolie, Seth Rogen, Lucy Liu",
@@ -138011,7 +138011,7 @@
   {
     "title": "Hey Arnold! The Movie",
     "year": 2002,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Tuck Tucker",
     "cast": "Spencer Klein, Francesca Marie Smith, Jamil Walker Smith, Dan Castellaneta, Tress MacNeille",
@@ -138041,7 +138041,7 @@
   {
     "title": "Batman: Soul of the Dragon",
     "year": 2021,
-    "genre": "Thriller",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Sam Liu",
     "cast": "David Giuntoli, Mark Dacascos, Kelly Hu, Michael Jai White, James Hong",
@@ -138062,7 +138062,7 @@
   {
     "title": "The House of Magic",
     "year": 2013,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Ben Stassen, Jérémie Degruson",
     "cast": "Brianne Siddall, Robin Atkin Downes, Cinda Adams, Sage Sommer, Shanelle Gray",
@@ -138096,7 +138096,7 @@
   {
     "title": "Recess: School's Out",
     "year": 2001,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Chuck Sheetz",
     "cast": "Andrew Lawrence, Rickey D'Shon Collins, Pamela Adlon, Ashley Johnson, Jason Davis",
@@ -138133,7 +138133,7 @@
   {
     "title": "Dragons: Dawn of the Dragon Racers",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Elaine Bogan, John Sanford",
     "cast": "Jay Baruchel, America Ferrera, Christopher Mintz-Plasse, T.J. Miller, Tim Conway",
@@ -138152,7 +138152,7 @@
   {
     "title": "Groot's First Steps",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Kirsten Lepore",
     "cast": "Vin Diesel, Fred Tatasciore",
@@ -138172,7 +138172,7 @@
   {
     "title": "It's Such a Beautiful Day",
     "year": 2012,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Don Hertzfeldt",
     "cast": "Don Hertzfeldt, Sara Cushman",
@@ -138192,7 +138192,7 @@
   {
     "title": "LEGO Star Wars Holiday Special",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Ken Cunningham",
     "cast": "Helen Sadler, Trevor Devall, Matt Sloan, Omar Benson Miller, Jake Green",
@@ -138228,7 +138228,7 @@
   {
     "title": "Maggie Simpson in \"Playdate with Destiny\"",
     "year": 2020,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "David Silverman",
     "cast": "Chris Edgerly",
@@ -138252,7 +138252,7 @@
   {
     "title": "The Land Before Time IV: Journey Through the Mists",
     "year": 1996,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Roy Allen Smith",
     "cast": "John Ingle, Candace Hutson, Heather Hogan, Rob Paulsen, Jeff Bennett",
@@ -138272,7 +138272,7 @@
   {
     "title": "Red's Dream",
     "year": 1987,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "John Lasseter",
     "cast": "",
@@ -138295,7 +138295,7 @@
   {
     "title": "Groot Takes a Bath",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Kirsten Lepore",
     "cast": "Vin Diesel, Fred Tatasciore, Kaitlyn Robrock",
@@ -138315,7 +138315,7 @@
   {
     "title": "World of Tomorrow",
     "year": 2015,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Don Hertzfeldt",
     "cast": "Julia Pott, Winona Mae, Sara Cushman",
@@ -138332,7 +138332,7 @@
   {
     "title": "Trollhunters: Rise of the Titans",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Johane Matte, Francisco Ruiz Velasco",
     "cast": "Emile Hirsch, Lexi Medrano, Charlie Saxton, Kelsey Grammer, Alfred Molina",
@@ -138372,7 +138372,7 @@
   {
     "title": "Dog Man",
     "year": 2025,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Peter Hastings",
     "cast": "Peter Hastings, Pete Davidson, Lil Rel Howery, Isla Fisher, Lucas Hopkins Calderon",
@@ -138413,7 +138413,7 @@
   {
     "title": "Barbie: The Pearl Princess",
     "year": 2014,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Ezekiel Norton",
     "cast": "Kelly Sheridan, Katie Crown, Mark Oliver, Rebecca Shoichet, Trish Pattendon",
@@ -138437,7 +138437,7 @@
   {
     "title": "Balto III: Wings of Change",
     "year": 2004,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Phil Weinstein",
     "cast": "Maurice LaMarche, Jodi Benson, Sean Astin, Charles Fleischer, Bill Fagerbakke",
@@ -138457,7 +138457,7 @@
   {
     "title": "SlugTerra: Return of the Elementals",
     "year": 2014,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Steve Sacks, Daniel DeSerranno",
     "cast": "Shannon Chan-Kent, Andrew Francis, Brian Dobson, Mark Oliver, Lee Tockar",
@@ -138491,7 +138491,7 @@
   {
     "title": "Batman and Superman: Battle of the Super Sons",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Matt Peters",
     "cast": "Jack Dylan Grazer, Jack Griffo, Laura Bailey, Troy Baker, Darin De Paul",
@@ -138512,7 +138512,7 @@
   {
     "title": "Us Again",
     "year": 2021,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Zach Parrish",
     "cast": "",
@@ -138547,7 +138547,7 @@
   {
     "title": "The Snowman",
     "year": 1982,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Dianne Jackson",
     "cast": "Raymond Briggs",
@@ -138571,7 +138571,7 @@
   {
     "title": "The Powerpuff Girls Movie",
     "year": 2002,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Craig McCracken",
     "cast": "Cathy Cavadini, Tara Strong, E. G. Daily, Roger L. Jackson, Tom Kane",
@@ -138606,7 +138606,7 @@
   {
     "title": "The Land Before Time V: The Mysterious Island",
     "year": 1997,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "Charles Grosvenor",
     "cast": "John Ingle, Brandon La Croix, Aria Noelle Curzon, Rob Paulsen, Anndi McAfee",
@@ -138626,7 +138626,7 @@
   {
     "title": "Fire and Ice",
     "year": 1983,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Ralph Bakshi",
     "cast": "Randy Norton, Cynthia Leake, Steve Sandor, Sean Hannon, Leo Gordon",
@@ -138661,7 +138661,7 @@
   {
     "title": "The Chronicles of Riddick: Dark Fury",
     "year": 2004,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Peter Chung",
     "cast": "Vin Diesel, Rhiana Griffith, Keith David, Tress MacNeille, Roger L. Jackson",
@@ -138681,7 +138681,7 @@
   {
     "title": "Everyone's Hero",
     "year": 2006,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Colin Brady, Christopher Reeve",
     "cast": "Jake T. Austin, Rob Reiner, William H. Macy, Mandy Patinkin, Richard Kind",
@@ -138711,7 +138711,7 @@
   {
     "title": "The Gruffalo",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Max Lang, Jakob Schuh",
     "cast": "Helena Bonham Carter, Rob Brydon, Robbie Coltrane, James Corden, John Hurt",
@@ -138744,7 +138744,7 @@
   {
     "title": "The Monkey King",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "Anthony Stacchi",
     "cast": "Jimmy O. Yang, Bowen Yang, Jolie Hoang-Rappaport, Jo Koy, Ron Yuan",
@@ -138784,7 +138784,7 @@
   {
     "title": "Ooops! Noah Is Gone...",
     "year": 2015,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Toby Genkel",
     "cast": "Callum Maloney, Dermot Magennis, Ava Connolly, Tara Flynn, Paul Tylak",
@@ -138818,7 +138818,7 @@
   {
     "title": "100% Wolf",
     "year": 2020,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "director": "Alexs Stadermann",
     "cast": "Ilai Swindells, Jai Courtney, Samara Weaving, Rhys Darby, Jane Lynch",
@@ -138849,7 +138849,7 @@
   {
     "title": "My Little Pony: A New Generation",
     "year": 2021,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.7,
     "director": "José Luis Ucha, Robert Cullen",
     "cast": "Vanessa Hudgens, Kimiko Glenn, James Marsden, Sofia Carson, Liza Koshy",
@@ -138890,7 +138890,7 @@
   {
     "title": "Barbie Mariposa & the Fairy Princess",
     "year": 2013,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "William Lau",
     "cast": "Kelly Sheridan, Maryke Hendrikse, Tabitha St. Germain, Kathleen Barr, Mariee Devereux",
@@ -138909,7 +138909,7 @@
   {
     "title": "When the Wind Blows",
     "year": 1986,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.5,
     "director": "Jimmy T. Murakami",
     "cast": "John Mills, Peggy Ashcroft, Robin Houston, James Russell, David Dundas",
@@ -138943,7 +138943,7 @@
   {
     "title": "Buzz Lightyear of Star Command: The Adventure Begins",
     "year": 2000,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.4,
     "director": "Tad Stones",
     "cast": "Tim Allen, Nicole Sullivan, Stephen Furst, Larry Miller, Adam Carolla",
@@ -138963,7 +138963,7 @@
   {
     "title": "Paws of Fury: The Legend of Hank",
     "year": 2022,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Rob Minkoff, Chris Bailey",
     "cast": "Michael Cera, Samuel L. Jackson, Ricky Gervais, Kylie Kuioka, Mel Brooks",
@@ -138997,7 +138997,7 @@
   {
     "title": "Zambezia",
     "year": 2012,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Wayne Thornley",
     "cast": "Samuel L. Jackson, Abigail Breslin, Leonard Nimoy, Jeremy Suarez, Jeff Goldblum",
@@ -139026,7 +139026,7 @@
   {
     "title": "Lamp Life",
     "year": 2020,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Valerie LaPointe",
     "cast": "Annie Potts, Ally Maki, Jim Hanks, Emily Davis",
@@ -139061,7 +139061,7 @@
   {
     "title": "Barbie: A Perfect Christmas",
     "year": 2011,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Mark Baldo",
     "cast": "Diana Kaarina, Jennifer Waris, Rachel Drance, Nevada Brandt, Lauren Lavoie",
@@ -139086,7 +139086,7 @@
   {
     "title": "Rugrats Go Wild",
     "year": 2003,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "director": "John Eng, Norton Virgien",
     "cast": "E. G. Daily, Nancy Cartwright, Kath Soucie, Dionne Quan, Tim Curry",
@@ -139119,7 +139119,7 @@
   {
     "title": "Justice League: Crisis on Infinite Earths Part Three",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.2,
     "director": "Jeff Wamester",
     "cast": "Jensen Ackles, Darren Criss, Corey Stoll, Gideon Adlon, Ike Amadi",
@@ -139144,7 +139144,7 @@
   {
     "title": "Purl",
     "year": 2019,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Kristen Lester",
     "cast": "Bret Parker, Emily Davis, Michael Daley, Michael Frederickson, Erik Langley",
@@ -139179,7 +139179,7 @@
   {
     "title": "Merry Madagascar",
     "year": 2009,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.5,
     "director": "David Soren",
     "cast": "Ben Stiller, Chris Rock, David Schwimmer, Jada Pinkett Smith, Cedric the Entertainer",
@@ -139210,7 +139210,7 @@
   {
     "title": "Ultimate Avengers 2",
     "year": 2006,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Will Meugniot, Dick Sebast",
     "cast": "Justin Gross, Jeffrey D. Sams, Grey DeLisle, Nolan North, Olivia D'Abo",
@@ -139229,7 +139229,7 @@
   {
     "title": "Apollo 10½: A Space Age Childhood",
     "year": 2022,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Richard Linklater",
     "cast": "Milo Coy, Jack Black, Lee Eddy, Bill Wise, Natalie L'Amoreaux",
@@ -139269,7 +139269,7 @@
   {
     "title": "Party Central",
     "year": 2014,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.8,
     "director": "Kelsey Mann",
     "cast": "Billy Crystal, John Goodman, Charlie Day, Dave Foley, Sean Hayes",
@@ -139304,7 +139304,7 @@
   {
     "title": "The Boss Baby: Christmas Bonus",
     "year": 2022,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.7,
     "director": "Matt Engstrom, Christo Stamboliev",
     "cast": "JP Karliak, Pierce Gagnon, Amaryllis Aubel, Jodi Benson, Alex Cazares",
@@ -139342,7 +139342,7 @@
   {
     "title": "Barbie in Rock 'N Royals",
     "year": 2015,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 6.9,
     "director": "Karen J. Lloyd",
     "cast": "Kelly Sheridan, Chiara Zanni, Bethany Brown, Devyn Dalton, Michael Dobson",
@@ -139367,7 +139367,7 @@
   {
     "title": "Rock Dog",
     "year": 2016,
-    "genre": "Adventure",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Ash Brannon",
     "cast": "Luke Wilson, Eddie Izzard, J.K. Simmons, Lewis Black, Kenan Thompson",
@@ -139397,7 +139397,7 @@
   {
     "title": "Inception: The Cobol Job",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Ian Kirby",
     "cast": "",
@@ -139416,7 +139416,7 @@
   {
     "title": "Rock-A-Doodle",
     "year": 1991,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Don Bluth",
     "cast": "Glen Campbell, Toby Scott Ganger, Christopher Plummer, Kathryn Holcomb, Stan Ivar",
@@ -139445,7 +139445,7 @@
   {
     "title": "Spellbound",
     "year": 2024,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "director": "Vicky Jenson",
     "cast": "Rachel Zegler, Miguel Bernardeau, Giovanna Bush, Dennis Stowe, Jenifer Lewis",
@@ -139486,7 +139486,7 @@
   {
     "title": "Burrow",
     "year": 2020,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.4,
     "director": "Madeline Sharafian",
     "cast": "",
@@ -139522,7 +139522,7 @@
   {
     "title": "Tom and Jerry: The Fast and the Furry",
     "year": 2005,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.1,
     "director": "Bill Kopp",
     "cast": "Charlie Adler, Jeff Bennett, John DiMaggio, Jess Harnell, Tom Kenny",
@@ -139541,7 +139541,7 @@
   {
     "title": "Inner Workings",
     "year": 2016,
-    "genre": "Comedy",
+    "genre": "Animation",
     "rating": 7.8,
     "director": "Leo Matsuda",
     "cast": "Tucker Gilmore, Raymond S. Persi",
@@ -139574,7 +139574,7 @@
   {
     "title": "Next Avengers: Heroes of Tomorrow",
     "year": 2008,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.0,
     "director": "Jay Oliva",
     "cast": "Noah Crawford, Brenna O'Brien, Aidan Drummond, Dempsey Pappion, Tom Kane",
@@ -139593,7 +139593,7 @@
   {
     "title": "Battle for Terra",
     "year": 2007,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.2,
     "director": "Aristomenis Tsirbas",
     "cast": "Evan Rachel Wood, Brian Cox, James Garner, Chris Evans, Danny Glover",
@@ -158407,7 +158407,7 @@
   {
     "title": "Tower",
     "year": 2016,
-    "genre": "Documentary",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Keith Maitland",
     "cast": "Violett Beane, Chris Doubek, Blair Jackson, Louie Arnette, Josephine McAdam",
@@ -167803,7 +167803,7 @@
   {
     "title": "Hoppers",
     "year": 2026,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.1,
     "director": "Daniel Chong",
     "cast": "Piper Curda, Bobby Moynihan, Jon Hamm, Kathy Najimy, Dave Franco",
@@ -169482,7 +169482,7 @@
   {
     "title": "The Lion King",
     "year": 1994,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 8.3,
     "director": "Roger Allers",
     "cast": "Matthew Broderick, Moira Kelly, Jeremy Irons, Nathan Lane, Ernie Sabella",
@@ -170788,7 +170788,7 @@
     "title": "The Amazing Digital Circus: The Last Act",
     "year": 2026,
     "tmdb_id": 1667198,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 8.4,
     "director": "Gooseworx",
     "cast": "Lizzie Freeman, Alex Rochon, Michael Kovach, Amanda Hufford, Marissa Lenti",
@@ -171657,7 +171657,7 @@
     "title": "Avatar Aang: The Last Airbender",
     "year": 2026,
     "tmdb_id": 980431,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 9.4,
     "director": "Lauren Montgomery",
     "cast": "Eric Nam, Dave Bautista, Jessica Matten, Román Zaragoza, Steven Yeun",
@@ -172167,7 +172167,7 @@
     "title": "Grand Theft Auto VI: An Extended Look",
     "year": 2026,
     "tmdb_id": 1744462,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 9.0,
     "director": "",
     "cast": "Manni L. Perez, Dylan Rourke",
@@ -172285,7 +172285,7 @@
     "title": "Batman: Knightfall Part 1: Knightfall",
     "year": 2026,
     "tmdb_id": 1560520,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 9.1,
     "director": "Jeff Wamester",
     "cast": "Anson Mount, Michael Mando, Pablo Schreiber, Jeff Bennett, Luis Bermudez",
@@ -172423,7 +172423,7 @@
     "title": "Coyote vs. Acme",
     "year": 2026,
     "tmdb_id": 1204680,
-    "genre": "Family",
+    "genre": "Animation",
     "rating": 7.6,
     "director": "Dave Green",
     "cast": "Will Forte, Lana Condor, John Cena, Tone Bell, Martha Kelly",
@@ -173823,7 +173823,7 @@
     "title": "The Legend of the Black Charro",
     "year": 2018,
     "tmdb_id": 494656,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 8.3,
     "director": "Alberto Rodríguez",
     "cast": "Benny Emmanuel, Annie Rojas, Emilio Treviño, Mayté Cordero, Erick Elías",
@@ -174890,7 +174890,7 @@
     "title": "Ray Gunn",
     "year": 2026,
     "tmdb_id": 940009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "director": "Brad Bird",
     "cast": "Sam Rockwell, Scarlett Johansson, Tom Waits, Bobby Cannavale, Alan Tudyk",
@@ -174971,7 +174971,7 @@
     "title": "Shaun the Sheep: The Beast of Mossy Bottom",
     "year": 2026,
     "tmdb_id": 1477104,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.3,
     "director": "Steve Cox",
     "cast": "Justin Fletcher, John Sparkes, Nina Sosanya, Kate Harbour, Rich Webber",
@@ -176472,7 +176472,7 @@
   {
     "title": "Persepolis",
     "year": 2007,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.9,
     "cast": "Chiara Mastroianni, Danielle Darrieux, Catherine Deneuve, Simon Abkarian, Gabrielle Lopes Benites",
     "plot": "In 1970s Iran, Marjane 'Marji' Satrapi watches events through her young eyes and her idealistic family of a long dream being fulfilled of the hated Shah's defeat in the Iranian Revolution of 1979. However as Marji grows up, she witnesses first hand how the new Iran, now ruled by Islamic fundamentalists, has become a repressive tyranny on its own.",
@@ -176736,7 +176736,7 @@
   {
     "title": "Waltz with Bashir",
     "year": 2008,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 7.7,
     "cast": "Ari Folman, Mickey Leon, Ori Sivan, Yehezkel Lazarov, Ronny Dayag",
     "plot": "A film director from Israel interviews fellow veterans of the 1982 invasion of Lebanon to reconstruct his own memories of his term of service in that conflict.",
@@ -178265,7 +178265,7 @@
   {
     "title": "My Life as a Zucchini",
     "year": 2016,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.8,
     "cast": "Gaspard Schlatter, Sixtine Murat, Paulin Jaccoud, Michel Vuillermoz, Raul Ribera",
     "plot": "After his mother’s death, Zucchini is befriended by a kind police officer, Raymond, who accompanies him to his new foster home filled with other orphans his age. There, with the help of his newfound friends, Zucchini eventually learns to trust and love as he searches for a new family of his own.",
@@ -178895,7 +178895,7 @@
   {
     "title": "Robot Dreams",
     "year": 2023,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.9,
     "cast": "Ivan Labanda, Tito Trifol, Rafa Calvo, José García Tos, José Luis Mediavilla",
     "plot": "A lonely dog's friendship with his robot companion takes a sad turn when an unexpected malfunction forces him to abandon Robot at the beach. Will Dog ever meet Robot again?",
@@ -179787,7 +179787,7 @@
   {
     "title": "LEGO Star Wars: Revenge of The Brick",
     "year": 2005,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "cast": "",
     "plot": "Anakin Skywalker and Obi-Wan Kenobi attempt to stop the Separatists from invading Kashyyyk. Meanwhile, Master Yoda must defeat an evil army of droids.",
@@ -179804,7 +179804,7 @@
   {
     "title": "LEGO Star Wars: The Quest for R2-D2",
     "year": 2009,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 5.6,
     "cast": "",
     "plot": "When R2-D2 gets lost in space, Anakin Skywalker and his apprentice Ahsoka Tano set off on a mission to find their droid pal.",
@@ -179821,7 +179821,7 @@
   {
     "title": "LEGO Star Wars: Bombad Bounty",
     "year": 2010,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.1,
     "cast": "",
     "plot": "Darth Vader hires Boba Fett to track down Jar Jar Binks, who has caused a lot of trouble for Vader. This leads Binks and Fett on a game of cat-and-mouse like never seen before.",
@@ -179840,7 +179840,7 @@
   {
     "title": "LEGO Star Wars: The Empire Strikes Out",
     "year": 2012,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.5,
     "cast": "Anthony Daniels, Kenneth Colley, Brian Blessed, Julian Glover, Lloyd Floyd",
     "plot": "Luke Skywalker embarks on a mission to destroy an Imperial base, but is relentlessly chased by a group of fanatic girls who think of him as a celebrity. Meanwhile, Darth Vader engages a rivalry with Darth Maul, in order to prove that he's the best Sith Lord.",
@@ -179859,7 +179859,7 @@
   {
     "title": "LEGO Star Wars: The Padawan Menace",
     "year": 2011,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.6,
     "cast": "Anthony Daniels, Nika Futterman, Phil LaMarr, Tom Kane, Katie Leigh",
     "plot": "Master Yoda must go retrieve secret battle plans. However, things become a little more complicated when a class of younglings join the mission.",
@@ -179879,7 +179879,7 @@
   {
     "title": "LEGO Star Wars Summer Vacation",
     "year": 2022,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 6.3,
     "cast": "Kelly Marie Tran, Shelby Young, Matt Lanter, Anthony Daniels, Omar Benson Miller",
     "plot": "Looking for a much-needed break, Finn arranges a surprise vacation for his friends Rey, Poe, Rose, Chewie, BB-8, R2-D2, and C-3PO, aboard the luxurious Halcyon. However, Finn's plan to have one last hurrah together quickly goes awry.",
@@ -185193,7 +185193,7 @@
   {
     "title": "Fantastic Planet",
     "year": 1973,
-    "genre": "Sci-Fi",
+    "genre": "Animation",
     "rating": 7.6,
     "cast": "Gérard Hernandez, Jean Valmont, Jennifer Drake, Yves Barsacq, Jeanine Forney",
     "plot": "On the planet Ygam, the Draags, extremely technologically and spiritually advanced blue humanoids, consider the tiny Oms, human beings descendants of Terra's inhabitants, as ignorant animals. Those who live in slavery are treated as simple pets and used to entertain Draag children; those who live hidden in the hostile wilderness of the planet are periodically hunted and ruthlessly slaughtered as if they were vermin.",
@@ -186511,7 +186511,7 @@
   {
     "title": "A Charlie Brown Christmas",
     "year": 1965,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.7,
     "cast": "Peter Robbins, Christopher Shea, Tracy Stratford, Cathy Steinberg, Chris Doran",
     "plot": "When Charlie Brown complains about the overwhelming materialism that he sees amongst everyone during the Christmas season, Lucy suggests that he become director of the school Christmas pageant. Charlie Brown accepts, but it is a frustrating struggle. When an attempt to restore the proper spirit with a forlorn little fir Christmas tree fails, he needs Linus' help to learn the meaning of Christmas.",
@@ -186889,7 +186889,7 @@
   {
     "title": "Watership Down",
     "year": 1978,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.2,
     "cast": "John Hurt, Richard Briers, Michael Graham Cox, John Bennett, Ralph Richardson",
     "plot": "When the warren belonging to a community of rabbits is threatened, a brave group led by Fiver, Bigwig, Blackberry and Hazel leave their homeland in a search of a safe new haven.",
@@ -187317,7 +187317,7 @@
   {
     "title": "Rudolph the Red-Nosed Reindeer",
     "year": 1964,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.4,
     "cast": "Burl Ives, Billie Mae Richards, Larry D. Mann, Paul Soles, Stan Francis",
     "plot": "Sam the snowman tells us the story of a young red-nosed reindeer who, after being ousted from the reindeer games because of his glowing nose, teams up with Hermey, an elf who wants to be a dentist, and Yukon Cornelius, the prospector.",
@@ -188900,7 +188900,7 @@
   {
     "title": "It's the Great Pumpkin, Charlie Brown",
     "year": 1966,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.5,
     "cast": "Peter Robbins, Christopher Shea, Sally Dryer, Bill Melendez, Cathy Steinberg",
     "plot": "Join the Peanuts gang for a timeless adventure as Charlie Brown preps for a party, Snoopy sets his sights on the Red Baron, and Linus patiently awaits a pumpkin patch miracle.",
@@ -191057,7 +191057,7 @@
   {
     "title": "A Charlie Brown Thanksgiving",
     "year": 1973,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.3,
     "cast": "Todd Barbee, Robin Kohn, Stephen Shea, Hilary Momberger-Powers, Christopher DeFaria",
     "plot": "Turkey, cranberries, pumpkin pie...and the Peanuts gang to share them with. This is going to be the greatest Thanksgiving ever! With such good friends, Charlie Brown has many reasons to be thankful.",
@@ -198865,7 +198865,7 @@
   {
     "title": "Bambi",
     "year": 1942,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.0,
     "cast": "Donnie Dunagan, Peter Behn, Stan Alexander, Cammie King, Will Wright",
     "plot": "Bambi's tale unfolds from season to season as the young prince of the forest learns about life, love, and friends.",
@@ -205839,7 +205839,7 @@
   {
     "title": "The Red Turtle",
     "year": 2016,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.4,
     "votes": 1442,
     "cast": "Emmanuel Garijo, Tom Hudson, Baptiste Goy, Axel Devillers, Barbara Beretta",
@@ -206164,7 +206164,7 @@
   {
     "title": "I Lost My Body",
     "year": 2019,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.5,
     "votes": 1403,
     "cast": "Hakim Faris, Victoire du Bois, Patrick d'Assumçao, Alfonso Arfi, Hichem Mesbah",
@@ -208059,7 +208059,7 @@
   {
     "title": "Miraculous World: New York, United HeroeZ",
     "year": 2020,
-    "genre": "Action",
+    "genre": "Animation",
     "rating": 8.1,
     "votes": 1141,
     "cast": "Anouck Hautbois, Benjamin Bollen, Antoine Tomé, Fily Keita, Céline Melloul",
@@ -208397,7 +208397,7 @@
   {
     "title": "The Triplets of Belleville",
     "year": 2003,
-    "genre": "Drama",
+    "genre": "Animation",
     "rating": 7.4,
     "votes": 1111,
     "cast": "Suzy Falk, Lina Boudreau, Betty Bonifassi, Michèle Caucheteux, Jean-Claude Donda",

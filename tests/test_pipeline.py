@@ -164,12 +164,14 @@ def test_streaming_refresh_updates_the_film_and_files_westerns(monkeypatch):
     [
         ('ja', [16, 10765], 'Anime'),
         ('zh', [10759, 16], 'Anime'),
-        ('en', [16, 10751], None),
+        ('en', [16, 10751], 'Animation'),
+        ('en', [10759, 16, 10765], 'Animation'),
+        ('en', [16, 37], 'Animation'),
         ('ja', [18], None),
         ('en', [37], 'Western'),
     ],
 )
-def test_anime_and_westerns_get_their_own_category(language, genre_ids, category):
+def test_some_titles_get_their_own_category(language, genre_ids, category):
     details = {
         'original_language': language,
         'genres': [{'id': genre_id} for genre_id in genre_ids],
@@ -322,6 +324,15 @@ def test_small_tv_genres_only_bring_in_shows_filed_there(monkeypatch):
     fake_tmdb(monkeypatch, fetch_new_titles, {'/discover/tv': page})
     shows = asyncio.run(fetch_new_titles.small_genre_shows(None))
     assert [show['id'] for show in shows] == [1, 3]
+
+
+def test_a_sitcom_tagged_as_animated_is_not_a_cartoon():
+    details = {
+        'id': 1850,
+        'original_language': 'en',
+        'genres': [{'id': 35}, {'id': 16}],
+    }
+    assert fetch_new_titles.own_category(details, fetch_new_titles.TV_GENRE_MAP) is None
 
 
 def test_a_new_show_has_every_field_the_app_reads():
