@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { loadApp } from './load_app.mjs';
@@ -60,6 +61,31 @@ test('Discover puts well-known titles first, not a perfect score from one vote',
   assert.match(genres[1], /Heat\.jpg.*2 unseen/s);
   app.run("tiles = []; openDiscoverGenre('Thriller')");
   assert.deepEqual(titles(app.tiles()), ['Heat', 'Unknown']);
+});
+
+test('a genre shows its chosen picture, even after that title was swiped', () => {
+  const app = loadApp({ movies: [film('Best Rated', 'Action', 9.5, 9000), film('Die Hard', 'Action', 8, 9000)] });
+  app.run("S.mySwipes = { 'Die Hard': 'right' }; openDiscover()");
+  assert.match(app.html(), /Die Hard\.jpg.*Action.*1 unseen/s);
+});
+
+test('every genre in the library has a picture from that genre, and at least 50 titles', () => {
+  const library = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'));
+  const app = loadApp({ movies: library('movies.json'), shows: library('tvshows.json') });
+  const problems = app.run(`JSON.stringify(['movies', 'tv'].flatMap((type) => {
+    S.contentType = type;
+    return getGenres().filter((genre) => {
+      const cover = BY_KEY[type].get(GENRE_COVERS[type][genre]);
+      return cover?.[2] !== genre || !cover[7] || getActiveContent().filter((m) => m[2] === genre).length < 50;
+    }).map((genre) => type + ' ' + genre);
+  }))`);
+  assert.deepEqual(JSON.parse(problems), []);
+});
+
+test('a genre lists up to 100 titles', () => {
+  const app = loadApp({ movies: Array.from({ length: 120 }, (_, i) => film(`Film ${i}`, 'Drama', 8, 500)) });
+  app.run("var shown = 0; titleTile = () => { shown++; return {}; }; openDiscoverGenre('Drama')");
+  assert.equal(app.run('shown'), 100);
 });
 
 test('a title with no poster yet looks one up', async () => {

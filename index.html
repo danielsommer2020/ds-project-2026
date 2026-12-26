@@ -182,6 +182,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .back-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);
   padding:8px 14px;border-radius:100px;cursor:pointer;font-size:14px;min-height:44px;
   font-weight:600;display:flex;align-items:center;gap:6px}
+.arrow-left::before{content:'';width:18px;height:18px;margin-left:-5px;flex-shrink:0;background:currentColor;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E");
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
 
 /* ── BUTTONS ── */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -672,7 +675,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- PROFILE -->
 <div id="s-profile" class="screen hidden">
   <div class="page-head">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div><h1>Profile</h1></div>
   </div>
   <div style="padding:20px 20px 40px;max-width:480px;margin:0 auto;width:100%">
@@ -860,7 +863,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <div id="s-filters" class="screen hidden">
   <div class="f-scroll"><div>
     <div class="f-row" id="filters-nav">
-      <button class="back-btn" onclick="go('s-swipe')">← Keep swiping</button>
+      <button class="back-btn arrow-left" onclick="go('s-swipe')">Keep swiping</button>
       <div style="display:flex;gap:18px">
         <button class="f-link" onclick="go('s-home')">Finish later</button>
         <button class="f-link" onclick="confirmEndSession()">End session</button>
@@ -985,7 +988,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- MATCHES: everything I matched with the same people, filled by renderMatchesList() -->
 <div id="s-matches" class="screen hidden">
   <div class="page-head">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div><h1 id="matches-title">Matches</h1></div>
     <button class="f-link" onclick="go('s-history-list')">History</button>
   </div>
@@ -1007,7 +1010,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- TONIGHT'S PICK: filled by showPick() -->
 <div id="s-pick" class="screen hidden">
   <div class="page-head">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div><h1>Tonight's pick</h1><p class="text-muted" style="font-size:15px;margin-top:2px" id="pick-sub"></p></div>
   </div>
   <div class="matches-body">
@@ -1038,7 +1041,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- HISTORY -->
 <div id="s-history" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div class="logo" id="history-title">History</div>
     <div></div>
   </div>
@@ -1054,7 +1057,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- PERSON BROWSE -->
 <div id="s-person" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div class="logo" id="person-title" style="font-size:16px;max-width:60%">Person</div>
     <div></div>
   </div>
@@ -1070,7 +1073,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- RECOMMENDATIONS -->
 <div id="s-recommendations" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div class="logo" id="rec-title" style="font-size:16px">More Like This</div>
     <div></div>
   </div>
@@ -1083,7 +1086,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- HISTORY SESSIONS (middle level — sessions for one partner) -->
 <div id="s-history-sessions" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div class="logo" id="sessions-title" style="font-size:18px">Sessions</div>
     <div></div>
   </div>
@@ -1109,7 +1112,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- HISTORY LIST -->
 <div id="s-history-list" class="screen hidden">
   <div class="header">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div class="logo" style="font-size:18px">Match History</div>
     <div></div>
   </div>
@@ -1123,7 +1126,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 <!-- DISCOVER -->
 <div id="s-discover" class="screen hidden">
   <div class="page-head">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+    <button class="back-btn arrow-left" onclick="goBack()">Back</button>
     <div><h1>Discover</h1><p class="text-muted" style="font-size:15px;margin-top:2px">Top rated titles you haven't swiped yet</p></div>
   </div>
   <div style="padding:0 20px 32px">
@@ -1438,7 +1441,7 @@ function _goRender(id){
 //                 at different times, such as an actor or a genre.
 //                 Going to a screen that is already behind me returns to it.
 //   goBack()      BACKWARD navigation, one place at a time.
-//                 Use for: EVERY "← Back" button. Never hardcode a destination.
+//                 Use for: EVERY "Back" button. Never hardcode a destination.
 //   _goRender(id) SILENT navigation. Internal use only, do NOT call from buttons.
 //
 //   The tabs along the bottom always have home behind them.
@@ -3475,10 +3478,10 @@ function _renderMatchButtons(movie){
         <button class="btn btn-primary" onclick="watchTonight(openMatched())">Watch tonight</button>
         <button class="btn btn-secondary" onclick="markWatched(openMatched())">We watched it</button>
       </div>
-      <button class="btn btn-outline btn-full" onclick="hideMatch()">← Back</button>`;
+      <button class="btn btn-outline btn-full arrow-left" onclick="hideMatch()">Back</button>`;
 
   } else if(source === 's-pick'){
-    btns.innerHTML = '<button class="btn btn-secondary btn-full" onclick="hideMatch()">← Back</button>';
+    btns.innerHTML = '<button class="btn btn-secondary btn-full arrow-left" onclick="hideMatch()">Back</button>';
 
   } else if(source === 's-discover-genre'){
     // Opened from Discover genre catalog
@@ -3487,9 +3490,9 @@ function _renderMatchButtons(movie){
         onclick="startGenreSession('${safeGenre}','${contentType}')">
         Start ${genre} ${type} Session →
       </button>
-      <button class="btn btn-secondary btn-full"
+      <button class="btn btn-secondary btn-full arrow-left"
         onclick="hideMatch()">
-        ← Back to Discovery
+        Back to Discovery
       </button>`;
 
   } else if(S.code){
@@ -3507,8 +3510,8 @@ function _renderMatchButtons(movie){
         onclick="startGenreSession('${safeGenre}','${contentType}')">
         Swipe more ${genre} ${type} →
       </button>
-      <button class="btn btn-secondary btn-full"
-        onclick="hideMatch()">← Back to Results</button>`;
+      <button class="btn btn-secondary btn-full arrow-left"
+        onclick="hideMatch()">Back to Results</button>`;
 
   } else {
     // Browsing history, matches or an actor: closing the card returns to them
@@ -3517,8 +3520,8 @@ function _renderMatchButtons(movie){
         onclick="startGenreSession('${safeGenre}','${contentType}')">
         Swipe more ${genre} ${type} →
       </button>
-      <button class="btn btn-secondary btn-full"
-        onclick="hideMatch()">← Back to Selection</button>`;
+      <button class="btn btn-secondary btn-full arrow-left"
+        onclick="hideMatch()">Back to Selection</button>`;
   }
 }
 
@@ -4381,6 +4384,16 @@ async function startGenreSession(genre, contentType){
   showWaiting({label:`Start ${genre} ${S.contentType==='tv'?'TV shows':'movies'}`, run:()=>lockFiltersAndStart()});
 }
 
+const GENRE_TITLES = 100; // how many a genre shows at once
+// The picture on each genre. Without one here, a genre shows its best rated title
+const GENRE_COVERS = {
+  movies:{Action:'Die Hard',Adventure:'Jumanji',Animation:'The Little Mermaid (1989)',Anime:'Akira',Comedy:'Superbad',
+    Documentary:'Free Solo',Drama:'The Shawshank Redemption',Family:'Willy Wonka & the Chocolate Factory',Horror:'Scream',
+    Romance:'Grease','Sci-Fi':'Star Wars',Thriller:'The Godfather',Western:'The Good, the Bad and the Ugly'},
+  tv:{Action:'Reacher',Animation:'The Simpsons',Anime:'Naruto',Comedy:'Friends',Documentary:'Planet Earth II',Drama:'The Crown',
+    Family:'The Fresh Prince of Bel-Air',Reality:'Survivor','Sci-Fi':'Stranger Things',Thriller:'Peaky Blinders',Western:'Yellowstone'},
+};
+
 function openDiscover(){
   const content=getActiveContent(), swiped=new Set(Object.keys(S.mySwipes||{}));
   const container=document.getElementById('discover-content'); container.innerHTML='';
@@ -4392,7 +4405,8 @@ function openDiscover(){
   getGenres().forEach(genre=>{
     const titles=content.filter(m=>m[2]===genre&&!swiped.has(titleKey(m)));
     if(!titles.length) return;
-    const tile=document.createElement('button'), cover=titles.reduce((best,m)=>fairScore(m)>fairScore(best)?m:best);
+    const tile=document.createElement('button');
+    const cover=BY_KEY[S.contentType].get(GENRE_COVERS[S.contentType][genre])||titles.reduce((best,m)=>fairScore(m)>fairScore(best)?m:best);
     tile.className='title-tile genre-tile';
     tile.innerHTML=`${posterHTML(cover[7])}<div class="card-body"><div class="card-title">${genre}</div>
       <div class="card-meta"><span>${titles.length} unseen</span></div></div>`;
@@ -4404,7 +4418,7 @@ function openDiscover(){
 
 function openDiscoverGenre(genre){
   const content=getActiveContent(), swiped=new Set(Object.keys(S.mySwipes||{}));
-  const titles=content.filter(m=>m[2]===genre&&!swiped.has(titleKey(m))).sort((a,b)=>fairScore(b)-fairScore(a)).slice(0,30);
+  const titles=content.filter(m=>m[2]===genre&&!swiped.has(titleKey(m))).sort((a,b)=>fairScore(b)-fairScore(a)).slice(0,GENRE_TITLES);
   const about=`Top rated ${S.contentType==='tv'?'TV shows':'movies'} in ${genre} you haven't seen`;
   go('s-recommendations',()=>showTitles(genre,about,titles,'s-discover-genre'));
 }

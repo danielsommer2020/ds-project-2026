@@ -35,6 +35,12 @@ FIRST_YEAR = 1920  # the app's year filter starts here
 HIGHLY_RATED = {'vote_average.gte': 7, 'vote_count.gte': 300}
 CLASSIC_YEARS = ('1960-01-01', '1985-12-31')
 CLASSIC_SHOW_VOTES = 100  # shows this old get fewer votes than films do
+# TV genres with few big hits. Smaller ones count too, so that each has plenty to choose from
+SMALL_TV_GENRES = {
+    'Western':     {'with_genres': 37, 'vote_average.gte': 6, 'vote_count.gte': 20},
+    'Documentary': {'with_genres': 99, 'vote_count.gte': 100},
+    'Family':      {'with_genres': '10751|10762', 'vote_average.gte': 6.5, 'vote_count.gte': 50},
+}
 
 # Always brought in, whatever they score. Add a TMDB id to bring in more.
 WANTED_FILMS       = Path(__file__).with_name('wanted_films.txt')
@@ -185,11 +191,22 @@ async def wanted_movies(session, known):
     # Many of the best westerns are Italian
     films += await discover(session, 'movie', {
         'with_genres': 37, 'with_original_language': '|'.join([*LANGUAGES, 'it'])})
+    films += await discover(session, 'movie', {'with_genres': 16, 'with_original_language': 'ja'})
     return films
 
+async def small_genre_shows(session):
+    shows = []
+    for genre, filters in SMALL_TV_GENRES.items():
+        # A show with several genres is filed under one of them, so only keep those filed here
+        shows += [show for show in await discover(session, 'tv', filters)
+                  if map_genre(show.get('genre_ids', []), TV_GENRE_MAP) == genre]
+    return shows
+
 async def wanted_shows(session, known):
-    return await fetch_missing(session, 'tv', listed(WANTED_SHOWS), known) + await discover(session, 'tv', {
+    shows = await fetch_missing(session, 'tv', listed(WANTED_SHOWS), known)
+    shows += await discover(session, 'tv', {
         **between('tv', *CLASSIC_YEARS), 'vote_count.gte': CLASSIC_SHOW_VOTES})
+    return shows + await small_genre_shows(session)
 
 # ── Database entries ───────────────────────────────────────────────────────
 def refresh_images(details, poster, trailer):

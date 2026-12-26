@@ -307,6 +307,23 @@ def test_discover_reads_every_page_and_asks_only_for_highly_rated(monkeypatch):
     }
 
 
+def test_small_tv_genres_only_bring_in_shows_filed_there(monkeypatch):
+    def page(params):
+        western = {'id': 1, 'genre_ids': [37, 18]}
+        crime_documentary = {'id': 2, 'genre_ids': [99, 80]}
+        family_comedy = {'id': 3, 'genre_ids': [35, 10751]}
+        found = {
+            37: [western],
+            99: [crime_documentary],
+            '10751|10762': [family_comedy, crime_documentary],
+        }
+        return {'results': found[params['with_genres']], 'total_pages': 1}
+
+    fake_tmdb(monkeypatch, fetch_new_titles, {'/discover/tv': page})
+    shows = asyncio.run(fetch_new_titles.small_genre_shows(None))
+    assert [show['id'] for show in shows] == [1, 3]
+
+
 def test_a_new_show_has_every_field_the_app_reads():
     details = {
         'id': 1964,
