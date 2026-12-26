@@ -164,12 +164,14 @@ def test_streaming_refresh_updates_the_film_and_files_westerns(monkeypatch):
     [
         ('ja', [16, 10765], 'Anime'),
         ('zh', [10759, 16], 'Anime'),
-        ('en', [16, 10751], None),
+        ('en', [16, 10751], 'Animation'),
+        ('en', [10759, 16, 10765], 'Animation'),
+        ('en', [16, 37], 'Animation'),
         ('ja', [18], None),
         ('en', [37], 'Western'),
     ],
 )
-def test_anime_and_westerns_get_their_own_category(language, genre_ids, category):
+def test_anime_cartoons_and_westerns_get_their_own_category(language, genre_ids, category):
     details = {
         'original_language': language,
         'genres': [{'id': genre_id} for genre_id in genre_ids],

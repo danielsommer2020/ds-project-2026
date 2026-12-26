@@ -106,9 +106,10 @@ def map_genre(genre_ids, genre_map):
     return mapped[0] if mapped else 'Drama'
 
 def own_category(details, genre_map):
-    """'Anime' or 'Western' for a title that belongs there, whatever else it is."""
+    """'Anime', 'Animation' or 'Western' for a title that belongs there, whatever else it is."""
     genre_ids = [g['id'] for g in details.get('genres', [])]
-    if 16 in genre_ids and details.get('original_language') in ANIME_LANGUAGES: return 'Anime'
+    if 16 in genre_ids:
+        return 'Anime' if details.get('original_language') in ANIME_LANGUAGES else 'Animation'
     return 'Western' if map_genre(genre_ids, genre_map) == 'Western' else None
 
 class Known:
