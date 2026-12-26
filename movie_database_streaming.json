@@ -208668,5 +208668,4627 @@
       "AU": "MA 15+"
     },
     "streaming_updated": 1798251403.4609215
+  },
+  {
+    "title": "Money Heist: The Phenomenon",
+    "year": 2020,
+    "genre": "Documentary",
+    "rating": 7.4,
+    "votes": 1095,
+    "cast": "Úrsula Corberó, Álvaro Morte, Itziar Ituño, Pedro Alonso, Miguel Herrán",
+    "plot": "A documentary on why 'Money Heist' sparked a wave of enthusiasm around the world for a lovable group of thieves and their professor.",
+    "poster": "https://image.tmdb.org/t/p/w500/AboUXTrDWEi0PuZUqaft0iwBTm7.jpg",
+    "trailer": "aGcYHaFaj8s",
+    "tmdb_id": 689249,
+    "director": "Luis Alfaro",
+    "runtime": 57,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258436.1035967
+  },
+  {
+    "title": "Deconstructing Harry",
+    "year": 1997,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 1094,
+    "cast": "Woody Allen, Judy Davis, Kirstie Alley, Elisabeth Shue, Billy Crystal",
+    "plot": "Writer Harry Block draws inspiration from people he knows, and from events that happened to him, sometimes causing these people to become alienated from him as a result.",
+    "poster": "https://image.tmdb.org/t/p/w500/i7Z5DdznqANJUjqWISEFu9bw6J7.jpg",
+    "trailer": "WwXOol3hRUg",
+    "tmdb_id": 2639,
+    "director": "Woody Allen",
+    "runtime": 96,
+    "streaming": {
+      "US": [
+        9,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.1246438
+  },
+  {
+    "title": "Heartbeats",
+    "year": 2010,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 1092,
+    "cast": "Monia Chokri, Niels Schneider, Xavier Dolan, Anne Dorval, Anne-Élisabeth Bossé",
+    "plot": "Francis is a young gay man, Marie is a young straight woman and the two of them are best friends -- until the day the gorgeous Nicolas walks into a Montreal coffee shop. The two friends, instantly and equally infatuated, compete for Nicolas' indeterminate affections, a conflict that climaxes when the trio visit the vacation home of Nicolas' mother. The frothy comedy unfolds through narrative, fantasy sequences and confessional monologues.",
+    "poster": "https://image.tmdb.org/t/p/w500/kBGbvzrP4lNV4BZc2wscmglNno2.jpg",
+    "trailer": "YknK1G-g-qc",
+    "tmdb_id": 51241,
+    "director": "Xavier Dolan",
+    "runtime": 97,
+    "streaming": {},
+    "ratings": {
+      "AU": "M",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258436.1104178
+  },
+  {
+    "title": "Fathers and Daughters",
+    "year": 2015,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 1091,
+    "cast": "Amanda Seyfried, Russell Crowe, Aaron Paul, Diane Kruger, Jane Fonda",
+    "plot": "A Pulitzer-winning writer grapples with being a widower and father after a mental breakdown, while, 27 years later, his grown daughter struggles to forge connections of her own.",
+    "poster": "https://image.tmdb.org/t/p/w500/fgzp7gGea27hN5d26mgKtZJQgX7.jpg",
+    "trailer": "1WQEy6lHEkM",
+    "tmdb_id": 254172,
+    "director": "Gabriele Muccino",
+    "runtime": 116,
+    "streaming": {
+      "US": [
+        9,
+        2100
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        2358
+      ]
+    },
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.115399
+  },
+  {
+    "title": "BlackBerry",
+    "year": 2023,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 1080,
+    "cast": "Jay Baruchel, Glenn Howerton, Matt Johnson, Saul Rubinek, Cary Elwes",
+    "plot": "Two mismatched entrepreneurs – egghead innovator Mike Lazaridis and cut-throat businessman Jim Balsillie – joined forces in an endeavour that was to become a worldwide hit in little more than a decade. The story of the meteoric rise and catastrophic demise of the world's first smartphone.",
+    "poster": "https://image.tmdb.org/t/p/w500/nQSvHZDuMlrZdm7ooMo8gb4CXhW.jpg",
+    "trailer": "cXL_HDzBQsM",
+    "tmdb_id": 1016084,
+    "director": "Matt Johnson",
+    "runtime": 120,
+    "streaming": {
+      "US": [
+        8,
+        2383,
+        1854,
+        635,
+        526,
+        143,
+        1796
+      ],
+      "CA": [
+        146
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.1138299
+  },
+  {
+    "title": "Strays",
+    "year": 2023,
+    "genre": "Comedy",
+    "rating": 7.2,
+    "votes": 1079,
+    "cast": "Will Ferrell, Jamie Foxx, Isla Fisher, Randall Park, Will Forte",
+    "plot": "When Reggie is abandoned on the mean city streets by his lowlife owner, Doug, Reggie is certain that his beloved owner would never leave him on purpose. But once Reggie falls in with Bug, a fast-talking, foul-mouthed stray who loves his freedom and believes that owners are for suckers, Reggie finally realizes he was in a toxic relationship and begins to see Doug for the heartless sleazeball that he is.",
+    "poster": "https://image.tmdb.org/t/p/w500/n1hqbSCtyBAxaXEl1Dj3ipXJAJG.jpg",
+    "trailer": "26Xq6_g2r6Q",
+    "tmdb_id": 912908,
+    "director": "Josh Greenbaum",
+    "runtime": 93,
+    "streaming": {
+      "US": [
+        386,
+        387
+      ],
+      "CA": [
+        230,
+        2604
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.1089125
+  },
+  {
+    "title": "Confessions",
+    "year": 2010,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "votes": 1080,
+    "cast": "Takako Matsu, Masaki Okada, Yoshino Kimura, Yukito Nishii, Kaoru Fujiwara",
+    "plot": "Devastated at the death of her four-year-old daughter, a grieving middle school teacher is horrified to discover that her students aren't as innocent as she thinks.",
+    "poster": "https://image.tmdb.org/t/p/w500/xn98VCLMcF6TulxsKJq2EQ8WYL2.jpg",
+    "trailer": "B2_UYaJ4hkA",
+    "tmdb_id": 54186,
+    "director": "Tetsuya Nakashima",
+    "runtime": 107,
+    "streaming": {},
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258436.118164
+  },
+  {
+    "title": "A Bittersweet Life",
+    "year": 2005,
+    "genre": "Action",
+    "rating": 7.4,
+    "votes": 1078,
+    "cast": "Lee Byung-hun, Kim Yeong-cheol, Shin Min-a, Kim Roi-ha, Lee Ki-young",
+    "plot": "Kim Sun-woo is an enforcer and manager for a hotel owned by a cold, calculative crime boss, Kang who assigns Sun-woo to a simple errand while he is away on a business trip; to shadow his young mistress, Hee-soo, for fear that she may be cheating on him with a younger man with the mandate that he must kill them both if he discovers their affair.",
+    "poster": "https://image.tmdb.org/t/p/w500/iqUGAIQqHMMscatykpR6hVBxezA.jpg",
+    "trailer": "q5O2tfiaTxU",
+    "tmdb_id": 11344,
+    "director": "Kim Jee-woon",
+    "runtime": 119,
+    "streaming": {
+      "AU": [
+        134
+      ],
+      "GB": [
+        9,
+        99,
+        287,
+        204,
+        2041,
+        2100,
+        529
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "18"
+    },
+    "streaming_updated": 1798258436.1149862
+  },
+  {
+    "title": "The Call",
+    "year": 2020,
+    "genre": "Sci-Fi",
+    "rating": 7.5,
+    "votes": 1077,
+    "cast": "Park Shin-hye, Jeon Jong-seo, Kim Sung-ryung, EL, Park Ho-san",
+    "plot": "Connected by phone in the same home but 20 years apart, a caller puts a woman’s past — and life — on the line to change her own fate.",
+    "poster": "https://image.tmdb.org/t/p/w500/oz8hvZHg7tIdGwh0ErPRhobJKPR.jpg",
+    "trailer": "hxkKeniT-0Q",
+    "tmdb_id": 575604,
+    "director": "Lee Chung-hyun",
+    "runtime": 112,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258436.0973716
+  },
+  {
+    "title": "Starred Up",
+    "year": 2014,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 1075,
+    "cast": "Jack O'Connell, Ben Mendelsohn, Rupert Friend, David Ajala, Peter Ferdinando",
+    "plot": "19-year-old Eric, arrogant and ultra-violent, is prematurely transferred to the same adult prison facility as his estranged father. As his explosive temper quickly finds him enemies in both prison authorities and fellow inmates — and his already volatile relationship with his father is pushed past breaking point — Eric is approached by a volunteer psychotherapist, who runs an anger management group for prisoners. Torn between gang politics, prison corruption, and a glimmer of something better, Eric finds himself in a fight for his own life, unsure if his own father is there to protect him or join in punishing him.",
+    "poster": "https://image.tmdb.org/t/p/w500/cy0A9BUQoL7daCBVFRyyWecoeyu.jpg",
+    "trailer": "zE4ziBfu0JA",
+    "tmdb_id": 209276,
+    "director": "David Mackenzie",
+    "runtime": 106,
+    "streaming": {
+      "US": [
+        386,
+        387
+      ],
+      "GB": [
+        2311
+      ]
+    },
+    "ratings": {
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.108088
+  },
+  {
+    "title": "The Sea Inside",
+    "year": 2004,
+    "genre": "Drama",
+    "rating": 7.6,
+    "votes": 1071,
+    "cast": "Javier Bardem, Belén Rueda, Lola Dueñas, Joan Dalmau, Josep Maria Pou",
+    "plot": "Ramón Sampedro is a ship mechanic and part-time poet left a quadriplegic following a diving accident. Ramón fought for 30 years for the legal right to end his own life. He develops close relationships with his long-term lawyer Julia and his friend Rosa, who tries to convince him that his life is worth living. Despite his situation, Ramón manages to inspire those around him to live life to the fullest.",
+    "poster": "https://image.tmdb.org/t/p/w500/mQW1JJKCUg02cmWBzr9JFu9vM1V.jpg",
+    "trailer": "0qqvyzamlns",
+    "tmdb_id": 1913,
+    "director": "Alejandro Amenábar",
+    "runtime": 126,
+    "streaming": {},
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.181992
+  },
+  {
+    "title": "The Round Up",
+    "year": 2010,
+    "genre": "Action",
+    "rating": 7.5,
+    "votes": 1069,
+    "cast": "Jean Reno, Mélanie Laurent, Gad Elmaleh, Raphaëlle Agogué, Sylvie Testud",
+    "plot": "A faithful retelling of the 1942 \"Vel' d'Hiv Roundup\" and the events surrounding it.",
+    "poster": "https://image.tmdb.org/t/p/w500/9osPoGTddZZfMUzFDs82n57y2wQ.jpg",
+    "trailer": "I-2-vRmUatY",
+    "tmdb_id": 41411,
+    "director": "Roselyne Bosch",
+    "runtime": 115,
+    "streaming": {
+      "US": [
+        9,
+        438,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "12"
+    },
+    "streaming_updated": 1798258436.1977477
+  },
+  {
+    "title": "Women on the Verge of a Nervous Breakdown",
+    "year": 1988,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 1069,
+    "cast": "Carmen Maura, Antonio Banderas, Julieta Serrano, María Barranco, Rossy de Palma",
+    "plot": "After being dumped by her lover, Pepa finds her life and the lives of those around her spiraling out of control in a deliciously chaotic series of events.",
+    "poster": "https://image.tmdb.org/t/p/w500/lOehCiqghODNrNBpI1JS76zl6Lx.jpg",
+    "trailer": "1cVBr894wHs",
+    "tmdb_id": 4203,
+    "director": "Pedro Almodóvar",
+    "runtime": 88,
+    "streaming": {
+      "GB": [
+        1747
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.2010639
+  },
+  {
+    "title": "Throne of Blood",
+    "year": 1957,
+    "genre": "Drama",
+    "rating": 7.9,
+    "votes": 1068,
+    "cast": "Toshirō Mifune, Isuzu Yamada, Takashi Shimura, Akira Kubo, Hiroshi Tachikawa",
+    "plot": "Returning to their lord's castle, samurai warriors Washizu and Miki are waylaid by a spirit who predicts their futures. When the first part of the spirit's prophecy comes true, Washizu's scheming wife, Asaji, presses him to speed up the rest of the spirit's prophecy by murdering his lord and usurping his place. Director Akira Kurosawa's resetting of William Shakespeare's \"Macbeth\" in feudal Japan is one of his most acclaimed films.",
+    "poster": "https://image.tmdb.org/t/p/w500/zaZFMNxJST0TtPd68yF7fNt1he8.jpg",
+    "trailer": "oa0CcrHB4rc",
+    "tmdb_id": 3777,
+    "director": "Akira Kurosawa",
+    "runtime": 108,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        1899
+      ],
+      "GB": [
+        224,
+        287,
+        2041
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "12",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258436.1893718
+  },
+  {
+    "title": "Man Bites Dog",
+    "year": 1992,
+    "genre": "Thriller",
+    "rating": 7.2,
+    "votes": 1067,
+    "cast": "Benoît Poelvoorde, Rémy Belvaux, André Bonzel, Jacqueline Poelvoorde-Pappaert, Valérie Parent",
+    "plot": "The activities of rampaging, indiscriminate serial killer Ben are recorded by a willingly complicit documentary team, who eventually become his accomplices and active participants. Ben provides casual commentary on the nature of his work and arbitrary musings on topics of interest to him, such as music or the conditions of low-income housing, and even goes so far as to introduce the documentary crew to his family. But their reckless indulgences soon get the better of them.",
+    "poster": "https://image.tmdb.org/t/p/w500/uRVI98a6MxdLkpsXM8LqIM9W7XZ.jpg",
+    "trailer": "3HFuTY3HpV8",
+    "tmdb_id": 10086,
+    "director": "Rémy Belvaux",
+    "runtime": 96,
+    "streaming": {
+      "US": [
+        258,
+        1899
+      ],
+      "CA": [
+        230,
+        258,
+        2604
+      ]
+    },
+    "ratings": {
+      "GB": "18",
+      "US": "NC-17"
+    },
+    "streaming_updated": 1798258436.211619
+  },
+  {
+    "title": "20,000 Leagues Under the Sea",
+    "year": 1954,
+    "genre": "Sci-Fi",
+    "rating": 7.1,
+    "votes": 1063,
+    "cast": "Kirk Douglas, James Mason, Paul Lukas, Peter Lorre, Robert J. Wilke",
+    "plot": "A ship sent to investigate a wave of mysterious sinkings encounters the advanced submarine, the Nautilus, commanded by Captain Nemo.",
+    "poster": "https://image.tmdb.org/t/p/w500/heAEH85fdxEgV98LizHbQCL95iZ.jpg",
+    "trailer": "BdHWQOhs1x4",
+    "tmdb_id": 173,
+    "director": "Richard Fleischer",
+    "runtime": 127,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798258436.193635
+  },
+  {
+    "title": "Spellbound",
+    "year": 1945,
+    "genre": "Thriller",
+    "rating": 7.4,
+    "votes": 1060,
+    "cast": "Ingrid Bergman, Gregory Peck, Michael Chekhov, Leo G. Carroll, Rhonda Fleming",
+    "plot": "When Dr. Anthony Edwardes arrives at a Vermont mental hospital to replace the outgoing hospital director, Dr. Constance Peterson, a psychoanalyst, discovers Edwardes is actually an impostor. The man confesses that the real Dr. Edwardes is dead and fears he may have killed him, but cannot recall anything. Dr. Peterson, however is convinced his impostor is innocent of the man's murder, and joins him on a quest to unravel his amnesia through psychoanalysis.",
+    "poster": "https://image.tmdb.org/t/p/w500/dPAox7jGScLBvxKLeRptJIBF7v.jpg",
+    "trailer": "HIBaGIUbXqI",
+    "tmdb_id": 4174,
+    "director": "Alfred Hitchcock",
+    "runtime": 111,
+    "streaming": {},
+    "ratings": {
+      "GB": "PG"
+    },
+    "streaming_updated": 1798258436.203508
+  },
+  {
+    "title": "Mesrine: Killer Instinct",
+    "year": 2008,
+    "genre": "Action",
+    "rating": 7.3,
+    "votes": 1058,
+    "cast": "Vincent Cassel, Cécile de France, Gérard Depardieu, Gilles Lellouche, Roy Dupuis",
+    "plot": "Jacques Mesrine, a loyal son and dedicated soldier, is back home and living with his parents after serving in the Algerian War. Soon he is seduced by the neon glamour of sixties Paris and the easy money it presents. Mentored by Guido, Mesrine turns his back on middle class law-abiding and soon moves swiftly up the criminal ladder.",
+    "poster": "https://image.tmdb.org/t/p/w500/zCyuiyIhbhgEOZde81qTgXbO0pw.jpg",
+    "trailer": "n0O-P4bSWfM",
+    "tmdb_id": 13635,
+    "director": "Jean-François Richet",
+    "runtime": 113,
+    "streaming": {
+      "US": [
+        257,
+        2383,
+        199
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.2089388
+  },
+  {
+    "title": "The Seven Year Itch",
+    "year": 1955,
+    "genre": "Romance",
+    "rating": 7.0,
+    "votes": 1056,
+    "cast": "Marilyn Monroe, Tom Ewell, Evelyn Keyes, Sonny Tufts, Robert Strauss",
+    "plot": "When his family goes away for summer vacation, a hitherto faithful publishing executive with an overactive imagination is tempted by an attractive new neighbor.",
+    "poster": "https://image.tmdb.org/t/p/w500/4oLqx0QbjWFzWtkxRmDLGH47CUJ.jpg",
+    "trailer": "UObTt29qDlo",
+    "tmdb_id": 10653,
+    "director": "Billy Wilder",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        2785,
+        2736
+      ],
+      "US": [
+        9,
+        2785,
+        2736,
+        2308,
+        2100
+      ],
+      "GB": [
+        9,
+        2785,
+        2100,
+        2736
+      ],
+      "NZ": [
+        2785
+      ],
+      "CA": [
+        2785,
+        2736
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258436.1986358
+  },
+  {
+    "title": "Arthur the King",
+    "year": 2024,
+    "genre": "Drama",
+    "rating": 7.5,
+    "votes": 1048,
+    "cast": "Mark Wahlberg, Simu Liu, Juliet Rylance, Nathalie Emmanuel, Ali Suliman",
+    "plot": "Over the course of ten days and 435 miles, an unbreakable bond is forged between pro adventure racer Michael Light and a scrappy street dog companion dubbed Arthur. As the team is pushed to their outer limits of endurance in the race, Arthur redefines what victory, loyalty and friendship truly mean.",
+    "poster": "https://image.tmdb.org/t/p/w500/zkKB3kOun5DKAkm61pHvLbrjxfa.jpg",
+    "trailer": "wjDJNEPghNY",
+    "tmdb_id": 618588,
+    "director": "Simon Cellan Jones",
+    "runtime": 107,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        8,
+        1796,
+        1855
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        119
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.215945
+  },
+  {
+    "title": "STRAW",
+    "year": 2025,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "votes": 1039,
+    "cast": "Taraji P. Henson, Sherri Shepherd, Teyana Taylor, Sinbad, Rockmond Dunbar",
+    "plot": "What will be her last straw? A devastatingly bad day pushes a hardworking single mother to the breaking point — and into a shocking act of desperation.",
+    "poster": "https://image.tmdb.org/t/p/w500/t3cmnXYtxJb9vVL1ThvT2CWSe1n.jpg",
+    "trailer": "k1vWhii4tkE",
+    "tmdb_id": 1426776,
+    "director": "Tyler Perry",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.2729473
+  },
+  {
+    "title": "One Life",
+    "year": 2023,
+    "genre": "Drama",
+    "rating": 7.8,
+    "votes": 1039,
+    "cast": "Anthony Hopkins, Johnny Flynn, Lena Olin, Romola Garai, Alex Sharp",
+    "plot": "British stockbroker Nicholas Winton visits Czechoslovakia in the 1930s and forms plans to assist in the rescue of Jewish children before the onset of World War II, in an operation that came to be known as the Kindertransport.",
+    "poster": "https://image.tmdb.org/t/p/w500/yvnIWt2j8VnDgwKJE2VMiFMa2Qo.jpg",
+    "trailer": "6ethollg-PI",
+    "tmdb_id": 760774,
+    "director": "James Hawes",
+    "runtime": 109,
+    "streaming": {
+      "AU": [
+        448
+      ],
+      "US": [
+        2785,
+        2668
+      ],
+      "GB": [
+        38
+      ],
+      "NZ": [
+        448
+      ],
+      "CA": [
+        8,
+        1796,
+        2604
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "12A",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258436.285395
+  },
+  {
+    "title": "Zatoichi",
+    "year": 2003,
+    "genre": "Action",
+    "rating": 7.2,
+    "votes": 1033,
+    "cast": "Takeshi Kitano, Tadanobu Asano, Michiyo Yasuda, Yui Natsukawa, Guadalcanal Taka",
+    "plot": "Blind traveler Zatoichi is a master swordsman and a masseur with a fondness for gambling on dice games. When he arrives in a village torn apart by warring gangs, he sets out to protect the townspeople.",
+    "poster": "https://image.tmdb.org/t/p/w500/iCIycswWbX1EDS6PYYBcR9ohrC.jpg",
+    "trailer": "hfMSfvmUPH8",
+    "tmdb_id": 246,
+    "director": "Takeshi Kitano",
+    "runtime": 116,
+    "streaming": {},
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.2861066
+  },
+  {
+    "title": "The Invisible Man",
+    "year": 1933,
+    "genre": "Sci-Fi",
+    "rating": 7.5,
+    "votes": 1029,
+    "cast": "Claude Rains, Gloria Stuart, William Harrigan, Henry Travers, Una O'Connor",
+    "plot": "After experimenting on himself and becoming invisible, scientist Jack Griffin, now aggressive due to the drug's effects, seeks a way to reverse the experiment at any cost.",
+    "poster": "https://image.tmdb.org/t/p/w500/ejoVwGmEbTBrf78tqnTSO5g8iVz.jpg",
+    "trailer": "C4rEv7ArYwg",
+    "tmdb_id": 10787,
+    "director": "James Whale",
+    "runtime": 71,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        368,
+        2405
+      ],
+      "GB": [
+        9,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258436.2928822
+  },
+  {
+    "title": "Thesis",
+    "year": 1996,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "votes": 1029,
+    "cast": "Ana Torrent, Fele Martínez, Eduardo Noriega, Xabier Elorriaga, Miguel Picazo",
+    "plot": "While working on a thesis about audiovisual violence, film student Ángela finds a snuff video where a girl is tortured until death. Soon she discovers that she was a former student in her university, and that the authors of the video are not very far either.",
+    "poster": "https://image.tmdb.org/t/p/w500/w1ynKTlqOfbIMwcDsTSvCku9bQg.jpg",
+    "trailer": "6-RsSaBjpaI",
+    "tmdb_id": 9299,
+    "director": "Alejandro Amenábar",
+    "runtime": 125,
+    "streaming": {
+      "US": [
+        2383,
+        528,
+        99,
+        204,
+        2049
+      ],
+      "CA": [
+        99
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258436.2771645
+  },
+  {
+    "title": "The Beasts",
+    "year": 2022,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "votes": 1026,
+    "cast": "Marina Foïs, Denis Ménochet, Luis Zahera, Diego Anido, Marie Colomb",
+    "plot": "Antoine and Olga, a French couple, have been living in a small village in Galicia for a long time. They practice eco-responsible agriculture and restore abandoned houses to facilitate repopulation. Everything should be idyllic except for their opposition to a wind turbine project that creates a serious conflict with their neighbors. The tension will rise to the point of irreparability.",
+    "poster": "https://image.tmdb.org/t/p/w500/ytWMRYLlusyzMFFjyuFRY1liteR.jpg",
+    "trailer": "aoR5_TVASXU",
+    "tmdb_id": 848685,
+    "director": "Rodrigo Sorogoyen",
+    "runtime": 138,
+    "streaming": {
+      "US": [
+        11,
+        201
+      ],
+      "GB": [
+        287,
+        1745,
+        2041
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258436.300604
+  },
+  {
+    "title": "The Specials",
+    "year": 2019,
+    "genre": "Drama",
+    "rating": 7.8,
+    "votes": 1023,
+    "cast": "Vincent Cassel, Reda Kateb, Hélène Vincent, Bryan Mialoundama, Alban Ivanov",
+    "plot": "For twenty years, Bruno and Malik have lived in a different world—the world of autistic children and teens. In charge of two separate nonprofit organizations (The Hatch & The Shelter), they train young people from underprivileged areas to be caregivers for extreme cases that have been refused by all other institutions. It’s an exceptional partnership, outside of traditional settings, for some quite extraordinary characters.",
+    "poster": "https://image.tmdb.org/t/p/w500/zJziqrnSOzKiV0TrNVZ3AS0NMKI.jpg",
+    "trailer": "gRLC6syOqDE",
+    "tmdb_id": 579245,
+    "director": "Éric Toledano",
+    "runtime": 114,
+    "streaming": {},
+    "ratings": {},
+    "streaming_updated": 1798258436.3120515
+  },
+  {
+    "title": "Happiness",
+    "year": 1998,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 1015,
+    "cast": "Jane Adams, Philip Seymour Hoffman, Dylan Baker, Lara Flynn Boyle, Cynthia Stevenson",
+    "plot": "The lives of several individuals intertwine as they go about their lives in their own unique ways, engaging in acts which society as a whole might find disturbing in a desperate search for human connection.",
+    "poster": "https://image.tmdb.org/t/p/w500/rYfUcEV88Z3gENrfYTE6i8yBkDr.jpg",
+    "trailer": "1eOzYczx-Xk",
+    "tmdb_id": 10683,
+    "director": "Todd Solondz",
+    "runtime": 140,
+    "streaming": {},
+    "ratings": {
+      "AU": "R 18+",
+      "GB": "18",
+      "US": "NC-17"
+    },
+    "streaming_updated": 1798258436.3064663
+  },
+  {
+    "title": "Undisputed II: Last Man Standing",
+    "year": 2006,
+    "genre": "Action",
+    "rating": 7.4,
+    "votes": 1005,
+    "cast": "Michael Jai White, Scott Adkins, Ben Cross, Eli Danker, Mark Ivanir",
+    "plot": "Heavyweight Champ George \"Iceman\" Chambers is sent to a Russian jail on trumped-up drug charges. In order to win his freedom he must fight against the jailhouse fighting champ Uri Boyka in a battle to the death. This time he is not fighting for a title, he is fighting for his life!",
+    "poster": "https://image.tmdb.org/t/p/w500/2gMCokqpIJoh6u5o06LlOZWsI3k.jpg",
+    "trailer": "sGVavZQmZjU",
+    "tmdb_id": 15255,
+    "director": "Isaac Florentine",
+    "runtime": 93,
+    "streaming": {},
+    "ratings": {
+      "AU": "MA15+",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.3107436
+  },
+  {
+    "title": "Control",
+    "year": 2007,
+    "genre": "Drama",
+    "rating": 7.5,
+    "votes": 1005,
+    "cast": "Sam Riley, Samantha Morton, Alexandra Maria Lara, Joe Anderson, Toby Kebbell",
+    "plot": "The story of Joy Division’s lead singer Ian Curtis, from his schoolboy days in 1973 to his suicide on the eve of the band's first American tour in 1980.",
+    "poster": "https://image.tmdb.org/t/p/w500/jOJiaOhwrDdwqTRZvZOhbndqHGp.jpg",
+    "trailer": "XCbOrTbBr6Y",
+    "tmdb_id": 5708,
+    "director": "Anton Corbijn",
+    "runtime": 122,
+    "streaming": {
+      "AU": [
+        119,
+        11,
+        2100
+      ],
+      "US": [
+        258,
+        2358,
+        2754
+      ],
+      "NZ": [
+        119,
+        11
+      ],
+      "CA": [
+        119,
+        258,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.3109725
+  },
+  {
+    "title": "Miraculous: Ladybug & Cat Noir, The Movie",
+    "year": 2023,
+    "genre": "Animation",
+    "rating": 7.6,
+    "votes": 1003,
+    "cast": "Anouck Hautbois, Benjamin Bollen, Fanny Bloc, Alexandre Nguyen, Antoine Tomé",
+    "plot": "After a guardian of magical jewels turns an awkward girl and a popular boy into superheroes, they can never reveal their identities — deleted scenes",
+    "poster": "https://image.tmdb.org/t/p/w500/dQNJ8SdCMn3zWwHzzQD2xrphR1X.jpg",
+    "trailer": "3fzFvZToh8o",
+    "tmdb_id": 496450,
+    "director": "Jeremy Zag",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258436.3879788
+  },
+  {
+    "title": "Crimes and Misdemeanors",
+    "year": 1989,
+    "genre": "Thriller",
+    "rating": 7.4,
+    "votes": 1001,
+    "cast": "Woody Allen, Martin Landau, Mia Farrow, Alan Alda, Anjelica Huston",
+    "plot": "A renowned ophthalmologist is desperate to cut off an adulterous relationship…which ends up in murder; and a frustrated documentary filmmaker woos an attractive television producer while making a film about her insufferably self-centered boss.",
+    "poster": "https://image.tmdb.org/t/p/w500/6vC6MLYUICH57MmEVi1UaNaj2Qs.jpg",
+    "trailer": "Nz1xH2Rga_c",
+    "tmdb_id": 11562,
+    "director": "Woody Allen",
+    "runtime": 104,
+    "streaming": {},
+    "ratings": {
+      "GB": "15",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.3576555
+  },
+  {
+    "title": "Sexy Beast",
+    "year": 2001,
+    "genre": "Thriller",
+    "rating": 7.0,
+    "votes": 1001,
+    "cast": "Ray Winstone, Ben Kingsley, Ian McShane, Amanda Redman, James Fox",
+    "plot": "Ex-safecracker Gal Dove has served his time behind bars and is blissfully retired to a Spanish villa paradise with a wife he adores. The idyll is shattered by the arrival of his nemesis Don Logan, intent on persuading Gal to return to London for one last big job.",
+    "poster": "https://image.tmdb.org/t/p/w500/xTfCZTzhgHNAR1pf5D49WH4buI5.jpg",
+    "trailer": "osexRaPM_Gc",
+    "tmdb_id": 11826,
+    "director": "Jonathan Glazer",
+    "runtime": 89,
+    "streaming": {
+      "US": [
+        258
+      ],
+      "GB": [
+        29,
+        2311
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.5246367
+  },
+  {
+    "title": "Instructions Not Included",
+    "year": 2013,
+    "genre": "Drama",
+    "rating": 7.7,
+    "votes": 999,
+    "cast": "Eugenio Derbez, Loreto Peralta, Jessica Lindsey, Daniel Raymont, Hugo Stiglitz",
+    "plot": "Valentin is Acapulco's resident playboy, until a former fling leaves a baby on his doorstep and him heading with her out of Mexico.",
+    "poster": "https://image.tmdb.org/t/p/w500/x3Ygv0aZbZ3iUMeXyIlSu0Ugyp5.jpg",
+    "trailer": "IWBL3JfQls8",
+    "tmdb_id": 211954,
+    "director": "Eugenio Derbez",
+    "runtime": 122,
+    "streaming": {
+      "US": [
+        1866,
+        2358,
+        2754
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.3820775
+  },
+  {
+    "title": "Cure",
+    "year": 1997,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "votes": 998,
+    "cast": "Koji Yakusho, Masato Hagiwara, Tsuyoshi Ujiki, Anna Nakagawa, Yukijiro Hotaru",
+    "plot": "A frustrated detective deals with the case of several gruesome murders committed by people who have no recollection of what they've done.",
+    "poster": "https://image.tmdb.org/t/p/w500/xNVJr9q6AtSbjosS6Ed9YirOkSo.jpg",
+    "trailer": "pv91E5L6_Tw",
+    "tmdb_id": 36095,
+    "director": "Kiyoshi Kurosawa",
+    "runtime": 111,
+    "streaming": {
+      "AU": [
+        99,
+        204,
+        528,
+        2049
+      ],
+      "US": [
+        258
+      ],
+      "NZ": [
+        99
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15"
+    },
+    "streaming_updated": 1798258436.5995333
+  },
+  {
+    "title": "Departures",
+    "year": 2008,
+    "genre": "Drama",
+    "rating": 7.9,
+    "votes": 997,
+    "cast": "Masahiro Motoki, Ryoko Hirosue, Tsutomu Yamazaki, Kimiko Yo, Tetta Sugimoto",
+    "plot": "Daigo, a cellist, is laid off from his orchestra and moves with his wife back to his small hometown where the living is cheaper. Thinking he’s applying for a job at a travel agency he finds he’s being interviewed for work with departures of a more permanent nature – as an undertaker’s assistant.",
+    "poster": "https://image.tmdb.org/t/p/w500/3DEkQzL6YSknqbixNpRBq7BH3ru.jpg",
+    "trailer": "RXTP_wRSHQw",
+    "tmdb_id": 16804,
+    "director": "Yojiro Takita",
+    "runtime": 130,
+    "streaming": {},
+    "ratings": {
+      "AU": "M",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.457002
+  },
+  {
+    "title": "No manches, Frida",
+    "year": 2016,
+    "genre": "Comedy",
+    "rating": 7.7,
+    "votes": 992,
+    "cast": "Omar Chaparro, Martha Higareda, Fernanda Castillo, Carla Adell, Regina Pavón",
+    "plot": "After being released from prison, Zequi, a bank robber, sets out to recover money buried by his accomplice; but is horrified to learn that a high school gymnasium is now over the site where the loot is hidden.",
+    "poster": "https://image.tmdb.org/t/p/w500/6HfyXfIEywLa2HvcswKi44dDKxL.jpg",
+    "trailer": "eeDYKlRV9Qs",
+    "tmdb_id": 375794,
+    "director": "Nacho G. Velilla",
+    "runtime": 100,
+    "streaming": {
+      "US": [
+        2358
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.3904412
+  },
+  {
+    "title": "Mesrine: Public Enemy #1",
+    "year": 2008,
+    "genre": "Action",
+    "rating": 7.3,
+    "votes": 992,
+    "cast": "Vincent Cassel, Ludivine Sagnier, Mathieu Amalric, Gérard Lanvin, Samuel Le Bihan",
+    "plot": "After nearly two decades of legendary criminal feats, making him France's most notorious criminal while simultaneously feeding his desire for media attention and public adoration, Mesrine becomes increasingly paranoid and isolated, leading to a dramatic confrontation with the law that ultimately seals his fate as the nation's most infamous public enemy.",
+    "poster": "https://image.tmdb.org/t/p/w500/k9lhZ0PhY78nzwG034rNpsLXlpW.jpg",
+    "trailer": "XgYzDUhoah0",
+    "tmdb_id": 15362,
+    "director": "Jean-François Richet",
+    "runtime": 133,
+    "streaming": {
+      "US": [
+        257,
+        2383,
+        25,
+        199
+      ],
+      "GB": [
+        2829
+      ],
+      "CA": [
+        25
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258436.447216
+  },
+  {
+    "title": "The Adventures of Priscilla, Queen of the Desert",
+    "year": 1994,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 993,
+    "cast": "Hugo Weaving, Guy Pearce, Terence Stamp, Bill Hunter, Sarah Chadwick",
+    "plot": "Two drag performers and a transgender woman travel across the desert to perform their unique style of cabaret.",
+    "poster": "https://image.tmdb.org/t/p/w500/rSkhcbHkk23fR3qhYJestqtamWK.jpg",
+    "trailer": "VFmwVI-5lfU",
+    "tmdb_id": 2759,
+    "director": "Stephan Elliott",
+    "runtime": 103,
+    "streaming": {
+      "AU": [
+        119,
+        21,
+        2100
+      ],
+      "GB": [
+        11,
+        201,
+        2141
+      ],
+      "NZ": [
+        119
+      ],
+      "CA": [
+        588
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.6750603
+  },
+  {
+    "title": "Bye Bye Morons",
+    "year": 2020,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 991,
+    "cast": "Virginie Efira, Albert Dupontel, Nicolas Marié, Jackie Berroyer, Philippe Uchan",
+    "plot": "When 43-year-old hairdresser Suze Trappet finds out that she's seriously ill, she decides to go looking for a child she was forced to abandon when she was only 15. On her madcap bureaucratic quest she crosses paths with JB, a 50-year-old man in the middle of a burnout, and Mr. Blin, a blind archivist prone to overenthusiasm. The unlikely trio set off on a hilarious and poignant helterskelter journey across the city in search of Suze's long-lost child.",
+    "poster": "https://image.tmdb.org/t/p/w500/iEzAKYpwdfFprRV39B7GxJoz9LV.jpg",
+    "trailer": "QnjEw9uw1Kg",
+    "tmdb_id": 651881,
+    "director": "Albert Dupontel",
+    "runtime": 87,
+    "streaming": {
+      "US": [
+        9,
+        2100,
+        2400
+      ],
+      "GB": [
+        1745
+      ]
+    },
+    "ratings": {
+      "GB": "12A"
+    },
+    "streaming_updated": 1798258436.4027278
+  },
+  {
+    "title": "Joyeux Noel",
+    "year": 2005,
+    "genre": "Action",
+    "rating": 7.3,
+    "votes": 991,
+    "cast": "Diane Kruger, Benno Fürmann, Guillaume Canet, Gary Lewis, Dany Boon",
+    "plot": "France, 1914, during World War I. On Christmas Eve, an extraordinary event takes place in the bloody no man's land that the French and the Scots dispute with the Germans…",
+    "poster": "https://image.tmdb.org/t/p/w500/9Ka8lKCIiWjnZiMslPQeakS5UhW.jpg",
+    "trailer": "KRrr-CDXijs",
+    "tmdb_id": 11661,
+    "director": "Christian Carion",
+    "runtime": 116,
+    "streaming": {
+      "US": [
+        2754
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "12A",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.7410882
+  },
+  {
+    "title": "Seabiscuit",
+    "year": 2003,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 991,
+    "cast": "Tobey Maguire, David McCullough, Jeff Bridges, Chris Cooper, Elizabeth Banks",
+    "plot": "True story of the undersized Depression-era racehorse whose victories lifted not only the spirits of the team behind it but also those of their nation.",
+    "poster": "https://image.tmdb.org/t/p/w500/5m7NfZvxYsSm2YBCJ2VPQf8ziKr.jpg",
+    "trailer": "8fnYdEGeXbM",
+    "tmdb_id": 4464,
+    "director": "Gary Ross",
+    "runtime": 141,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        257,
+        2303,
+        2616,
+        582,
+        34,
+        633
+      ],
+      "NZ": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "PG",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.5100465
+  },
+  {
+    "title": "Hiroshima Mon Amour",
+    "year": 1959,
+    "genre": "Drama",
+    "rating": 7.7,
+    "votes": 987,
+    "cast": "Emmanuelle Riva, Eiji Okada, Stella Dassas, Pierre Barbaud, Bernard Fresson",
+    "plot": "The deep conversation between a Japanese architect and a French actress forms the basis of this celebrated French film, considered one of the vanguard productions of the French New Wave. Set in Hiroshima after the end of World War II, the couple -- lovers turned friends -- recount, over many hours, previous romances and life experiences. The two intertwine their stories about the past with pondering the devastation wrought by the atomic bomb dropped on the city.",
+    "poster": "https://image.tmdb.org/t/p/w500/zieczjWnvalaxwX5EQASEx0on5f.jpg",
+    "trailer": "CLts830aLlw",
+    "tmdb_id": 5544,
+    "director": "Alain Resnais",
+    "runtime": 92,
+    "streaming": {
+      "US": [
+        258,
+        2308
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798258436.816779
+  },
+  {
+    "title": "Radio",
+    "year": 2003,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 986,
+    "cast": "Cuba Gooding Jr., Ed Harris, Alfre Woodard, S. Epatha Merkerson, Debra Winger",
+    "plot": "In the racially divided town of Anderson, South Carolina in 1976, football coach Harold Jones spots a mentally disabled African-American young man nicknamed Radio near his practice field and is inspired to befriend him. Soon, Radio is Jones' loyal assistant, and he becomes a student at T.L. Hanna High School. But things start to sour when Coach Jones begins taking guff from parents and fans who feel that his devotion to Radio is getting in the way of the team's quest for a championship.",
+    "poster": "https://image.tmdb.org/t/p/w500/uQ6ci4iFHhB6TWB2f4wftR7AEly.jpg",
+    "trailer": "bcfvpJvbYyU",
+    "tmdb_id": 13920,
+    "director": "Michael Tollin",
+    "runtime": 109,
+    "streaming": {
+      "AU": [
+        2745
+      ],
+      "CA": [
+        2745
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798258436.4798903
+  },
+  {
+    "title": "Better Man",
+    "year": 2024,
+    "genre": "Drama",
+    "rating": 7.6,
+    "votes": 984,
+    "cast": "Robbie Williams, Jonno Davies, Steve Pemberton, Alison Steadman, Kate Mulvany",
+    "plot": "Follow Robbie Williams' journey from childhood, to being the youngest member of chart-topping boyband Take That, through to his unparalleled achievements as a record-breaking solo artist – all the while confronting the challenges that stratospheric fame and success can bring.",
+    "poster": "https://image.tmdb.org/t/p/w500/fbGCmMp0HlYnAPv28GOENPShezM.jpg",
+    "trailer": "KVeH5T4wxkE",
+    "tmdb_id": 799766,
+    "director": "Michael Gracey",
+    "runtime": 135,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        9,
+        257,
+        583,
+        2616,
+        2383,
+        582,
+        636,
+        34,
+        2100
+      ],
+      "GB": [
+        29,
+        591
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        230,
+        2604
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.4939518
+  },
+  {
+    "title": "No manches, Frida 2: paraíso destruido",
+    "year": 2019,
+    "genre": "Comedy",
+    "rating": 7.9,
+    "votes": 983,
+    "cast": "Omar Chaparro, Martha Higareda, Carla Adell, Fernanda Castillo, Regina Pavón",
+    "plot": "Zequi and Lucy are about to get married. Although he promises not to overdo it during the bachelor party, things get out of control.",
+    "poster": "https://image.tmdb.org/t/p/w500/rG7rDoTe1ZEa936eonDCkV76nkx.jpg",
+    "trailer": "Sxh1Sq1z6Cc",
+    "tmdb_id": 554596,
+    "director": "Nacho G. Velilla",
+    "runtime": 102,
+    "streaming": {
+      "US": [
+        1866,
+        2358
+      ]
+    },
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.882979
+  },
+  {
+    "title": "Menace II Society",
+    "year": 1993,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "votes": 983,
+    "cast": "Tyrin Turner, Larenz Tate, Glenn Plummer, Jada Pinkett Smith, Samuel L. Jackson",
+    "plot": "A young street hustler attempts to escape the rigors and temptations of the ghetto in a quest for a better life.",
+    "poster": "https://image.tmdb.org/t/p/w500/guvPiEOeXwROpfCb2LkHkVEvOck.jpg",
+    "trailer": "woJQ9XPpVVY",
+    "tmdb_id": 9516,
+    "director": "Allen Hughes",
+    "runtime": 97,
+    "streaming": {
+      "US": [
+        2383,
+        1794,
+        43,
+        1855,
+        634
+      ]
+    },
+    "ratings": {
+      "AU": "R18+",
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.5514681
+  },
+  {
+    "title": "The Connection",
+    "year": 2014,
+    "genre": "Action",
+    "rating": 7.1,
+    "votes": 981,
+    "cast": "Jean Dujardin, Gilles Lellouche, Céline Sallette, Mélanie Doutey, Benoît Magimel",
+    "plot": "Newly transferred to the bustling port city of Marseille to assist with a crackdown on organized crime, energetic young magistrate Pierre Michel is given a rapid-fire tutorial on the ins and outs of an out-of-control drug trade. Pierre's wildly ambitious mission is to take on the French Connection, a highly organized operation that controls the city's underground heroin economy and is overseen by the notorious —and reputedly untouchable— Gaetan Zampa. Fearless, determined and willing to go the distance, Pierre plunges into an underworld world of insane danger and ruthless criminals.",
+    "poster": "https://image.tmdb.org/t/p/w500/4IAmHRGH8JRFuL4RYLvzOKNSBuz.jpg",
+    "trailer": "zgFpCbyvQGg",
+    "tmdb_id": 197950,
+    "director": "Cédric Jimenez",
+    "runtime": 135,
+    "streaming": {
+      "GB": [
+        2141
+      ]
+    },
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.9549117
+  },
+  {
+    "title": "The Goldfinch",
+    "year": 2019,
+    "genre": "Thriller",
+    "rating": 7.1,
+    "votes": 979,
+    "cast": "Ansel Elgort, Oakes Fegley, Nicole Kidman, Jeffrey Wright, Luke Wilson",
+    "plot": "A boy in New York is taken in by a wealthy family after his mother is killed in a bombing at the Metropolitan Museum of Art. In a rush of panic, he steals 'The Goldfinch', a painting that eventually draws him into a world of crime.",
+    "poster": "https://image.tmdb.org/t/p/w500/5Jx9VyVPiK9GQ7ouKLkTUYnZSQ4.jpg",
+    "trailer": "YAfCD9MVq_c",
+    "tmdb_id": 472674,
+    "director": "John Crowley",
+    "runtime": 149,
+    "streaming": {
+      "GB": [
+        1825,
+        591,
+        1899
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.031694
+  },
+  {
+    "title": "Eternity",
+    "year": 2025,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 979,
+    "cast": "Elizabeth Olsen, Miles Teller, Callum Turner, Da'Vine Joy Randolph, John Early",
+    "plot": "In an afterlife where souls have one week to decide where to spend eternity, Joan is faced with the impossible choice between the man she spent her life with and her first love, who died young and has waited decades for her to arrive.",
+    "poster": "https://image.tmdb.org/t/p/w500/yiwGcjfDKXD5PqQnyKUU9kspWQQ.jpg",
+    "trailer": "GzkoY6hUvQQ",
+    "tmdb_id": 1259102,
+    "director": "David Freyne",
+    "runtime": 114,
+    "streaming": {
+      "AU": [
+        350,
+        2243
+      ],
+      "US": [
+        350,
+        2243
+      ],
+      "GB": [
+        350,
+        2243
+      ],
+      "NZ": [
+        350,
+        2243
+      ],
+      "CA": [
+        350,
+        2243
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.6179335
+  },
+  {
+    "title": "Harriet",
+    "year": 2019,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 978,
+    "cast": "Cynthia Erivo, Leslie Odom Jr., Janelle Monáe, Clarke Peters, Vanessa Bell Calloway",
+    "plot": "The extraordinary tale of Harriet Tubman's escape from slavery and transformation into one of America's greatest heroes. Her courage, ingenuity and tenacity freed hundreds of slaves and changed the course of history.",
+    "poster": "https://image.tmdb.org/t/p/w500/rsUs58bDqpJJxZSOebZOMN9gzw2.jpg",
+    "trailer": "GqoEs4cG6Uw",
+    "tmdb_id": 506528,
+    "director": "Kasi Lemmons",
+    "runtime": 125,
+    "streaming": {
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        38
+      ]
+    },
+    "ratings": {
+      "GB": "12A",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.6549635
+  },
+  {
+    "title": "Rurouni Kenshin Part I: Origins",
+    "year": 2012,
+    "genre": "Action",
+    "rating": 7.5,
+    "votes": 978,
+    "cast": "Takeru Satoh, Emi Takei, Koji Kikkawa, Yu Aoi, Munetaka Aoki",
+    "plot": "In 1868, after the Bakumatsu war ends, the ex-assassin Kenshin Himura traverses Japan with an inverted sword, to defend the needy without killing.",
+    "poster": "https://image.tmdb.org/t/p/w500/vo3Zs07PZfKNsTrU0pcPZONJcN5.jpg",
+    "trailer": "SZCAIAvQeAM",
+    "tmdb_id": 127533,
+    "director": "Keishi Otomo",
+    "runtime": 134,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.105052
+  },
+  {
+    "title": "Summer of 85",
+    "year": 2020,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 966,
+    "cast": "Félix Lefebvre, Benjamin Voisin, Philippine Velge, Valeria Bruni Tedeschi, Melvil Poupaud",
+    "plot": "What do you dream of when you're 16-years-old and in a seaside resort in Normandy in the 1980s? A best friend? A lifelong teen pact? Scooting off on adventures on a boat or a motorbike? Living life at breakneck speed? No. You dream of death. Because you can't get a bigger kick than dying. And that's why you save it till the very end. The summer holidays are just beginning, and this story recounts how Alexis grew into himself.",
+    "poster": "https://image.tmdb.org/t/p/w500/etH2pm1eMxEjY2dlltpQGLVspv.jpg",
+    "trailer": "Bgz9IUKPcmk",
+    "tmdb_id": 659959,
+    "director": "François Ozon",
+    "runtime": 101,
+    "streaming": {
+      "AU": [
+        119,
+        11,
+        448,
+        201,
+        2100
+      ],
+      "US": [
+        9,
+        2100,
+        2400
+      ],
+      "GB": [
+        1745
+      ],
+      "NZ": [
+        119,
+        448,
+        11,
+        201
+      ]
+    },
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258436.6815922
+  },
+  {
+    "title": "In the House",
+    "year": 2012,
+    "genre": "Thriller",
+    "rating": 7.2,
+    "votes": 965,
+    "cast": "Fabrice Luchini, Ernst Umhauer, Kristin Scott Thomas, Emmanuelle Seigner, Bastien Ughetto",
+    "plot": "A sixteen-year-old boy insinuates himself into the house of a fellow student from his literature class and writes about it in essays for his French teacher. Faced with this gifted and unusual pupil, the teacher rediscovers his enthusiasm for his work, but the boy’s intrusion will unleash a series of uncontrollable events.",
+    "poster": "https://image.tmdb.org/t/p/w500/6NCBSCCcyef9aNcABsVGZwuehSC.jpg",
+    "trailer": "oxbWP_oYLGQ",
+    "tmdb_id": 121875,
+    "director": "François Ozon",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        448
+      ],
+      "US": [
+        199,
+        2704
+      ],
+      "NZ": [
+        448
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.7073426
+  },
+  {
+    "title": "Blood and Bone",
+    "year": 2009,
+    "genre": "Action",
+    "rating": 7.4,
+    "votes": 960,
+    "cast": "Michael Jai White, Julian Sands, Dante Basco, Eamonn Walker, Nona Gaye",
+    "plot": "In Los Angeles, an ex-con takes the underground fighting world by storm in his quest to fulfill a promise to a dead friend.",
+    "poster": "https://image.tmdb.org/t/p/w500/4XoqjwKhqN3GlGt0fQtcY2OhkZq.jpg",
+    "trailer": "8pdKYIapamQ",
+    "tmdb_id": 22164,
+    "director": "Ben Ramsey",
+    "runtime": 93,
+    "streaming": {
+      "US": [
+        2528,
+        2745
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "CA": [
+        2745
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.7467074
+  },
+  {
+    "title": "The Double Life of Véronique",
+    "year": 1991,
+    "genre": "Drama",
+    "rating": 7.5,
+    "votes": 955,
+    "cast": "Irène Jacob, Halina Gryglaszewska, Philippe Volter, Guillaume de Tonquédec, Kalina Jędrusik",
+    "plot": "Véronique is a beautiful young French woman who aspires to be a renowned singer; Weronika lives in Poland, has a similar career goal and looks identical to Véronique, though the two are not related. The film follows both women as they contend with the ups and downs of their individual lives, with Véronique embarking on an unusual romance with Alexandre Fabbri, a puppeteer who may be able to help her with her existential issues.",
+    "poster": "https://image.tmdb.org/t/p/w500/oqRyO9xrNBRaxqF9pCHHgLuaATx.jpg",
+    "trailer": "_baGBH7_G4U",
+    "tmdb_id": 1600,
+    "director": "Krzysztof Kieślowski",
+    "runtime": 98,
+    "streaming": {
+      "US": [
+        258
+      ],
+      "GB": [
+        1745
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258436.8067017
+  },
+  {
+    "title": "Suspicion",
+    "year": 1941,
+    "genre": "Thriller",
+    "rating": 7.1,
+    "votes": 952,
+    "cast": "Cary Grant, Joan Fontaine, Cedric Hardwicke, Nigel Bruce, May Whitty",
+    "plot": "A sheltered heiress falls for a charming playboy and elopes with him, but soon discovers his gambling vice and mounting debts. As his lies deepen and those around them meet mysterious ends, she begins to suspect that her husband’s affection may conceal a deadly motive—and that she could be his next victim.",
+    "poster": "https://image.tmdb.org/t/p/w500/clWNlzlbyaEoIK63lcFjqBmXoQz.jpg",
+    "trailer": "gHpCbrRcBhk",
+    "tmdb_id": 11462,
+    "director": "Alfred Hitchcock",
+    "runtime": 99,
+    "streaming": {
+      "GB": [
+        38
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "PG"
+    },
+    "streaming_updated": 1798258437.1668978
+  },
+  {
+    "title": "The Normal Heart",
+    "year": 2014,
+    "genre": "Drama",
+    "rating": 7.8,
+    "votes": 953,
+    "cast": "Mark Ruffalo, Matt Bomer, Taylor Kitsch, Jim Parsons, Alfred Molina",
+    "plot": "The story of the onset of the HIV-AIDS crisis in New York City in the early 1980s, taking an unflinching look at the nation's sexual politics as gay activists and their allies in the medical community fight to expose the truth about the burgeoning epidemic to a city and nation in denial.",
+    "poster": "https://image.tmdb.org/t/p/w500/8OJ6qcMSHqEIROdoCsp1w2UrCSC.jpg",
+    "trailer": "QXl_mat0ef0",
+    "tmdb_id": 113833,
+    "director": "Ryan Murphy",
+    "runtime": 133,
+    "streaming": {
+      "AU": [
+        134,
+        1899,
+        1825
+      ],
+      "US": [
+        1825,
+        1899
+      ],
+      "GB": [
+        1825,
+        591,
+        1899
+      ],
+      "NZ": [
+        1825,
+        1899
+      ],
+      "CA": [
+        230,
+        2604
+      ]
+    },
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258437.2447543
+  },
+  {
+    "title": "Mia and the White Lion",
+    "year": 2018,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 944,
+    "cast": "Daniah De Villiers, Mélanie Laurent, Langley Kirkwood, Ryan Mac Lennan, Lionel Newton",
+    "plot": "A young girl from London moves to Africa with her parents where she befriends a lion cub.",
+    "poster": "https://image.tmdb.org/t/p/w500/zXfwBeYe0RnqsJ0dnBoFTB4SSrG.jpg",
+    "trailer": "u7trHXjb19I",
+    "tmdb_id": 498248,
+    "director": "Gilles de Maistre",
+    "runtime": 98,
+    "streaming": {
+      "US": [
+        9,
+        2100
+      ],
+      "GB": [
+        1747
+      ],
+      "CA": [
+        531,
+        582,
+        2303,
+        2304
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "12A",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258436.8766086
+  },
+  {
+    "title": "The Circus",
+    "year": 1928,
+    "genre": "Drama",
+    "rating": 7.9,
+    "votes": 944,
+    "cast": "Charlie Chaplin, Al Ernest Garcia, Merna Kennedy, Harry Crocker, George Davis",
+    "plot": "Charlie, a wandering tramp, becomes a circus handyman - soon the star of the show - and falls in love with the circus owner's stepdaughter.",
+    "poster": "https://image.tmdb.org/t/p/w500/3FywbVq2qGqbYHPCy2NJcOf0gmp.jpg",
+    "trailer": "FTZfMBREBtc",
+    "tmdb_id": 28978,
+    "director": "Charlie Chaplin",
+    "runtime": 72,
+    "streaming": {
+      "AU": [
+        2785
+      ],
+      "US": [
+        9,
+        1825,
+        2785,
+        258,
+        331,
+        1899,
+        2100,
+        2443
+      ],
+      "GB": [
+        9,
+        2785,
+        2100
+      ],
+      "NZ": [
+        2785
+      ],
+      "CA": [
+        2785,
+        258,
+        331
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798258436.8389878
+  },
+  {
+    "title": "Feast",
+    "year": 2014,
+    "genre": "Animation",
+    "rating": 7.8,
+    "votes": 941,
+    "cast": "Stephen Apostolina, Kirk Baily, Ben Bledsoe, David Cowgill, Terri Douglas",
+    "plot": "This Oscar-winning animated short film tells the story of one man's love life as seen through the eyes of his best friend and dog, Winston, and revealed bite by bite through the meals they share.",
+    "poster": "https://image.tmdb.org/t/p/w500/6hAgSxgd2YIK5pYhwowtnlGpwbe.jpg",
+    "trailer": "",
+    "tmdb_id": 293299,
+    "director": "Patrick Osborne",
+    "runtime": 6,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        337
+      ],
+      "GB": [
+        337
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "G"
+    },
+    "streaming_updated": 1798258436.9392066
+  },
+  {
+    "title": "The Glass Castle",
+    "year": 2017,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 938,
+    "cast": "Brie Larson, Woody Harrelson, Naomi Watts, Max Greenfield, Sarah Snook",
+    "plot": "A young girl is raised in a dysfunctional family constantly on the run from the FBI. Living in poverty, she comes of age guided by her drunkard, ingenious father who distracts her with magical stories to keep her mind off the family's dire state, and her selfish, nonconformist mother who has no intention of raising a family, along with her younger brother and sister, and her other older sister. Together, they fend for each other as they mature in an unorthodox journey that is their family life.",
+    "poster": "https://image.tmdb.org/t/p/w500/8NPP7mliHLlVMHce8SjApiRxgzm.jpg",
+    "trailer": "pJUuhCMbWyg",
+    "tmdb_id": 336000,
+    "director": "Destin Daniel Cretton",
+    "runtime": 127,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        2358
+      ],
+      "GB": [
+        2358
+      ],
+      "NZ": [
+        119
+      ],
+      "CA": [
+        230,
+        2358
+      ]
+    },
+    "ratings": {
+      "GB": "12A",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.9031894
+  },
+  {
+    "title": "Last Holiday",
+    "year": 2006,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 935,
+    "cast": "Dana Owens, LL Cool J, Timothy Hutton, Giancarlo Esposito, Alicia Witt",
+    "plot": "The discovery that she has a terminal illness prompts introverted department store saleswoman Georgia Byrd to reflect on what she realizes has been an overly cautious life. With weeks to live, she withdraws her life savings, sells all her possessions and jets off to Europe where she lives it up at a posh hotel. Upbeat and passionate, Georgia charms everybody she meets, including renowned Chef Didier. The only one missing from her new life is her longtime crush Sean Williams.",
+    "poster": "https://image.tmdb.org/t/p/w500/2SkM1AHIgCQgdOboER6euPKTxGF.jpg",
+    "trailer": "9cG7aa-oG8w",
+    "tmdb_id": 17379,
+    "director": "Wayne Wang",
+    "runtime": 112,
+    "streaming": {
+      "AU": [
+        531,
+        582,
+        2303,
+        2304
+      ],
+      "US": [
+        9,
+        2303,
+        2616,
+        386,
+        2383,
+        1854,
+        582,
+        528,
+        526,
+        633,
+        2100,
+        387
+      ],
+      "GB": [
+        531,
+        582,
+        2303,
+        2304
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.921435
+  },
+  {
+    "title": "Laurence Anyways",
+    "year": 2012,
+    "genre": "Drama",
+    "rating": 7.6,
+    "votes": 933,
+    "cast": "Melvil Poupaud, Suzanne Clément, Nathalie Baye, Monia Chokri, Susan Almgren",
+    "plot": "The story of an impossible love between a woman named Fred and a transgender woman named Laurence who reveals her inner desire to become her true self.",
+    "poster": "https://image.tmdb.org/t/p/w500/d8BpJ9qOQE7VFFqaV1XDdGfMsP7.jpg",
+    "trailer": "Y-CX4bRqJzw",
+    "tmdb_id": 110160,
+    "director": "Xavier Dolan",
+    "runtime": 168,
+    "streaming": {
+      "CA": [
+        8,
+        230,
+        1794,
+        1796,
+        2604
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258436.9594505
+  },
+  {
+    "title": "Joint Security Area",
+    "year": 2000,
+    "genre": "Thriller",
+    "rating": 7.8,
+    "votes": 929,
+    "cast": "Lee Young-ae, Lee Byung-hun, Song Kang-ho, Kim Tae-woo, Shin Ha-kyun",
+    "plot": "Two North Korean soldiers are killed in the border area between North and South Korea, prompting an investigation by a neutral body. The lead investigator receives differing accounts from the two sides.",
+    "poster": "https://image.tmdb.org/t/p/w500/lTpdrei4eWsEsCi4tYYKwdYCFxw.jpg",
+    "trailer": "9SyVl0SDpjg",
+    "tmdb_id": 2440,
+    "director": "Park Chan-wook",
+    "runtime": 108,
+    "streaming": {
+      "AU": [
+        134
+      ],
+      "US": [
+        464,
+        529
+      ],
+      "GB": [
+        596,
+        529
+      ],
+      "CA": [
+        464,
+        529
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258437.3114414
+  },
+  {
+    "title": "November",
+    "year": 2022,
+    "genre": "Thriller",
+    "rating": 7.0,
+    "votes": 924,
+    "cast": "Jean Dujardin, Anaïs Demoustier, Sandrine Kiberlain, Jérémie Renier, Lyna Khoudri",
+    "plot": "In November 2015, a series of unprecedented and deadly attacks hits Paris. The anti-terrorist police led by Heloise and her chief commander Fred face an unprecedented level of pressure. In a race against the clock, they must find the perpetrators of the attacks as quickly as possible before they can strike again, travelling across Europe and beyond in one of the biggest manhunts in history.",
+    "poster": "https://image.tmdb.org/t/p/w500/A5wae5M81jLTuv3WbCJfORxapRA.jpg",
+    "trailer": "t8CHwgz4sY4",
+    "tmdb_id": 823951,
+    "director": "Cédric Jimenez",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        21
+      ],
+      "US": [
+        2400
+      ],
+      "CA": [
+        119,
+        146,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "M"
+    },
+    "streaming_updated": 1798258437.0216448
+  },
+  {
+    "title": "Girl in the Basement",
+    "year": 2021,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "votes": 922,
+    "cast": "Judd Nelson, Stefanie Scott, Joely Fisher, Braxton Bjerken, Kim Rosen",
+    "plot": "Sara is a teen girl who is looking forward to her 18th birthday to move away from her controlling father Don. But before she could even blow out the candles, Don imprisons her in the basement of their home.",
+    "poster": "https://image.tmdb.org/t/p/w500/tPP9n6r5QrIKPnshnJqE7klptj2.jpg",
+    "trailer": "a7VGn_0Vsx8",
+    "tmdb_id": 801335,
+    "director": "Elisabeth Röhm",
+    "runtime": 88,
+    "streaming": {
+      "US": [
+        337,
+        15,
+        284,
+        2033,
+        2055,
+        2089
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.0827713
+  },
+  {
+    "title": "Duck Soup",
+    "year": 1933,
+    "genre": "Action",
+    "rating": 7.3,
+    "votes": 921,
+    "cast": "Groucho Marx, Harpo Marx, Chico Marx, Zeppo Marx, Margaret Dumont",
+    "plot": "Rufus T. Firefly is named president/dictator of bankrupt Freedonia and declares war on neighboring Sylvania over the love of wealthy Mrs. Teasdale.",
+    "poster": "https://image.tmdb.org/t/p/w500/31t63plEGKHhYuuCpC9bFWO9SBS.jpg",
+    "trailer": "MSMTkUYyKYU",
+    "tmdb_id": 3063,
+    "director": "Leo McCarey",
+    "runtime": 68,
+    "streaming": {
+      "US": [
+        9,
+        2528,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.021797
+  },
+  {
+    "title": "God's Crooked Lines",
+    "year": 2022,
+    "genre": "Thriller",
+    "rating": 7.3,
+    "votes": 918,
+    "cast": "Bárbara Lennie, Eduard Fernández, Loreto Mauleón, Javier Beltrán, Pablo Derqui",
+    "plot": "Alice Gould, a private investigator, pretends to be mentally ill in order to enter a psychiatric hospital and gather evidence for the case she is working on: the death of a patient in unclear circumstances.",
+    "poster": "https://image.tmdb.org/t/p/w500/n3X9tWYFYfE96BoNgtVffuwzQo.jpg",
+    "trailer": "",
+    "tmdb_id": 890980,
+    "director": "Oriol Paulo",
+    "runtime": 155,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258437.38181
+  },
+  {
+    "title": "A Bag of Marbles",
+    "year": 2017,
+    "genre": "Action",
+    "rating": 7.8,
+    "votes": 918,
+    "cast": "Dorian Le Clech, Batyste Fleurial, Patrick Bruel, Elsa Zylberstein, Bernard Campan",
+    "plot": "At the beginning of the 1940s, in a France occupied by Nazi forces, lived the Jewish Joffo family. Happy and tight-knit, she sees her future darken when all members of the family are forced to wear the yellow star. Fearing the worst, the parents organized their family to flee to the free zone in the south of the country. Maurice, twelve years old, and Joseph, ten years old, will therefore leave alone in order to maximize their chances of finding their older brothers already settled in Nice.  The brothers left to their own devices demonstrate an incredible amount of cleverness, courage, and ingenuity to escape the enemy invasion and to try to reunite their family once again.",
+    "poster": "https://image.tmdb.org/t/p/w500/kjVPBXfo7frULyUzQ8NRPAflP8G.jpg",
+    "trailer": "vIPluU4V03o",
+    "tmdb_id": 398924,
+    "director": "Christian Duguay",
+    "runtime": 113,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        2785,
+        438
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258437.0899365
+  },
+  {
+    "title": "Down by Law",
+    "year": 1986,
+    "genre": "Thriller",
+    "rating": 7.4,
+    "votes": 915,
+    "cast": "Tom Waits, John Lurie, Roberto Benigni, Nicoletta Braschi, Ellen Barkin",
+    "plot": "A disc jockey, a pimp and an Italian tourist escape from jail in New Orleans.",
+    "poster": "https://image.tmdb.org/t/p/w500/4IyxoUQ7BB5kcSd7gASe2dTyWu7.jpg",
+    "trailer": "IeFU1PJ-APQ",
+    "tmdb_id": 1554,
+    "director": "Jim Jarmusch",
+    "runtime": 106,
+    "streaming": {
+      "US": [
+        1825,
+        2528,
+        258,
+        1899
+      ],
+      "CA": [
+        230,
+        258
+      ]
+    },
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.155199
+  },
+  {
+    "title": "A Little Something Extra",
+    "year": 2024,
+    "genre": "Family",
+    "rating": 7.1,
+    "votes": 905,
+    "cast": "Artus, Clovis Cornillac, Alice Belaïdi, Marc Riso, Céline Groussard",
+    "plot": "To escape the police, a father and his son are forced to find refuge in a summer camp for young adults with mental disabilities, taking on the role of an educator and a boarder. The beginning of troubles and a wonderful human experience that will change them forever.",
+    "poster": "https://image.tmdb.org/t/p/w500/luEa603Gz42AgqzTlOvJXAGxR4h.jpg",
+    "trailer": "_xXtpZvtXyo",
+    "tmdb_id": 1152014,
+    "director": "Artus",
+    "runtime": 89,
+    "streaming": {
+      "CA": [
+        146,
+        2604
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258437.1618598
+  },
+  {
+    "title": "Miracle on 34th Street",
+    "year": 1947,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 906,
+    "cast": "Maureen O'Hara, John Payne, Edmund Gwenn, Gene Lockhart, Natalie Wood",
+    "plot": "Kris Kringle, seemingly the embodiment of Santa Claus, is asked to portray the jolly old fellow at Macy's following his performance in the Thanksgiving Day parade. His portrayal is so complete that many begin to question if he truly is Santa Claus, while others question his sanity.",
+    "poster": "https://image.tmdb.org/t/p/w500/vehuIm3y6BeMI7mYjxzaA1H8M0k.jpg",
+    "trailer": "kUwyGo6PQzY",
+    "tmdb_id": 11881,
+    "director": "George Seaton",
+    "runtime": 96,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        9,
+        337,
+        15,
+        258,
+        80,
+        2100,
+        2668
+      ],
+      "GB": [
+        9,
+        337,
+        29,
+        2100
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337,
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "G",
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.4561517
+  },
+  {
+    "title": "The Lost Bus",
+    "year": 2025,
+    "genre": "Thriller",
+    "rating": 7.0,
+    "votes": 904,
+    "cast": "Matthew McConaughey, America Ferrera, Yul Vazquez, Ashlie Atkinson, Kimberli Flores",
+    "plot": "A determined father risks everything to rescue a dedicated teacher and her students from a raging wildfire.",
+    "poster": "https://image.tmdb.org/t/p/w500/7G3Jd0xpdfYnkLFS9BrSq2deeHb.jpg",
+    "trailer": "kQFiO88d_gk",
+    "tmdb_id": 1236470,
+    "director": "Paul Greengrass",
+    "runtime": 130,
+    "streaming": {
+      "AU": [
+        350,
+        2243
+      ],
+      "US": [
+        350,
+        2243
+      ],
+      "GB": [
+        350,
+        2243
+      ],
+      "NZ": [
+        350,
+        2243
+      ],
+      "CA": [
+        350,
+        2243
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.2331817
+  },
+  {
+    "title": "House of Sand and Fog",
+    "year": 2003,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 902,
+    "cast": "Jennifer Connelly, Ben Kingsley, Ron Eldard, Frances Fisher, Kim Dickens",
+    "plot": "Behrani, an Iranian immigrant buys a California bungalow, thinking he can fix it up, sell it again, and make enough money to send his son to college. However, the house is the legal property of former drug addict Kathy. After losing the house in an unfair legal dispute with the county, she is left with nowhere to go. Wanting her house back, she hires a lawyer and befriends a police officer. Neither Kathy nor Behrani have broken the law, so they find themselves involved in a difficult moral dilemma.",
+    "poster": "https://image.tmdb.org/t/p/w500/hLxSOukLfC4j5pNbdE7lqaw8KgL.jpg",
+    "trailer": "8Y-0cSERrvE",
+    "tmdb_id": 11093,
+    "director": "Vadim Perelman",
+    "runtime": 126,
+    "streaming": {
+      "GB": [
+        9,
+        1744,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "MA15+",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.5241354
+  },
+  {
+    "title": "To Be or Not to Be",
+    "year": 1942,
+    "genre": "Action",
+    "rating": 7.8,
+    "votes": 900,
+    "cast": "Carole Lombard, Jack Benny, Robert Stack, Felix Bressart, Lionel Atwill",
+    "plot": "During the Nazi occupation of Poland, an acting troupe becomes embroiled in a Polish soldier's efforts to track down a German spy.",
+    "poster": "https://image.tmdb.org/t/p/w500/dDQRpEoyjHT4fzw9cNklIvZuXYg.jpg",
+    "trailer": "Y2QwdLT03zI",
+    "tmdb_id": 198,
+    "director": "Ernst Lubitsch",
+    "runtime": 99,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        1899
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.299028
+  },
+  {
+    "title": "Exhuma",
+    "year": 2024,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "votes": 896,
+    "cast": "Choi Min-sik, Kim Go-eun, Yoo Hai-jin, Lee Do-hyun, Kim Jae-chul",
+    "plot": "After tracing the origin of a disturbing supernatural affliction to a wealthy family's ancestral gravesite, a team of paranormal experts relocates the remains—and soon discovers what happens to those who dare to mess with the wrong grave.",
+    "poster": "https://image.tmdb.org/t/p/w500/pQYHouPsDw32FhDLr7E3jmw0WTk.jpg",
+    "trailer": "j_6_wLF1pDg",
+    "tmdb_id": 838209,
+    "director": "Jang Jae-hyun",
+    "runtime": 134,
+    "streaming": {
+      "US": [
+        9,
+        386,
+        528,
+        99,
+        344,
+        2100,
+        387
+      ],
+      "CA": [
+        119,
+        204,
+        99,
+        344,
+        2049,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.3749847
+  },
+  {
+    "title": "Flamin' Hot",
+    "year": 2023,
+    "genre": "Drama",
+    "rating": 8.0,
+    "votes": 895,
+    "cast": "Jesse Garcia, Annie Gonzalez, Emilio Rivera, Vanessa Martinez, Dennis Haysbert",
+    "plot": "The inspiring true story of Richard Montañez, the Frito Lay janitor who channeled his Mexican American heritage and upbringing to turn the iconic Flamin' Hot Cheetos into a snack that disrupted the food industry and became a global pop culture phenomenon.",
+    "poster": "https://image.tmdb.org/t/p/w500/a7KyFMPXj0iY4EoLq1PIGU1WJPw.jpg",
+    "trailer": "it7sNRloq-A",
+    "tmdb_id": 626332,
+    "director": "Eva Longoria",
+    "runtime": 99,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        15
+      ],
+      "GB": [
+        337,
+        2311
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        337,
+        2604
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "12",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.5973125
+  },
+  {
+    "title": "Moxie",
+    "year": 2021,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 894,
+    "cast": "Hadley Robinson, Lauren Tsai, Alycia Pascual-Peña, Nico Hiraga, Sabrina Haskett",
+    "plot": "Inspired by her mom's rebellious past and a confident new friend, a shy 16-year-old publishes an anonymous zine calling out sexism at her school.",
+    "poster": "https://image.tmdb.org/t/p/w500/aLBo1Ca9PggcWY98ItW5ZkdxTuA.jpg",
+    "trailer": "Sf34qI1hjKU",
+    "tmdb_id": 583689,
+    "director": "Amy Poehler",
+    "runtime": 110,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "12",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.2533152
+  },
+  {
+    "title": "Nine Queens",
+    "year": 2000,
+    "genre": "Thriller",
+    "rating": 7.8,
+    "votes": 894,
+    "cast": "Ricardo Darín, Gastón Pauls, Leticia Brédice, Gabo Correa, Pochi Ducasse",
+    "plot": "Two con artists try to swindle a stamp collector by selling him a sheet of counterfeit rare stamps, the \"nine queens\".",
+    "poster": "https://image.tmdb.org/t/p/w500/u2L4Foderu7SCPci5c3jsUfEJPP.jpg",
+    "trailer": "6svbO5QLzuc",
+    "tmdb_id": 18079,
+    "director": "Fabián Bielinsky",
+    "runtime": 114,
+    "streaming": {
+      "GB": [
+        1745
+      ]
+    },
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.44249
+  },
+  {
+    "title": "Benny & Joon",
+    "year": 1993,
+    "genre": "Drama",
+    "rating": 7.0,
+    "votes": 894,
+    "cast": "Johnny Depp, Mary Stuart Masterson, Aidan Quinn, Julianne Moore, Oliver Platt",
+    "plot": "A mentally ill young woman finds love with an eccentric man who models himself after Buster Keaton.",
+    "poster": "https://image.tmdb.org/t/p/w500/5F6IWdsD3TqT7XA5r2LLjx9B73L.jpg",
+    "trailer": "oPjBb1qeiK4",
+    "tmdb_id": 4104,
+    "director": "Jeremiah S. Chechik",
+    "runtime": 98,
+    "streaming": {
+      "AU": [
+        588
+      ],
+      "US": [
+        34
+      ],
+      "GB": [
+        1825,
+        2141,
+        1899
+      ],
+      "NZ": [
+        2141
+      ],
+      "CA": [
+        588
+      ]
+    },
+    "ratings": {
+      "GB": "12",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258437.6698651
+  },
+  {
+    "title": "Love at Second Sight",
+    "year": 2019,
+    "genre": "Romance",
+    "rating": 7.0,
+    "votes": 893,
+    "cast": "François Civil, Joséphine Japy, Benjamin Lavernhe, Camille Lellouche, Amaury de Crayencour",
+    "plot": "A man tries to make his wife fall in love with him again, after waking up in an alternate reality where she never knew him.",
+    "poster": "https://image.tmdb.org/t/p/w500/11CkMVD0dPjhAZPaf0u9VfS46lw.jpg",
+    "trailer": "",
+    "tmdb_id": 570131,
+    "director": "Hugo Gélin",
+    "runtime": 117,
+    "streaming": {
+      "US": [
+        2400
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258437.5134373
+  },
+  {
+    "title": "Cat on a Hot Tin Roof",
+    "year": 1958,
+    "genre": "Drama",
+    "rating": 7.6,
+    "votes": 892,
+    "cast": "Elizabeth Taylor, Paul Newman, Burl Ives, Judith Anderson, Jack Carson",
+    "plot": "An alcoholic ex-football player drinks his days away, having failed to come to terms with his sexuality and his real feelings for his football buddy who died after an ambiguous accident. His wife is crucified by her desperation to make him desire her: but he resists the affections of his wife. His reunion with his father—who is dying of cancer—jogs a host of memories and revelations for both father and son.",
+    "poster": "https://image.tmdb.org/t/p/w500/5djZZECgqDGuSI1INmrdAcGRBb0.jpg",
+    "trailer": "SGvJZLJi9sU",
+    "tmdb_id": 261,
+    "director": "Richard Brooks",
+    "runtime": 108,
+    "streaming": {
+      "AU": [
+        1899,
+        1825
+      ],
+      "GB": [
+        1825,
+        591,
+        1899
+      ],
+      "NZ": [
+        1825,
+        1899
+      ]
+    },
+    "ratings": {
+      "GB": "12A",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.7450106
+  },
+  {
+    "title": "Nowhere Boy",
+    "year": 2009,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 890,
+    "cast": "Aaron Taylor-Johnson, Anne-Marie Duff, Kristin Scott Thomas, David Threlfall, David Morrissey",
+    "plot": "A rebellious teenager, future Beatle John Lennon lives with his Aunt Mimi in working-class mid-1950s Liverpool, England. Mimi's husband suddenly dies, and John spies his mother Julia at the funeral. Despite Mimi's misgivings, John intends to have a real relationship with his mother. Julia introduces him to popular music and the banjo and, though a family conflict looms, young John is inspired to form his own band.",
+    "poster": "https://image.tmdb.org/t/p/w500/hNSxa74x44QN3sohb44dtUYGjw6.jpg",
+    "trailer": "a-lAIGGK8O4",
+    "tmdb_id": 33511,
+    "director": "Sam Taylor-Johnson",
+    "runtime": 98,
+    "streaming": {
+      "AU": [
+        134
+      ],
+      "US": [
+        2358,
+        2754
+      ],
+      "GB": [
+        337,
+        1825,
+        591,
+        1899
+      ]
+    },
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258437.5860846
+  },
+  {
+    "title": "The Heist of the Century",
+    "year": 2020,
+    "genre": "Thriller",
+    "rating": 7.7,
+    "votes": 889,
+    "cast": "Guillermo Francella, Diego Peretti, Luis Luque, Pablo Rago, Rafael Ferro",
+    "plot": "In 2006, a group of thieves performed what is considered one of the most famous and smart bank heists in the history of Argentina. How they robbed the Rio bank is as surprising as what happened afterwards. This is their story.",
+    "poster": "https://image.tmdb.org/t/p/w500/1zL4VCVin4S8kOXhszMDqfwWPCM.jpg",
+    "trailer": "u3rtVNSC-FU",
+    "tmdb_id": 609242,
+    "director": "Ariel Winograd",
+    "runtime": 114,
+    "streaming": {},
+    "ratings": {
+      "GB": "15",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.6671083
+  },
+  {
+    "title": "20th Century Girl",
+    "year": 2022,
+    "genre": "Drama",
+    "rating": 8.2,
+    "votes": 884,
+    "cast": "Kim You-jung, Byeon Woo-seok, Park Jung-woo, Roh Yoon-seo, Han Hyo-joo",
+    "plot": "In 1999, a teen girl keeps close tabs on a boy in school on behalf of her deeply smitten best friend – then she gets swept up in a love story of her own.",
+    "poster": "https://image.tmdb.org/t/p/w500/od22ftNnyag0TTxcnJhlsu3aLoU.jpg",
+    "trailer": "KFS4_qevE7M",
+    "tmdb_id": 851644,
+    "director": "Bang Woo-ri",
+    "runtime": 119,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258437.4649308
+  },
+  {
+    "title": "The Station Agent",
+    "year": 2003,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 883,
+    "cast": "Peter Dinklage, Patricia Clarkson, Bobby Cannavale, Michelle Williams, Raven Goodwin",
+    "plot": "When his only friend dies, a man born with dwarfism moves to rural New Jersey to live a life of solitude, only to meet a chatty hot dog vendor and a woman dealing with her own personal loss.",
+    "poster": "https://image.tmdb.org/t/p/w500/kjJg6eJa9I9flfHaJG67ecEv8YX.jpg",
+    "trailer": "031TV29V3e0",
+    "tmdb_id": 2056,
+    "director": "Tom McCarthy",
+    "runtime": 88,
+    "streaming": {},
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.7280524
+  },
+  {
+    "title": "To Wong Foo, Thanks for Everything! Julie Newmar",
+    "year": 1995,
+    "genre": "Drama",
+    "rating": 7.5,
+    "votes": 879,
+    "cast": "Patrick Swayze, Wesley Snipes, John Leguizamo, Stockard Channing, Blythe Danner",
+    "plot": "Veteran drag queens Vida Boheme and Noxeema Jackson take novice Chi-Chi Rodriguez under their wing on a madcap road trip across the country to compete in the Drag Queen of America pageant in Los Angeles.",
+    "poster": "https://image.tmdb.org/t/p/w500/8bkJiI6N8wDxAtQ49bLUt0qCBII.jpg",
+    "trailer": "sH0zihZWIK0",
+    "tmdb_id": 9090,
+    "director": "Beeban Kidron",
+    "runtime": 108,
+    "streaming": {
+      "GB": [
+        201
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.5360084
+  },
+  {
+    "title": "Sorry We Missed You",
+    "year": 2019,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 875,
+    "cast": "Kris Hitchen, Debbie Honeywood, Rhys Mcgowan, Katie Proctor, Ross Brewster",
+    "plot": "Hoping that self-employment through gig economy can solve their financial woes, a hard-up delivery driver and his wife struggling to raise a family end up trapped in the vicious circle of modern-day labour exploitation.",
+    "poster": "https://image.tmdb.org/t/p/w500/jNvlqNDnXH8aqBeiBxNNP0wWWO3.jpg",
+    "trailer": "kzkYwJH91xE",
+    "tmdb_id": 522369,
+    "director": "Ken Loach",
+    "runtime": 101,
+    "streaming": {
+      "AU": [
+        134
+      ],
+      "US": [
+        2135
+      ],
+      "GB": [
+        2358
+      ]
+    },
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258437.8156662
+  },
+  {
+    "title": "Shiva Baby",
+    "year": 2021,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 874,
+    "cast": "Rachel Sennott, Molly Gordon, Polly Draper, Danny Deferrari, Fred Melamed",
+    "plot": "College student Danielle must cover her tracks when she unexpectedly runs into her sugar daddy at a shiva - with her parents, ex-girlfriend and family friends also in attendance.",
+    "poster": "https://image.tmdb.org/t/p/w500/4sdqVsT6SHqtbCYZS7bhVoEftlL.jpg",
+    "trailer": "1ribuR9hVv4",
+    "tmdb_id": 664300,
+    "director": "Emma Seligman",
+    "runtime": 78,
+    "streaming": {
+      "AU": [
+        11,
+        201
+      ],
+      "US": [
+        9,
+        11,
+        201,
+        2100
+      ],
+      "GB": [
+        11,
+        201,
+        2311
+      ],
+      "NZ": [
+        273,
+        11,
+        201
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.5923598
+  },
+  {
+    "title": "Lords of Dogtown",
+    "year": 2005,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 874,
+    "cast": "John Robinson, Emile Hirsch, Rebecca De Mornay, William Mapother, Julio Oscar Mechoso",
+    "plot": "The radical true story behind three teenage surfers from Venice Beach, California, who took skateboarding to the extreme and changed the world of sports forever. Stacy Peralta, Tony Alva and Jay Adams are the Z-Boys, a bunch of nobodies until they create a new style of skateboarding that becomes a worldwide phenomenon. But when their hobby becomes a business, the success shreds their friendship.",
+    "poster": "https://image.tmdb.org/t/p/w500/k2NiPfydLSwmk28C6qpvpJPuqtq.jpg",
+    "trailer": "KHwimJTfvxE",
+    "tmdb_id": 9787,
+    "director": "Catherine Hardwicke",
+    "runtime": 107,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "CA": [
+        2745
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.6088114
+  },
+  {
+    "title": "Everything Is Illuminated",
+    "year": 2005,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 871,
+    "cast": "Elijah Wood, Eugene Hutz, Boris Lyoskin, Jana Hrabětova, Jonathan Safran Foer",
+    "plot": "A young Jewish American man endeavors—with the help of eccentric, distant relatives—to find the woman who saved his grandfather during World War II—in a Ukrainian village which was ultimately razed by the Nazis.",
+    "poster": "https://image.tmdb.org/t/p/w500/gk469Y3fJTlbcAkSNMZc4OtETOK.jpg",
+    "trailer": "tSUOYY4oukc",
+    "tmdb_id": 340,
+    "director": "Liev Schreiber",
+    "runtime": 105,
+    "streaming": {},
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.6211812
+  },
+  {
+    "title": "You're Not You",
+    "year": 2014,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 870,
+    "cast": "Hilary Swank, Emmy Rossum, Josh Duhamel, Stephanie Beatriz, Julian McMahon",
+    "plot": "When an accomplished pianist is diagnosed with the devastating and incurable disease ALS, she hires a directionless young woman who becomes her full-time caregiver. Complete opposites, the strangers form a life-changing bond inspiring each other to live life to fullest, while being brought together by the most challenging of circumstances.",
+    "poster": "https://image.tmdb.org/t/p/w500/jvrdukoeCuVckHlbAxU0MPoIzPI.jpg",
+    "trailer": "",
+    "tmdb_id": 290542,
+    "director": "George C. Wolfe",
+    "runtime": 104,
+    "streaming": {
+      "AU": [
+        448
+      ],
+      "US": [
+        9,
+        386,
+        2358,
+        2100,
+        387,
+        2754
+      ],
+      "NZ": [
+        448
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.8016803
+  },
+  {
+    "title": "Cyrano de Bergerac",
+    "year": 1990,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 868,
+    "cast": "Gérard Depardieu, Anne Brochet, Vincent Perez, Jacques Weber, Roland Bertin",
+    "plot": "Famed swordsman and poet Cyrano de Bergerac is in love with his cousin Roxane. He has never expressed his love for her as he his large nose undermines his self-confidence. Then he finds a way to express his love to her, indirectly.",
+    "poster": "https://image.tmdb.org/t/p/w500/vWaCjPwhY66z74VHc3v7kgxYn7W.jpg",
+    "trailer": "fJyaXzAmYPs",
+    "tmdb_id": 11673,
+    "director": "Jean-Paul Rappeneau",
+    "runtime": 137,
+    "streaming": {
+      "US": [
+        258
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.8887637
+  },
+  {
+    "title": "East of Eden",
+    "year": 1955,
+    "genre": "Drama",
+    "rating": 7.5,
+    "votes": 866,
+    "cast": "James Dean, Julie Harris, Raymond Massey, Richard Davalos, Jo Van Fleet",
+    "plot": "In the Salinas Valley in and around World War I, Cal Trask feels he must compete against overwhelming odds with his brother for the love of their father. Cal is frustrated at every turn, from his reaction to the war, how to get ahead in business and in life, and how to relate to his estranged mother.",
+    "poster": "https://image.tmdb.org/t/p/w500/4MXfPlVS5aY6FJlJ5Y0qXsPnNcy.jpg",
+    "trailer": "Yi_wwgJOEwk",
+    "tmdb_id": 220,
+    "director": "Elia Kazan",
+    "runtime": 115,
+    "streaming": {
+      "AU": [
+        1899,
+        1825
+      ],
+      "NZ": [
+        1825,
+        1899
+      ],
+      "CA": [
+        182,
+        705
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258437.8764071
+  },
+  {
+    "title": "Boiling Point",
+    "year": 2021,
+    "genre": "Thriller",
+    "rating": 7.3,
+    "votes": 864,
+    "cast": "Stephen Graham, Vinette Robinson, Alice May Feetham, Jason Flemyng, Hannah Walters",
+    "plot": "A head chef balances multiple personal and professional crises at a popular restaurant in London.",
+    "poster": "https://image.tmdb.org/t/p/w500/kdkk7OBnIL1peW2zwcAAp6O54Jo.jpg",
+    "trailer": "NX8J7_7_rLw",
+    "tmdb_id": 807196,
+    "director": "Philip Barantini",
+    "runtime": 92,
+    "streaming": {
+      "US": [
+        9,
+        688,
+        2100
+      ],
+      "GB": [
+        8,
+        9,
+        11,
+        201,
+        688,
+        1796,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.6931942
+  },
+  {
+    "title": "La Bamba",
+    "year": 1987,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 861,
+    "cast": "Lou Diamond Phillips, Danielle von Zerneck, Elizabeth Peña, Rosanna DeSoto, Esai Morales",
+    "plot": "Los Angeles teenager Ritchie Valens becomes an overnight rock 'n' roll success in 1958, thanks to a love ballad called \"Donna\" that he wrote for his girlfriend. But as his star rises, Valens has conflicts with his jealous brother, Bob, and becomes haunted by a recurring nightmare of a plane crash just as he begins his first national tour alongside Buddy Holly.",
+    "poster": "https://image.tmdb.org/t/p/w500/6Znulqtc7cdqlUC69HGf26Ef5fi.jpg",
+    "trailer": "OaEWHrwF0fc",
+    "tmdb_id": 16620,
+    "director": "Luis Valdez",
+    "runtime": 108,
+    "streaming": {
+      "AU": [
+        2745
+      ],
+      "US": [
+        2745
+      ],
+      "CA": [
+        8,
+        1796,
+        2604,
+        2745
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258437.7293162
+  },
+  {
+    "title": "Death Note",
+    "year": 2006,
+    "genre": "Thriller",
+    "rating": 7.1,
+    "votes": 860,
+    "cast": "Tatsuya Fujiwara, Kenichi Matsuyama, Asaka Seto, Shigeki Hosokawa, Erika Toda",
+    "plot": "In Tokyo, intelligent college student Light Yagami finds a supernatural notebook called the Death Note that kills anyone whose name is written inside while picturing their face. Guided by the Shinigami Ryuk, Light becomes \"Kira\" to purge criminals and build a new world. As mysterious deaths pile up, an eccentric detective known only as L enters a tense battle of wits to track him down.",
+    "poster": "https://image.tmdb.org/t/p/w500/xiJPZntaz1BMooXfiwi2iZAMbhY.jpg",
+    "trailer": "mdZQ-_GLzYs",
+    "tmdb_id": 16007,
+    "director": "Shusuke Kaneko",
+    "runtime": 126,
+    "streaming": {},
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258437.958157
+  },
+  {
+    "title": "In the Loop",
+    "year": 2009,
+    "genre": "Comedy",
+    "rating": 7.0,
+    "votes": 853,
+    "cast": "Peter Capaldi, Tom Hollander, Gina McKee, James Gandolfini, Chris Addison",
+    "plot": "The US President and the UK Prime Minister are planning on launching a war in the Middle East, but—behind the scenes—government officials and advisers are either promoting the war or are trying to prevent it.",
+    "poster": "https://image.tmdb.org/t/p/w500/jL6txnziFSeEifQkqnPBtaPaiXU.jpg",
+    "trailer": "NSTdPxndUzE",
+    "tmdb_id": 19833,
+    "director": "Armando Iannucci",
+    "runtime": 106,
+    "streaming": {
+      "US": [
+        1854,
+        528,
+        526,
+        143,
+        11,
+        201,
+        2056
+      ],
+      "GB": [
+        1825,
+        38,
+        642,
+        1747,
+        1899
+      ],
+      "CA": [
+        230
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.0280945
+  },
+  {
+    "title": "Like Father, Like Son",
+    "year": 2013,
+    "genre": "Drama",
+    "rating": 7.7,
+    "votes": 852,
+    "cast": "Masaharu Fukuyama, Machiko Ono, Yoko Maki, Lily Franky, Jun Fubuki",
+    "plot": "Ryota Nonomiya is a successful businessman driven by money. He learns that his biological son was switched with another child after birth. He must make a life-changing decision and choose his true son or the boy he raised as his own.",
+    "poster": "https://image.tmdb.org/t/p/w500/r0nejXOf6e4leWhnLuEQOmC5hrX.jpg",
+    "trailer": "gLEPbl2TL8s",
+    "tmdb_id": 177945,
+    "director": "Hirokazu Kore-eda",
+    "runtime": 120,
+    "streaming": {
+      "AU": [
+        11,
+        448,
+        201
+      ],
+      "US": [
+        1854,
+        528,
+        526,
+        143
+      ],
+      "NZ": [
+        448,
+        11,
+        201
+      ]
+    },
+    "ratings": {
+      "US": "G"
+    },
+    "streaming_updated": 1798258437.7967439
+  },
+  {
+    "title": "Silenced",
+    "year": 2011,
+    "genre": "Drama",
+    "rating": 8.2,
+    "votes": 848,
+    "cast": "Gong Yoo, Jung Yu-mi, Kim Hyeon-soo, Jung In-seo, Baek Su-ho",
+    "plot": "Based on actual events that took place at Gwangju Inhwa School for the hearing-impaired, where young deaf students were the victims of repeated sexual assaults by faculty members over a period of five years in the early 2000s.",
+    "poster": "https://image.tmdb.org/t/p/w500/mbMp0oIFmYnw0i5gzRoKt8cH5ve.jpg",
+    "trailer": "SSZh4qb8ybs",
+    "tmdb_id": 81481,
+    "director": "Hwang Dong-hyuk",
+    "runtime": 125,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "GB": "18"
+    },
+    "streaming_updated": 1798258437.9435067
+  },
+  {
+    "title": "The Witch: Part 1. The Subversion",
+    "year": 2018,
+    "genre": "Sci-Fi",
+    "rating": 7.9,
+    "votes": 844,
+    "cast": "Kim Da-mi, Cho Min-soo, Park Hee-soon, Choi Woo-shik, Go Min-si",
+    "plot": "Ja-yoon is a high school student who struggles with memory loss after she endured some unknown trauma during her childhood. While trying to uncover the truth, she is unwittingly dragged into a world of crime and finds herself on a journey that will awaken many secrets hidden deep within.",
+    "poster": "https://image.tmdb.org/t/p/w500/4i2wo2ja5g2PmUxWa1a2eYIboZf.jpg",
+    "trailer": "eYJuGhT5nYs",
+    "tmdb_id": 530254,
+    "director": "Park Hoon-jung",
+    "runtime": 126,
+    "streaming": {
+      "US": [
+        9,
+        2383,
+        199,
+        202,
+        2100,
+        2367
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258437.8742118
+  },
+  {
+    "title": "Fireworks",
+    "year": 1997,
+    "genre": "Thriller",
+    "rating": 7.7,
+    "votes": 840,
+    "cast": "Takeshi Kitano, Kayoko Kishimoto, Ren Osugi, Susumu Terajima, Tetsu Watanabe",
+    "plot": "Beleaguered police detective Nishi takes desperate measures to try and set things right in a world gone wrong. With those close to him suffering their own tribulations, Nishi's methods become increasingly extreme.",
+    "poster": "https://image.tmdb.org/t/p/w500/bWIo1nDJnSyGJvVt8bRw8PHBqo4.jpg",
+    "trailer": "",
+    "tmdb_id": 5910,
+    "director": "Takeshi Kitano",
+    "runtime": 103,
+    "streaming": {},
+    "ratings": {
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.020401
+  },
+  {
+    "title": "My King",
+    "year": 2015,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 833,
+    "cast": "Vincent Cassel, Emmanuelle Bercot, Louis Garrel, Isild Le Besco, Chrystèle Saint-Louis Augustin",
+    "plot": "Tony is admitted to a rehabilitation center after a serious ski accident. Dependent on the medical staff and pain relievers, she takes time to look back on a turbulent relationship that she experienced with Georgio.",
+    "poster": "https://image.tmdb.org/t/p/w500/kOhRkC7J3jpAgHGC0Uh3SoCqU4c.jpg",
+    "trailer": "V3M0PrkEGdE",
+    "tmdb_id": 329805,
+    "director": "Maïwenn",
+    "runtime": 125,
+    "streaming": {
+      "US": [
+        9,
+        2785,
+        2100
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798258437.945716
+  },
+  {
+    "title": "Gifted Hands: The Ben Carson Story",
+    "year": 2009,
+    "genre": "Drama",
+    "rating": 7.9,
+    "votes": 833,
+    "cast": "Cuba Gooding Jr., Kimberly Elise, Aunjanue Ellis-Taylor, Harron Atkins, Ele Bardha",
+    "plot": "Gifted Hands: The Ben Carson Story is a movie based on the life story of world-renowned neurosurgeon Ben Carson from 1961 to 1987.",
+    "poster": "https://image.tmdb.org/t/p/w500/4NxxtiqezjUmUxoDTOjO5FeJvFt.jpg",
+    "trailer": "t0vSS_hCsMc",
+    "tmdb_id": 22683,
+    "director": "Thomas Carter",
+    "runtime": 86,
+    "streaming": {
+      "US": [
+        1956
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.0169852
+  },
+  {
+    "title": "Sin Nombre",
+    "year": 2009,
+    "genre": "Action",
+    "rating": 7.6,
+    "votes": 829,
+    "cast": "Paulina Gaitán, Edgar Flores, Kristyan Ferrer, Tenoch Huerta Mejía, Gerardo Taracena",
+    "plot": "Sayra, an Indigenous Latina American teenage girl from Honduras, Central America, hungers for a better life. Her chance for one comes when she is reunited with her long-estranged father, who intends to emigrate to Mexico and then enter the United States. Sayra's life collides with a pair of Indigenous Latino American gang members from Mexico, North America who have boarded the same USA-bound train.",
+    "poster": "https://image.tmdb.org/t/p/w500/dubZwiGWp6TwYNGYtyGEUC7XAin.jpg",
+    "trailer": "HFlTivEUlTw",
+    "tmdb_id": 21191,
+    "director": "Cary Joji Fukunaga",
+    "runtime": 96,
+    "streaming": {},
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.1011746
+  },
+  {
+    "title": "Tae Guk Gi: The Brotherhood of War",
+    "year": 2004,
+    "genre": "Action",
+    "rating": 8.0,
+    "votes": 821,
+    "cast": "Jang Dong-gun, Won Bin, Lee Eun-ju, Gong Hyung-jin, Lee Young-ran",
+    "plot": "When two brothers are forced to fight in the Korean War, the elder decides to take the riskiest missions if it will help shield the younger from battle.",
+    "poster": "https://image.tmdb.org/t/p/w500/efc2MwDwvQsYsbxLXaXtlmOJ7LZ.jpg",
+    "trailer": "Nnx2CjhHADM",
+    "tmdb_id": 11658,
+    "director": "Kang Je-kyu",
+    "runtime": 148,
+    "streaming": {},
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.0882711
+  },
+  {
+    "title": "Rudy",
+    "year": 1993,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 812,
+    "cast": "Sean Astin, Jon Favreau, Ned Beatty, Lili Taylor, Charles S. Dutton",
+    "plot": "Rudy grew up in a steel mill town where most people ended up working, but wanted to play football at Notre Dame instead. There were only a couple of problems. His grades were a little low, his athletic skills were poor, and he was only half the size of the other players. But he had the drive and the spirit of 5 people and has set his sights upon joining the team.",
+    "poster": "https://image.tmdb.org/t/p/w500/fAbfTCRpjHe2rprXBly55KL1dL9.jpg",
+    "trailer": "7YKYFz-0a1E",
+    "tmdb_id": 14534,
+    "director": "David Anspaugh",
+    "runtime": 114,
+    "streaming": {
+      "AU": [
+        2745
+      ],
+      "GB": [
+        8
+      ],
+      "NZ": [
+        2745
+      ],
+      "CA": [
+        182,
+        705,
+        2745
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258438.17363
+  },
+  {
+    "title": "Ace in the Hole",
+    "year": 1951,
+    "genre": "Drama",
+    "rating": 7.8,
+    "votes": 808,
+    "cast": "Kirk Douglas, Jan Sterling, Robert Arthur, Porter Hall, Frank Cady",
+    "plot": "An arrogant reporter exploits a story about a man trapped in a cave to revitalize his career.",
+    "poster": "https://image.tmdb.org/t/p/w500/gPVPzHEsJBX02HtBtIQgYnfeqNQ.jpg",
+    "trailer": "AX8GLtyWpOY",
+    "tmdb_id": 25364,
+    "director": "Billy Wilder",
+    "runtime": 112,
+    "streaming": {
+      "AU": [
+        2785,
+        2736
+      ],
+      "US": [
+        2785,
+        2736,
+        331,
+        368,
+        2405
+      ],
+      "GB": [
+        2785,
+        2736
+      ],
+      "NZ": [
+        2785
+      ],
+      "CA": [
+        2785,
+        331,
+        2736
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.0873864
+  },
+  {
+    "title": "The Lover",
+    "year": 1992,
+    "genre": "Drama",
+    "rating": 7.0,
+    "votes": 808,
+    "cast": "Jane March, Tony Leung Ka-fai, Frédérique Meininger, Arnaud Giovaninetti, Melvil Poupaud",
+    "plot": "A poor French teenage girl engages in an illicit affair with a wealthy Chinese heir in 1920s Saigon. For the first time in her young life she has control, and she wields it deftly over her besotted lover throughout a series of clandestine meetings and torrid encounters.",
+    "poster": "https://image.tmdb.org/t/p/w500/lgBGy8QaIFD9jQJWgi837czobEp.jpg",
+    "trailer": "bUSUfOHwC48",
+    "tmdb_id": 10995,
+    "director": "Jean-Jacques Annaud",
+    "runtime": 115,
+    "streaming": {
+      "US": [
+        433
+      ]
+    },
+    "ratings": {
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.1523376
+  },
+  {
+    "title": "Love & Mercy",
+    "year": 2015,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 807,
+    "cast": "Paul Dano, John Cusack, Elizabeth Banks, Paul Giamatti, Jake Abel",
+    "plot": "In the late 1960s, the Beach Boys' Brian Wilson stops touring, produces \"Pet Sounds\" and begins to lose his grip on reality. By the 1980s, under the sway of a controlling therapist, he finds a savior in Melinda Ledbetter.",
+    "poster": "https://image.tmdb.org/t/p/w500/4jn0hDsl6lsv4qEc7aiLlgbaIjo.jpg",
+    "trailer": "Xne-_S34T1c",
+    "tmdb_id": 271714,
+    "director": "Bill Pohlad",
+    "runtime": 120,
+    "streaming": {
+      "US": [
+        9,
+        258,
+        2358,
+        2100,
+        2754
+      ],
+      "CA": [
+        119,
+        258,
+        182,
+        469,
+        705,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "12A",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258438.1605453
+  },
+  {
+    "title": "Champions",
+    "year": 2018,
+    "genre": "Drama",
+    "rating": 7.5,
+    "votes": 804,
+    "cast": "Javier Gutiérrez, Athenea Mata, Juan Margallo, José de Luna, Sergio Olmo",
+    "plot": "A disgraced basketball coach is given the chance to coach Los Amigos, a team of players who are intellectually disabled, and soon realizes they just might have what it takes to make it to the national championships.",
+    "poster": "https://image.tmdb.org/t/p/w500/m5z4Ud6Ya5EY3Eg3OBbVBaDKWK.jpg",
+    "trailer": "",
+    "tmdb_id": 456929,
+    "director": "Javier Fesser",
+    "runtime": 124,
+    "streaming": {},
+    "ratings": {},
+    "streaming_updated": 1798258438.2277482
+  },
+  {
+    "title": "Argentina 1985",
+    "year": 2022,
+    "genre": "Thriller",
+    "rating": 7.8,
+    "votes": 800,
+    "cast": "Ricardo Darín, Peter Lanzani, Alejandra Flechner, Paula Ransenberg, Carlos Portaluppi",
+    "plot": "In the 1980s, a team of lawyers takes on the heads of Argentina's bloody military dictatorship in a battle against odds and a race against time.",
+    "poster": "https://image.tmdb.org/t/p/w500/nmh7vD2eDVRqFJoCpEzVcfGcPPf.jpg",
+    "trailer": "a4iiyPOM6rA",
+    "tmdb_id": 714888,
+    "director": "Santiago Mitre",
+    "runtime": 141,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        9,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        119
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.2280056
+  },
+  {
+    "title": "Along with the Gods: The Last 49 Days",
+    "year": 2018,
+    "genre": "Action",
+    "rating": 8.0,
+    "votes": 800,
+    "cast": "Ha Jung-woo, Ju Ji-hoon, Kim Hyang-gi, Don Lee, Kim Dong-wook",
+    "plot": "As the deceased soul Ja-hong and his three afterlife guardians prepare for their remaining trials for reincarnation, the guardians soon come face to face with the truth of their tragic time on Earth 1,000 years earlier.",
+    "poster": "https://image.tmdb.org/t/p/w500/9BnqBHFGDv3WlCPB2qQwzAWdy7y.jpg",
+    "trailer": "IxAXrPf57ZU",
+    "tmdb_id": 518068,
+    "director": "Kim Yong-hwa",
+    "runtime": 141,
+    "streaming": {
+      "US": [
+        9,
+        344,
+        514,
+        503,
+        1866,
+        2100,
+        2367,
+        2403,
+        2704
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        119,
+        344,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.2449841
+  },
+  {
+    "title": "She Said",
+    "year": 2022,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 799,
+    "cast": "Carey Mulligan, Zoe Kazan, Patricia Clarkson, Andre Braugher, Lola Petticrew",
+    "plot": "New York Times reporters Megan Twohey and Jodi Kantor break one of the most important stories in a generation — a story that helped launch the #MeToo movement and shattered decades of silence around the subject of sexual assault in Hollywood.",
+    "poster": "https://image.tmdb.org/t/p/w500/jG4UI2dbNWlWtTTupjeU3fRJ5Fn.jpg",
+    "trailer": "FCQkH3yuNHA",
+    "tmdb_id": 837881,
+    "director": "Maria Schrader",
+    "runtime": 129,
+    "streaming": {
+      "AU": [
+        385,
+        134,
+        2804
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "CA": [
+        230,
+        2604
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.304921
+  },
+  {
+    "title": "Live Flesh",
+    "year": 1997,
+    "genre": "Thriller",
+    "rating": 7.0,
+    "votes": 793,
+    "cast": "Javier Bardem, Francesca Neri, Liberto Rabal, Ángela Molina, José Sancho",
+    "plot": "When Victor attempts to seduce Elena, all he gets for his trouble is a one-way, six-year ticket to prison, where he concentrates on strengthening his mind, his body... and his desire for vengeance on the man who put him there. After his release and still madly in love with her, Victor will stop at nothing to win her over even if means revenge, for Elena has married David, the cop who sent him to prison!",
+    "poster": "https://image.tmdb.org/t/p/w500/7YPGYeamF6AuyxhKqbd5oNKKCCy.jpg",
+    "trailer": "R2cXd-gB0B0",
+    "tmdb_id": 267,
+    "director": "Pedro Almodóvar",
+    "runtime": 103,
+    "streaming": {},
+    "ratings": {
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.4426003
+  },
+  {
+    "title": "Venus in Fur",
+    "year": 2013,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 790,
+    "cast": "Emmanuelle Seigner, Mathieu Amalric",
+    "plot": "An enigmatic actress may have a hidden agenda when she auditions for a part in a misogynistic writer's play.",
+    "poster": "https://image.tmdb.org/t/p/w500/b9pCYixO3ZO7tB303efB3O4nkqC.jpg",
+    "trailer": "Q1LZ6JoUkJc",
+    "tmdb_id": 197082,
+    "director": "Roman Polanski",
+    "runtime": 96,
+    "streaming": {
+      "US": [
+        2383,
+        528,
+        143
+      ],
+      "GB": [
+        1745
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.3725522
+  },
+  {
+    "title": "Tomboy",
+    "year": 2011,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 788,
+    "cast": "Zoé Héran, Malonn Lévana, Jeanne Disson, Sophie Cattani, Mathieu Demy",
+    "plot": "Ten-year-old Laure isn't like most girls. She prefers football to dolls and sweaters to dresses. When Laure and her family move to a new neighbourhood, local girl Lisa mistakes Laure for a boy. Indulging in this exciting new identity, Laure becomes Mickaël, and so begins a summer of long sunny afternoons, playground games and first kisses. Yet with the school term fast approaching, and with suspicions arising amongst friends and family, Laure must face up to an uncertain future.",
+    "poster": "https://image.tmdb.org/t/p/w500/plEV1Q5u5caYASlG3pq3ON7acN7.jpg",
+    "trailer": "onYkjprd-t8",
+    "tmdb_id": 65229,
+    "director": "Céline Sciamma",
+    "runtime": 82,
+    "streaming": {
+      "US": [
+        258
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "GB": "U",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.2978876
+  },
+  {
+    "title": "Father Stu",
+    "year": 2022,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 787,
+    "cast": "Mark Wahlberg, Mel Gibson, Jacki Weaver, Teresa Ruiz, Malcolm McDowell",
+    "plot": "The true-life story of boxer-turned-priest. When an injury ends his amateur boxing career, Stuart Long moves to Los Angeles to find money and fame. While scraping by as a supermarket clerk, he meets Carmen, a Sunday school teacher who seems immune to his bad-boy charm. Determined to win her over, the longtime agnostic starts going to church to impress her. However, a motorcycle accident leaves him wondering if he can use his second chance to help others, leading to the surprising realization that he's meant to be a Catholic priest.",
+    "poster": "https://image.tmdb.org/t/p/w500/pLAeWgqXbTeJ2gQtNvRmdIncYsk.jpg",
+    "trailer": "GTQ4ArOchf8",
+    "tmdb_id": 809140,
+    "director": "Rosalind Ross",
+    "runtime": 124,
+    "streaming": {
+      "AU": [
+        385,
+        134,
+        2804
+      ],
+      "US": [
+        15,
+        257,
+        2528,
+        123
+      ],
+      "GB": [
+        2311
+      ],
+      "NZ": [
+        2745
+      ],
+      "CA": [
+        469
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.3849118
+  },
+  {
+    "title": "Our Fault",
+    "year": 2025,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 783,
+    "cast": "Nicole Wallace, Gabriel Guevara, Gabriela Andrada, Marta Hazas, Goya Toledo",
+    "plot": "Jenna and Lion's wedding brings about the long-awaited reunion between Noah and Nick after their breakup. Nick's inability to forgive Noah stands as an insurmountable barrier. He, heir to his grandfather's businesses, and she, starting her professional life, resist fueling a flame that's still alive. But now that their paths have crossed again, will love be stronger than resentment?",
+    "poster": "https://image.tmdb.org/t/p/w500/yzqHt4m1SeY9FbPrfZ0C2Hi9x1s.jpg",
+    "trailer": "4ZDvKct1U4s",
+    "tmdb_id": 1156594,
+    "director": "Domingo González",
+    "runtime": 110,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        9,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        119
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258438.3097878
+  },
+  {
+    "title": "Jack and the Cuckoo-Clock Heart",
+    "year": 2014,
+    "genre": "Animation",
+    "rating": 7.2,
+    "votes": 781,
+    "cast": "Mathias Malzieu, Olivia Ruiz, Grand Corps Malade, Jean Rochefort, Emily Loizeau",
+    "plot": "Jack is born with his heart frozen solid on the coldest day in history. A wise midwife saves him by replacing it with a cuckoo clock. Now Jack must abide by three rules to keep his mechanical heart safe: never touch the clock's hands, master his anger, and never fall in love. He tries his best, but when he meets a girl named Acacia he falls in love, threatening the delicate balance of his artificial heart.",
+    "poster": "https://image.tmdb.org/t/p/w500/ZSrU2mvlzM5Jr30XtKCU1fziIj.jpg",
+    "trailer": "v7VHN4hGlk4",
+    "tmdb_id": 204436,
+    "director": "Stéphane Berla",
+    "runtime": 94,
+    "streaming": {
+      "US": [
+        9,
+        2100,
+        600
+      ],
+      "GB": [
+        9,
+        2100
+      ]
+    },
+    "ratings": {
+      "US": "PG"
+    },
+    "streaming_updated": 1798258438.5150015
+  },
+  {
+    "title": "The Great Debaters",
+    "year": 2007,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 780,
+    "cast": "Denzel Whitaker, Denzel Washington, Nate Parker, Jurnee Smollett, Forest Whitaker",
+    "plot": "The true story of a brilliant but politically radical debate team coach who uses the power of words to transform a group of underdog African-American college students into a historical powerhouse that took on the Harvard elite.",
+    "poster": "https://image.tmdb.org/t/p/w500/nuF3DDlZzNb2qq0tEsYU0zpXf8K.jpg",
+    "trailer": "IN2AGZThL-8",
+    "tmdb_id": 14047,
+    "director": "Denzel Washington",
+    "runtime": 126,
+    "streaming": {
+      "AU": [
+        2358
+      ],
+      "US": [
+        257,
+        1956
+      ],
+      "GB": [
+        2358
+      ],
+      "NZ": [
+        2358
+      ],
+      "CA": [
+        2358
+      ]
+    },
+    "ratings": {
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258438.444987
+  },
+  {
+    "title": "Castaway on the Moon",
+    "year": 2009,
+    "genre": "Drama",
+    "rating": 7.9,
+    "votes": 779,
+    "cast": "Jung Jae-young, Jung Ryeo-won, Park Young-seo, Yang Mi-kyung, Koo Kyo-hwan",
+    "plot": "Mr. Kim is jobless, lost in debt and has been dumped by his girlfriend. He decides to end it all by jumping into the Han River – only to find himself washed up on a small, mid-river island. He soon abandons thoughts of suicide or rescue and begins a new life as a castaway. His antics catch the attention of a young woman whose apartment overlooks the river. Her discovery changes both their lives.",
+    "poster": "https://image.tmdb.org/t/p/w500/gGzovvmOEyNVUu4WEHtw9wfDsqI.jpg",
+    "trailer": "061ZyqHhdCo",
+    "tmdb_id": 18438,
+    "director": "Lee Hae-jun",
+    "runtime": 119,
+    "streaming": {},
+    "ratings": {},
+    "streaming_updated": 1798258438.5843136
+  },
+  {
+    "title": "Father There Is Only One",
+    "year": 2019,
+    "genre": "Family",
+    "rating": 7.7,
+    "votes": 779,
+    "cast": "Santiago Segura, Toni Acosta, Martina D’Antiochia, Calma Segura, Luna Fulgencio",
+    "plot": "Javier is what we have dubbed as a \"husband-in-law.\" That is that without taking care of the care of the house and children at all, he knows exactly what needs to be done, and that he continuously collects a sum of sentences from the type: \"It is that you do not organize\", or \"do not get nervous\", you already consider that overflowing woman drowns in a glass of water. Javier will have to face the reality of dealing with five children (between four and twelve years old) when his wife decides to go on a trip and leave him alone with them. The chaotic situation that takes place at home will progressively evolve ecologically to the most absolute disaster, but at the same time it will give parents and children the opportunity to meet and enjoy themselves for the first time.",
+    "poster": "https://image.tmdb.org/t/p/w500/tW6V8C81lzYuRy8yFe1dvvGhL4j.jpg",
+    "trailer": "",
+    "tmdb_id": 587272,
+    "director": "Santiago Segura",
+    "runtime": 96,
+    "streaming": {},
+    "ratings": {
+      "GB": "12",
+      "US": "G"
+    },
+    "streaming_updated": 1798258438.658851
+  },
+  {
+    "title": "Frantz",
+    "year": 2016,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 777,
+    "cast": "Pierre Niney, Paula Beer, Ernst Stötzner, Marie Gruber, Johann von Bülow",
+    "plot": "In the aftermath of WWI, a young German who grieves the death of her fiancé in France meets a mysterious French man who visits the fiance’s grave to lay flowers.",
+    "poster": "https://image.tmdb.org/t/p/w500/cL77uNb2BB8eXjYl9JIrWXCM8so.jpg",
+    "trailer": "oop8_CgSgmo",
+    "tmdb_id": 377263,
+    "director": "François Ozon",
+    "runtime": 113,
+    "streaming": {
+      "US": [
+        9,
+        257,
+        2785,
+        2736,
+        433,
+        2100
+      ],
+      "GB": [
+        1745
+      ],
+      "CA": [
+        2785,
+        2736
+      ]
+    },
+    "ratings": {
+      "GB": "12A",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258438.3927553
+  },
+  {
+    "title": "Au Revoir les Enfants",
+    "year": 1987,
+    "genre": "Action",
+    "rating": 7.5,
+    "votes": 777,
+    "cast": "Gaspard Manesse, Raphael Fejtö, Francine Racette, Stanislas Carré de Malberg, Philippe Morier-Genoud",
+    "plot": "Au revoir les enfants tells a heartbreaking story of friendship and devastating loss concerning two boys living in Nazi-occupied France. At a provincial Catholic boarding school, the precocious youths enjoy true camaraderie—until a secret is revealed. Based on events from writer-director Malle’s own childhood, the film is a subtle, precisely observed tale of courage, cowardice, and tragic awakening.",
+    "poster": "https://image.tmdb.org/t/p/w500/lXP90Vx7OcviBfbbokcaG6zVnPG.jpg",
+    "trailer": "qIaTVS7iQQk",
+    "tmdb_id": 1786,
+    "director": "Louis Malle",
+    "runtime": 105,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        1899
+      ],
+      "GB": [
+        1745
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258438.7287474
+  },
+  {
+    "title": "Yannick",
+    "year": 2023,
+    "genre": "Thriller",
+    "rating": 7.0,
+    "votes": 774,
+    "cast": "Raphaël Quenard, Pio Marmaï, Blanche Gardin, Sébastien Chassagne, Agnès Hurstel",
+    "plot": "In the middle of a performance of the play \"Le Cocu\", a bad boulevard comedy at a Parisian theatre, Yannick gets up and interrupts the show to take the evening back in hand.",
+    "poster": "https://image.tmdb.org/t/p/w500/vZtteptwaNpZmdB1YwlyXOmUVw9.jpg",
+    "trailer": "IMxlX3QH6Xs",
+    "tmdb_id": 1110358,
+    "director": "Quentin Dupieux",
+    "runtime": 67,
+    "streaming": {
+      "AU": [
+        11
+      ],
+      "US": [
+        11,
+        201
+      ],
+      "GB": [
+        11,
+        201
+      ],
+      "NZ": [
+        11,
+        201
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258438.7990496
+  },
+  {
+    "title": "Black Dynamite",
+    "year": 2009,
+    "genre": "Action",
+    "rating": 7.1,
+    "votes": 775,
+    "cast": "Michael Jai White, Arsenio Hall, Tommy Davidson, Kevin Chapman, Richard Edson",
+    "plot": "This is the story of 1970s African-American action legend Black Dynamite. The Man killed his brother, pumped heroin into local orphanages, and flooded the ghetto with adulterated malt liquor. Black Dynamite was the one hero willing to fight The Man all the way from the blood-soaked city streets to the hallowed halls of the Honky House.",
+    "poster": "https://image.tmdb.org/t/p/w500/u3oWQDz0JggzzsVlsuHY7XVxp5Y.jpg",
+    "trailer": "96Y24a0cyCE",
+    "tmdb_id": 24804,
+    "director": "Scott Sanders",
+    "runtime": 85,
+    "streaming": {
+      "GB": [
+        9,
+        1744,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.5194242
+  },
+  {
+    "title": "Quills",
+    "year": 2000,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 773,
+    "cast": "Geoffrey Rush, Kate Winslet, Joaquin Phoenix, Michael Caine, Billie Whitelaw",
+    "plot": "In early 19th-century France, the Marquis de Sade is confined to an asylum where his forbidden writings continue to circulate beyond its walls. As the authorities tighten control, a clash unfolds between the Marquis’ unyielding imagination, the reformist ideals of the Abbé in charge, and the repressive measures of a doctor sent to silence him. Desire, power, and censorship collide in a battle over freedom of expression.",
+    "poster": "https://image.tmdb.org/t/p/w500/AvGdw3BpvJV2wHmK2qY0N7XHqET.jpg",
+    "trailer": "u--PYnIYewE",
+    "tmdb_id": 10876,
+    "director": "Philip Kaufman",
+    "runtime": 124,
+    "streaming": {
+      "AU": [
+        337
+      ],
+      "US": [
+        9,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        337
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "18",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.4649553
+  },
+  {
+    "title": "A Fantastic Woman",
+    "year": 2017,
+    "genre": "Drama",
+    "rating": 7.0,
+    "votes": 773,
+    "cast": "Daniela Vega, Francisco Reyes, Luis Gnecco, Aline Küppenheim, Nicolás Saavedra",
+    "plot": "Marina's life is thrown into turmoil following the death of her partner. Mourning the loss of the man she loved, she finds herself under intense scrutiny from those with no regard for her privacy.",
+    "poster": "https://image.tmdb.org/t/p/w500/x2yNruMR8bAJOIQ3wd7HR9qWjW3.jpg",
+    "trailer": "PJHex4ZitgA",
+    "tmdb_id": 429191,
+    "director": "Sebastián Lelio",
+    "runtime": 104,
+    "streaming": {
+      "GB": [
+        1745,
+        2300
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.5299027
+  },
+  {
+    "title": "Honey Boy",
+    "year": 2019,
+    "genre": "Drama",
+    "rating": 7.0,
+    "votes": 771,
+    "cast": "Shia LaBeouf, Lucas Hedges, Noah Jupe, Byron Bowers, Laura San Giacomo",
+    "plot": "The story of a child star attempting to mend his relationship with his law-breaking, alcohol-abusing father over the course of a decade, loosely based on Shia LaBeouf’s life.",
+    "poster": "https://image.tmdb.org/t/p/w500/3BZ2rBn31kWER45ZMj7OTe9keMm.jpg",
+    "trailer": "RG9a4xO0Inc",
+    "tmdb_id": 512263,
+    "director": "Alma Har'el",
+    "runtime": 94,
+    "streaming": {
+      "US": [
+        9,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "CA": [
+        469
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.8741965
+  },
+  {
+    "title": "Ballerina",
+    "year": 2023,
+    "genre": "Action",
+    "rating": 7.0,
+    "votes": 770,
+    "cast": "Jeon Jong-seo, Kim Ji-hoon, Park Yu-rim, Shin Se-hwi, Park Hyoung-soo",
+    "plot": "Grieving the loss of a best friend she couldn't protect, an ex-bodyguard sets out to fulfill her dear friend's last wish: sweet revenge.",
+    "poster": "https://image.tmdb.org/t/p/w500/oE7xtGDqZnr7tFHfwb8oM9iRW6H.jpg",
+    "trailer": "IhXfUTGVEUI",
+    "tmdb_id": 961268,
+    "director": "Lee Chung-hyun",
+    "runtime": 93,
+    "streaming": {
+      "AU": [
+        8,
+        1796
+      ],
+      "US": [
+        8,
+        1796
+      ],
+      "GB": [
+        8,
+        1796
+      ],
+      "NZ": [
+        8
+      ],
+      "CA": [
+        8,
+        1796
+      ]
+    },
+    "ratings": {
+      "AU": "MA 15+",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.9432626
+  },
+  {
+    "title": "The Lady from Shanghai",
+    "year": 1947,
+    "genre": "Thriller",
+    "rating": 7.3,
+    "votes": 770,
+    "cast": "Rita Hayworth, Orson Welles, Everett Sloane, Glenn Anders, Ted de Corsia",
+    "plot": "A romantic drifter gets caught between a corrupt tycoon and his voluptuous wife.",
+    "poster": "https://image.tmdb.org/t/p/w500/whqdqWavNMSoeXTx1X3DauO1LG6.jpg",
+    "trailer": "C_FTmZ0Y_hw",
+    "tmdb_id": 3766,
+    "director": "Orson Welles",
+    "runtime": 87,
+    "streaming": {
+      "AU": [
+        2170
+      ],
+      "US": [
+        2754
+      ],
+      "NZ": [
+        2170
+      ]
+    },
+    "ratings": {},
+    "streaming_updated": 1798258438.5901186
+  },
+  {
+    "title": "Of Mice and Men",
+    "year": 1992,
+    "genre": "Drama",
+    "rating": 7.2,
+    "votes": 769,
+    "cast": "John Malkovich, Gary Sinise, Ray Walston, Casey Siemaszko, Sherilyn Fenn",
+    "plot": "Two drifters, one a gentle but slow giant, try to make money working the fields during the Depression so they can fulfill their dreams.",
+    "poster": "https://image.tmdb.org/t/p/w500/qAHLUMZyoW3iwj2b01B2nKcePTA.jpg",
+    "trailer": "VY4HJLl0yl8",
+    "tmdb_id": 9609,
+    "director": "Gary Sinise",
+    "runtime": 111,
+    "streaming": {
+      "AU": [
+        119,
+        2100
+      ],
+      "US": [
+        9,
+        2100
+      ],
+      "GB": [
+        9,
+        2100
+      ],
+      "NZ": [
+        119
+      ],
+      "CA": [
+        119,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "PG",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258438.6703007
+  },
+  {
+    "title": "Prison Break: The Final Break",
+    "year": 2009,
+    "genre": "Action",
+    "rating": 7.5,
+    "votes": 768,
+    "cast": "Wentworth Miller, Sarah Wayne Callies, Dominic Purcell, Jodi Lyn O'Keefe, Amaury Nolasco",
+    "plot": "Michael and Sara wed, but the happiness is short-lived when the Feds apprehend her for the murder of Michael's mother, Christina. Once a hit is ordered on Sara, the team reunite to break out the increasingly vulnerable target.",
+    "poster": "https://image.tmdb.org/t/p/w500/h1QRyGuWVXM4Cr3FyPISSjMCBkA.jpg",
+    "trailer": "",
+    "tmdb_id": 176241,
+    "director": "Kevin Hooks",
+    "runtime": 89,
+    "streaming": {},
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258438.6019337
+  },
+  {
+    "title": "Secrets & Lies",
+    "year": 1996,
+    "genre": "Drama",
+    "rating": 7.6,
+    "votes": 768,
+    "cast": "Brenda Blethyn, Marianne Jean-Baptiste, Timothy Spall, Phyllis Logan, Claire Rushbrook",
+    "plot": "After her adoptive mother dies, Hortense, a successful black optometrist, seeks out her birth mother. She's shocked when her research leads her to Cynthia, a working class white woman.",
+    "poster": "https://image.tmdb.org/t/p/w500/zQBuRQ3hrLhkEsXcxteUxuxLrvs.jpg",
+    "trailer": "V1e9ovKQViw",
+    "tmdb_id": 11159,
+    "director": "Mike Leigh",
+    "runtime": 142,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        1899
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258439.0185702
+  },
+  {
+    "title": "The Hidden Fortress",
+    "year": 1958,
+    "genre": "Action",
+    "rating": 8.0,
+    "votes": 768,
+    "cast": "Toshirō Mifune, Minoru Chiaki, Kamatari Fujiwara, Misa Uehara, Susumu Fujita",
+    "plot": "In feudal Japan, during a bloody war between clans, two cowardly and greedy peasants, soldiers of a defeated army, stumble upon a mysterious man who guides them to a fortress hidden in the mountains.",
+    "poster": "https://image.tmdb.org/t/p/w500/uQHej0cFJHwSuaENizIZpYtsuNa.jpg",
+    "trailer": "63c8g9j1uKs",
+    "tmdb_id": 1059,
+    "director": "Akira Kurosawa",
+    "runtime": 139,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        361,
+        1899
+      ],
+      "GB": [
+        224,
+        287,
+        2041
+      ],
+      "CA": [
+        230,
+        258
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG"
+    },
+    "streaming_updated": 1798258438.7455728
+  },
+  {
+    "title": "Brief Encounter",
+    "year": 1945,
+    "genre": "Drama",
+    "rating": 7.7,
+    "votes": 765,
+    "cast": "Celia Johnson, Trevor Howard, Stanley Holloway, Joyce Carey, Cyril Raymond",
+    "plot": "Returning home from a shopping trip to a nearby town, bored suburban housewife Laura Jesson is thrown by happenstance into an acquaintance with virtuous doctor Alec Harvey. Their casual friendship soon develops during their weekly visits into something more emotionally fulfilling than either expected, and they must wrestle with the potential havoc their deepening relationship would have on their lives and the lives of those they love.",
+    "poster": "https://image.tmdb.org/t/p/w500/jC9EwLJcGhYMSQAHu2LxkKN5v7O.jpg",
+    "trailer": "TtIN_HQHBdA",
+    "tmdb_id": 851,
+    "director": "David Lean",
+    "runtime": 86,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        331,
+        1899
+      ],
+      "CA": [
+        258,
+        331
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.8179295
+  },
+  {
+    "title": "Blindspotting",
+    "year": 2018,
+    "genre": "Thriller",
+    "rating": 7.3,
+    "votes": 765,
+    "cast": "Daveed Diggs, Rafael Casal, Janina Gavankar, Jasmine Cephas Jones, Ethan Embry",
+    "plot": "Collin must make it through his final three days of probation for a chance at a new beginning. He and his troublemaking childhood best friend, Miles, work as movers, and when Collin witnesses a police shooting, the two men’s friendship is tested as they grapple with identity and their changed realities in the rapidly-gentrifying neighborhood they grew up in.",
+    "poster": "https://image.tmdb.org/t/p/w500/x4DRZfTqOlmzNWAvy4vcKWkgEGL.jpg",
+    "trailer": "-9-HBqVbtTo",
+    "tmdb_id": 489930,
+    "director": "Carlos López Estrada",
+    "runtime": 95,
+    "streaming": {
+      "GB": [
+        2829
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.6912062
+  },
+  {
+    "title": "Broken Embraces",
+    "year": 2009,
+    "genre": "Thriller",
+    "rating": 7.1,
+    "votes": 761,
+    "cast": "Penélope Cruz, Lluís Homar, Blanca Portillo, José Luis Gómez, Rubén Ochandiano",
+    "plot": "Harry Caine, a blind writer, reaches this moment in time when he has to heal his wounds from 14 years back. He was then still known by his real name, Mateo Blanco, and directing his last movie.",
+    "poster": "https://image.tmdb.org/t/p/w500/uPTOKnc9bzPp1emH3TyuKOGIylQ.jpg",
+    "trailer": "bN0SlBE8yGQ",
+    "tmdb_id": 8088,
+    "director": "Pedro Almodóvar",
+    "runtime": 127,
+    "streaming": {},
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258438.7460957
+  },
+  {
+    "title": "Elevator to the Gallows",
+    "year": 1958,
+    "genre": "Thriller",
+    "rating": 7.6,
+    "votes": 760,
+    "cast": "Jeanne Moreau, Maurice Ronet, Georges Poujouly, Yori Bertin, Jean Wall",
+    "plot": "A self-assured businessman murders his employer, husband of his mistress, which unintentionally provokes an ill-fated chain of events.",
+    "poster": "https://image.tmdb.org/t/p/w500/jgeZS97po2luaeElfUh07VAbVfV.jpg",
+    "trailer": "LciQ1A5PvLI",
+    "tmdb_id": 1093,
+    "director": "Louis Malle",
+    "runtime": 92,
+    "streaming": {
+      "US": [
+        1825,
+        258,
+        1899
+      ],
+      "GB": [
+        11,
+        201,
+        1745
+      ],
+      "CA": [
+        258
+      ]
+    },
+    "ratings": {
+      "US": "NR"
+    },
+    "streaming_updated": 1798258438.8835971
+  },
+  {
+    "title": "The Class",
+    "year": 2008,
+    "genre": "Drama",
+    "rating": 7.0,
+    "votes": 758,
+    "cast": "François Bégaudeau, Arthur Fogel, Damien Gomes, Esmeralda Ouertani, Rachel Regulier",
+    "plot": "Teacher and novelist François Bégaudeau plays a version of himself as he negotiates a year with his racially mixed students from a tough Parisian neighborhood.",
+    "poster": "https://image.tmdb.org/t/p/w500/8yFgK1YgfrnbsRXTg4Hko98nIUt.jpg",
+    "trailer": "lq5qNzm3w-U",
+    "tmdb_id": 8841,
+    "director": "Laurent Cantet",
+    "runtime": 128,
+    "streaming": {
+      "GB": [
+        1745
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258439.0874095
+  },
+  {
+    "title": "Dracula",
+    "year": 1958,
+    "genre": "Horror",
+    "rating": 7.2,
+    "votes": 757,
+    "cast": "Peter Cushing, Christopher Lee, Michael Gough, Melissa Stribling, Carol Marsh",
+    "plot": "After Jonathan Harker attacks Dracula at his castle, the vampire travels to a nearby city, where he preys on the family of Harker's fiancée. The only one who may be able to protect them is Dr. van Helsing, Harker's friend and fellow-student of vampires, who is determined to destroy Dracula, whatever the cost.",
+    "poster": "https://image.tmdb.org/t/p/w500/9UHOATvzXQWbElSGygOY1ar3vpp.jpg",
+    "trailer": "1TaWGqgxmSU",
+    "tmdb_id": 11868,
+    "director": "Terence Fisher",
+    "runtime": 82,
+    "streaming": {
+      "GB": [
+        9,
+        2100
+      ]
+    },
+    "ratings": {
+      "GB": "12A"
+    },
+    "streaming_updated": 1798258438.9591687
+  },
+  {
+    "title": "Custody",
+    "year": 2018,
+    "genre": "Thriller",
+    "rating": 7.5,
+    "votes": 756,
+    "cast": "Léa Drucker, Denis Ménochet, Thomas Gioria, Mathilde Auneveux, Mathieu Saikaly",
+    "plot": "Miriam and Antoine have recently separated. While she’s willing to permit their 17-year-old daughter Josephine to decide living arrangements for herself, Miriam is desperate to keep her youngest, 11-year-old Julien, away from his father. But the magistrate rules in favour of joint custody, and suddenly the boy is thrown directly into the middle of an escalating parental conflict, where it seems inevitable that sides must be chosen.",
+    "poster": "https://image.tmdb.org/t/p/w500/h0c6zFIbYqn5H5mxVqQuI0PNY9D.jpg",
+    "trailer": "Fc0XWGypL2k",
+    "tmdb_id": 451657,
+    "director": "Xavier Legrand",
+    "runtime": 93,
+    "streaming": {},
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258438.8299205
+  },
+  {
+    "title": "From Here to Eternity",
+    "year": 1953,
+    "genre": "Action",
+    "rating": 7.3,
+    "votes": 756,
+    "cast": "Burt Lancaster, Montgomery Clift, Deborah Kerr, Frank Sinatra, Donna Reed",
+    "plot": "In 1941 Hawaii, a private is cruelly punished for not boxing on his unit's team, while his captain's wife and second in command are falling in love.",
+    "poster": "https://image.tmdb.org/t/p/w500/sP3T6hTkTMCksUXb0wzzOgbXIfk.jpg",
+    "trailer": "gFqfmJXrgUc",
+    "tmdb_id": 11426,
+    "director": "Fred Zinnemann",
+    "runtime": 118,
+    "streaming": {
+      "US": [
+        9,
+        361,
+        2100
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "PG",
+      "US": "NR"
+    },
+    "streaming_updated": 1798258439.0309331
+  },
+  {
+    "title": "The Damned United",
+    "year": 2009,
+    "genre": "Drama",
+    "rating": 7.3,
+    "votes": 755,
+    "cast": "Michael Sheen, Timothy Spall, Colm Meaney, Jim Broadbent, Maurice Roëves",
+    "plot": "Taking over Leeds United, Brian Clough's abrasive approach and his clear dislike of the players' dirty style of play make it certain there is going to be friction. Glimpses of his earlier career help explain both his hostility to previous manager Don Revie and how much he is missing right-hand man Peter Taylor.",
+    "poster": "https://image.tmdb.org/t/p/w500/ftlbCma6QoRiZgiflVmLuPKHrkq.jpg",
+    "trailer": "RVnHpLho18c",
+    "tmdb_id": 21641,
+    "director": "Tom Hooper",
+    "runtime": 97,
+    "streaming": {
+      "AU": [
+        1852,
+        2745
+      ],
+      "US": [
+        2754
+      ],
+      "GB": [
+        8,
+        1796,
+        2745
+      ]
+    },
+    "ratings": {
+      "GB": "15",
+      "US": "R"
+    },
+    "streaming_updated": 1798258439.104648
+  },
+  {
+    "title": "It Was Just an Accident",
+    "year": 2025,
+    "genre": "Thriller",
+    "rating": 7.1,
+    "votes": 753,
+    "cast": "Vahid Mobasseri, Mariam Afshari, Ebrahim Azizi, Hadis Pakbaten, Majid Panahi",
+    "plot": "Auto mechanic Vahid crosses paths with a man with a prosthetic leg whom he believes was his sadistic jailhouse captor. Panicked and uncertain, Vahid rounds up fellow ex-prisoners around Tehran to confirm the man's identity and wrestle with revenge, justice and moral doubt.",
+    "poster": "https://image.tmdb.org/t/p/w500/eNYGj2DG3n8OrVPTfYunpPW9uas.jpg",
+    "trailer": "9oHw2ubyWE4",
+    "tmdb_id": 1456349,
+    "director": "Jafar Panahi",
+    "runtime": 103,
+    "streaming": {
+      "AU": [
+        11
+      ],
+      "US": [
+        15
+      ],
+      "GB": [
+        11,
+        201
+      ],
+      "NZ": [
+        11
+      ],
+      "CA": [
+        11
+      ]
+    },
+    "ratings": {
+      "AU": "M",
+      "GB": "12A",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258439.1737077
+  },
+  {
+    "title": "Belle",
+    "year": 2013,
+    "genre": "Drama",
+    "rating": 7.1,
+    "votes": 753,
+    "cast": "Gugu Mbatha-Raw, Tom Wilkinson, Sam Reid, Sarah Gadon, Emily Watson",
+    "plot": "Dido Elizabeth Bell, the illegitimate, mixed-race daughter of a Royal Navy admiral, plays an important role in the campaign to abolish slavery in England.",
+    "poster": "https://image.tmdb.org/t/p/w500/sTOuax6d5f9LDpZ8RvwHvQ88d1N.jpg",
+    "trailer": "bTz5VjBscGk",
+    "tmdb_id": 205601,
+    "director": "Amma Asante",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        134
+      ],
+      "GB": [
+        337
+      ],
+      "CA": [
+        337
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "12A",
+      "US": "PG"
+    },
+    "streaming_updated": 1798258439.2440548
+  },
+  {
+    "title": "Shine",
+    "year": 1996,
+    "genre": "Drama",
+    "rating": 7.4,
+    "votes": 753,
+    "cast": "Geoffrey Rush, Noah Taylor, Armin Mueller-Stahl, Lynn Redgrave, Googie Withers",
+    "plot": "Pianist David Helfgott, driven by his father and teachers, has a breakdown. Years later he returns to the piano, to popular if not critical acclaim.",
+    "poster": "https://image.tmdb.org/t/p/w500/6uosW3xgGk2BnQVq84D3ix5FH2j.jpg",
+    "trailer": "NaF9JIhPgdU",
+    "tmdb_id": 7863,
+    "director": "Scott Hicks",
+    "runtime": 105,
+    "streaming": {
+      "AU": [
+        119,
+        134,
+        2100
+      ],
+      "GB": [
+        1745
+      ]
+    },
+    "ratings": {
+      "AU": "PG",
+      "GB": "12",
+      "US": "PG-13"
+    },
+    "streaming_updated": 1798258439.161851
+  },
+  {
+    "title": "Scarface",
+    "year": 1932,
+    "genre": "Action",
+    "rating": 7.4,
+    "votes": 750,
+    "cast": "Paul Muni, Ann Dvorak, Karen Morley, Osgood Perkins, C. Henry Gordon",
+    "plot": "In 1920s Chicago, Italian immigrant and notorious thug, Antonio 'Tony' Camonte, aka Scarface, shoots his way to the top of the mobs while trying to protect his sister from the criminal life.",
+    "poster": "https://image.tmdb.org/t/p/w500/y4E5oRiHMTFkEB12IIcpbKbKzDW.jpg",
+    "trailer": "XRmWftEjit0",
+    "tmdb_id": 877,
+    "director": "Howard Hawks",
+    "runtime": 93,
+    "streaming": {
+      "AU": [
+        2736
+      ],
+      "US": [
+        2736
+      ],
+      "GB": [
+        2736
+      ],
+      "CA": [
+        2736
+      ]
+    },
+    "ratings": {
+      "GB": "15"
+    },
+    "streaming_updated": 1798258439.3113747
   }
 ]
