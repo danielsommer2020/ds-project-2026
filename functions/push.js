@@ -9,6 +9,7 @@ const TIMEOUT_MS = 8000;
 const MAX_DEVICES = 10; // per person
 const MESSAGE_LIFE_S = 12 * 60 * 60;
 const TOKEN_LIFE_S = 12 * 60 * 60;
+const INVITE_AGAIN_MS = 60 * 1000; // someone who missed an invite can be invited again
 // Apple, Chrome and Android, Firefox, Edge. Anything else is refused, so this cannot be aimed at other servers.
 const PUSH_HOSTS = /^([\w-]+\.)*(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
 const KEY_PART = /^[\w-]{43}$/;
@@ -162,7 +163,9 @@ export async function onRequestPost({ request, env }) {
     // Firebase has just accepted this token, so the name inside it is genuine
     const me = JSON.parse(new TextDecoder().decode(bytes(token.split('.')[1]))).sub;
     const news = session && messagesFor(event, session, me, to);
-    if (!news || session.notified?.[me]?.[news.once]) return reply(200, { sent: 0 });
+    if (!news) return reply(200, { sent: 0 });
+    const told = session.notified?.[me]?.[news.once];
+    if (told && !(event === 'invite' && Date.now() - told > INVITE_AGAIN_MS)) return reply(200, { sent: 0, told: true });
     await database(`/sessions/${code}/notified/${me}/${news.once}`, token, Date.now());
 
     const results = await Promise.allSettled(news.send.map(async ([uid, message]) => {

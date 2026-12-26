@@ -136,6 +136,17 @@ test('a notification is signed for the push service and sent once', async (t) =>
   assert.deepEqual([again.body.sent, again.pushed.length], [0, 0]);
 });
 
+test('someone who missed an invite can be invited again a minute later', async (t) => {
+  const db = { '/sessions/1234': session({ users: { dan: { name: 'Daniel', role: 'host' } } }), '/push/kate': { phone: device() } };
+  const invite = async (minutesAgo) => {
+    t.mock.reset();
+    db['/sessions/1234'].notified = { dan: { 'invite-kate': Date.now() - minutesAgo * 60_000 } };
+    return (await post(t, { event: 'invite', code: '1234', to: 'kate' }, { db })).body;
+  };
+  assert.deepEqual(await invite(0.5), { sent: 0, told: true });
+  assert.deepEqual(await invite(2), { sent: 1 });
+});
+
 test('it only ever contacts real push services', async (t) => {
   const bad = ['http://web.push.apple.com/a', 'https://push.apple.com.evil.example/a', 'https://evilpush.apple.com/a', 'https://169.254.169.254/', 'nonsense'];
   const devices = Object.fromEntries(bad.map((endpoint, i) => [i, device({ endpoint })]));

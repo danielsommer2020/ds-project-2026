@@ -100,7 +100,7 @@ test('a refused invite says so instead of claiming it was sent', async () => {
   const app = openApp();
   app.run('_fbDb.set = async () => false');
   await app.run("inviteInApp({ dataset: { uid: 'kate', name: 'Kate' } })");
-  assert.match(app.run('messages.at(-1)'), /Use the invite link/);
+  assert.match(app.run('messages.at(-1)'), /Send the invite link instead/);
 });
 
 test('the QR code is unchanged from the one checked with a real decoder', () => {

@@ -607,9 +607,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 /* ── TOAST ── */
 #toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);
   background:var(--surface2);border:1px solid var(--border);color:var(--text);
-  padding:10px 20px;border-radius:100px;font-size:14px;font-weight:600;
+  padding:10px 20px;border-radius:22px;font-size:14px;font-weight:600;text-align:center;
   z-index:300;opacity:0;pointer-events:none;transition:opacity .2s;
-  white-space:nowrap;max-width:calc(100vw - 40px);overflow:hidden;text-overflow:ellipsis}
+  width:max-content;max-width:calc(100vw - 40px);overflow-wrap:anywhere}
 #toast.show{opacity:1}
 
 /* ── MISC ── */
@@ -803,6 +803,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
     <h1>Who's picking tonight?</h1>
     <div class="seg" id="home-type"></div>
     <div class="stack" id="home-invites"></div>
+    <div class="stack" id="home-push"></div>
     <div class="stack" id="home-tonight"></div>
     <div class="stack" id="home-people"></div>
     <button class="btn btn-secondary btn-sm btn-full" id="join-open-btn" onclick="showJoinCode()">Join with a code</button>
@@ -1971,7 +1972,7 @@ async function createSession(mode,partner){
   resetSession();
   S.mode=mode;
   if(!await hostSession()) return;
-  if(partner&&await invitePerson(partner.uid)){
+  if(partner&&await invitePerson(partner.uid,shortName(partner.name))){
     rememberSession(partner.uid);
     go('s-filters'); toast(`${shortName(partner.name)} is invited`);
   }else showWaiting();
@@ -2232,19 +2233,25 @@ function addMates(code,users){
   Object.keys(users).filter(uid=>uid!==AUTH.uid&&!_mates.has(uid)).forEach(uid=>{ _mates.add(uid); fbSet(`/mates/${AUTH.uid}/${uid}`,code); });
 }
 
-async function invitePerson(uid){
+async function invitePerson(uid,name){
   const sent=await fbSet(`/invites/${uid}/${S.code}`,
     {by:AUTH.uid,from:S.myName.slice(0,30),contentType:S.contentType,at:Date.now()});
-  if(sent){ S.invited.push(uid); tellOthers('invite',uid); }
-  return sent;
+  if(!sent) return false;
+  S.invited.push(uid);
+  tellOthers('invite',uid).then(reached=>{
+    if(reached) toast(`${name} got a notification`,3500);
+    else if(reached===0) toast(`${name} is invited, but no notification reached their phone. They can turn notifications on in MovieMatch.`,7000);
+    else toast(`${name} will see it on their MovieMatch home screen`,3500);
+  });
+  return true;
 }
 async function inviteInApp(btn){
   const {uid,name}=btn.dataset;
   btn.disabled=true;
-  const sent=await invitePerson(uid);
-  btn.disabled=!!sent;
+  const sent=await invitePerson(uid,shortName(name));
+  btn.disabled=sent;
   if(sent) btn.textContent=`✓ ${name} invited`;
-  toast(sent?`${name} will see it on their MovieMatch home screen`:'Could not send that. Use the invite link instead.',3500);
+  else toast(`${shortName(name)} needs to open MovieMatch once before you can invite them here. Send the invite link instead.`,7000);
 }
 
 function listenForInvites(uid){
@@ -2334,19 +2341,27 @@ function renderPush(){
   const [text,button]={
     install:['To get notifications on an iPhone, open this page in Safari, tap Share, then "Add to Home Screen". Open MovieMatch from there and come back to this page.'],
     off:['Hear when your partner finishes swiping, sends you a list or invites you.','<button class="btn btn-primary btn-full" onclick="startPush(this)">Turn on notifications</button>'],
-    on:['On for this phone.','<button class="btn btn-secondary btn-full" onclick="stopPush()">Turn off</button>'],
+    on:['On for this phone.','<button class="btn btn-secondary btn-full" onclick="stopPush();hidePushCard()">Turn off</button>'],
     blocked:["Notifications are blocked for MovieMatch. Allow them in your phone's settings, then open the app again."],
   }[S.push]||[];
   document.getElementById('profile-push').innerHTML=text?`<div class="profile-section">
     <h3>Notifications</h3><p class="text-muted text-sm">${text}</p>${button?`<div style="margin-top:14px">${button}</div>`:''}</div>`:'';
+  document.getElementById('home-push').innerHTML=S.push==='off'&&!storeGet('push_card_hidden')?`<div class="invite-card">
+    <div><strong>Notifications are off</strong><span>Turn them on to hear when you're invited</span></div>
+    <button class="btn btn-primary btn-sm" onclick="startPush(this)">Turn on</button>
+    <button class="icon-btn" aria-label="Hide" onclick="hidePushCard()">✕</button></div>`:'';
 }
+function hidePushCard(){ storeSet('push_card_hidden',true); renderPush(); }
 
 // event: 'invite' (to one person), 'list', 'done' or 'tonight' (to everyone else in the session)
+// Returns how many phones it reached, or nothing when that is not known
 async function tellOthers(event,to,code=S.code){
   if(!S.pushKey||!code||!AUTH) return;
   try{
     const token=await window._fbAuth.token();
-    await fetch('push',{method:'POST',keepalive:true,headers:{authorization:`Bearer ${token}`},body:JSON.stringify({event,code,to})});
+    const answer=await fetch('push',{method:'POST',keepalive:true,headers:{authorization:`Bearer ${token}`},body:JSON.stringify({event,code,to})});
+    const {sent,told}=await answer.json();
+    return told?undefined:sent;
   }catch(e){ console.warn('push:',e.message); }
 }
 

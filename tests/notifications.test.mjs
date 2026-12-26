@@ -69,6 +69,39 @@ test('a phone that had them on keeps them, unless someone else has signed in', a
   assert.equal(theirs.run('written.length'), 0);
 });
 
+test('Home offers notifications until they are on or the card is closed', async () => {
+  const card = (app) => app.run("document.getElementById('home-push').innerHTML");
+  const app = await openPhone();
+  assert.match(card(app), /Notifications are off.*Turn on/s);
+  await app.run('startPush({})');
+  assert.equal(card(app), '');
+  await app.run('stopPush()');
+  assert.match(card(app), /Turn on/);
+  app.run('hidePushCard()');
+  assert.equal(card(app), '');
+  assert.equal(card(await openPhone({ permission: 'denied' })), '');
+});
+
+test('an invite says whether it reached the other phone', async () => {
+  const app = await openPhone();
+  const said = async (answer, saved = true) => {
+    app.run(`
+      S.code = '123456'; S.myName = 'Daniel'; var toasts = [];
+      toast = (text) => { toasts.push(text); };
+      _fbDb.set = async () => ${saved};
+      fetch = async () => ({ json: async () => (${JSON.stringify(answer)}) });
+    `);
+    await app.run("inviteInApp({ dataset: { uid: 'kate', name: 'Kate Doyle' } })");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    return app.run('toasts.join()');
+  };
+  assert.match(await said({ sent: 1 }), /^Kate got a notification$/);
+  assert.match(await said({ sent: 0 }), /no notification reached their phone/);
+  assert.match(await said({ sent: 0, told: true }), /will see it/);
+  assert.match(await said({ error: 'Try again later' }), /will see it/);
+  assert.match(await said({}, false), /needs to open MovieMatch once/);
+});
+
 test('only the last swipe of the list tells the others', async () => {
   const app = await openPhone();
   app.run("S.code = '1234'; S.members = { me: { name: 'Dan' }, kate: { name: 'Kate' } }; buildQueue(['Heat', 'Alien'])");
